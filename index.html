@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.3</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.4</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1286,17 +1286,72 @@ footer button {
     display:none
   }
 }
+
+/* V0.8.4 Academy-only coaching: nonblocking, high contrast, touch friendly. */
+.guide-target {
+  outline: 2px solid #ffcf69 !important;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 2px #ffcf6938, 0 0 11px #ffcf6950 !important;
+}
+.guideMarker {
+  position: absolute;
+  width: 46px; height: 46px;
+  border: 3px solid #ffcf69;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #ffcf6933;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+}
+.guideMarker[hidden] { display:none }
+.guideMarker span {
+  position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
+  margin-top: 5px; padding: 3px 7px; border-radius: 4px;
+  background: #24291f; color: #ffdc8b; border: 1px solid #ffcf69;
+  font-size: 12px; white-space: nowrap; font-weight: 650;
+}
+.academy { flex-shrink: 0; min-height: 0; }
+.academy #lessonText { color:#fff4d7; font-size:15px; font-weight:600; margin:0; }
+.academy #lessonHint { padding:6px 8px; background:#17251e; border-left:2px solid #b5dca3; color:#c3d6c4; font-size:13px; line-height:1.35; }
+.academy #lessonHint[hidden] { display:none }
+.academyActions { gap:5px; }
+.academyActions button { font-size:13px; min-height:38px; padding:5px 8px; }
+.academyActions #lessonNext { flex:1 1 auto; }
+.academyActions #lessonRetry, .academyActions #lessonBrowse { flex:0 1 auto; }
+.modalGuide {
+  position: sticky; top: 0; z-index: 3; background:#283326;
+  border:1px solid #ffcf69; border-radius:6px; padding:8px 10px;
+  color:#fff1ce; font-size:14px; line-height:1.35; font-weight:600;
+}
+.modalGuide[hidden] {display:none}
+@media (max-width:700px) and (orientation:portrait) {
+  .academy { max-height:32%; padding:7px 9px; gap:5px }
+  .academy #lessonText {font-size:14px}
+  .academyActions button { min-height:36px;font-size:12px }
+  .academyActions #lessonRetry {font-size:0}
+  .academyActions #lessonRetry::after { content:'Restart'; font-size:12px }
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .academy { position:relative; left:auto; top:auto; max-width:none; max-height:26%; overflow:auto; border-radius:0; padding:5px 8px; gap:3px; }
+  .academy #lessonText {font-size:13px}
+  .academyActions button {min-height:30px; font-size:12px}
+}
+/* Keep the coach from covering the existing sticky Objectives close control. */
+.missionCard:has(#objectiveGuide:not([hidden])) .missionHead { z-index:4; }
+#objectiveGuide { top: 46px; }
+.missionCard:has(.modalGuide:not([hidden])) .guide-target { scroll-margin-top:100px; scroll-margin-bottom:12px; }
+.side .guide-target { scroll-margin-top:55px; scroll-margin-bottom:8px; }
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">ELECTRONIC WARFARE · V0.8.3</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
-<div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.8.4</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
 <aside class="side"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
-<div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText"></p><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
+<div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.3 · ELECTRONIC WARFARE</span><span>Local autosave</span></div><p class="notice">Manage electronic support, approximate signals and shared contacts. Practice all 28 Academy lessons.</p></div></div>
-<div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></section></div>
-<div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></section></div>
-<div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><div id="objectiveResult" class="objectiveResult" hidden></div><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></section></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.4 · GUIDED ACADEMY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden aria-live="polite"></div><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></section></div>
+<div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden aria-live="polite"></div><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></section></div>
+<div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden aria-live="polite"></div><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><div id="objectiveResult" class="objectiveResult" hidden></div><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></section></div>
 <script>
 // ==== 00-bootstrap.js ====
 'use strict';
@@ -1759,6 +1814,7 @@ function appendSensorControls(u,p){
     for(let m of ['active','passive']){
       let b=document.createElement('button');
       b.textContent=m==='active'?'Active radar':'Passive';
+      b.dataset.guide='radar-'+m;
       b.className=(u.radar===m?'active':'');
       b.onclick=()=>setRadar(u,m);
       ops.append(b)
@@ -2017,7 +2073,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.3';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.4';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch views or disable Red AI in sandbox controls.':'Select a Blue unit to issue orders.';
   $('battlelog').classList.add('hidden');
@@ -2034,7 +2090,11 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
     selected=u.id;
     orderRoute(u,300,300)
   }
+  if(m==='academy'&&Number.isInteger(lessonIndex)&&lesson===6){
+    game.units.find(u=>u.id==='B03').roe='defensive';
+  }
   if(m==='academy'&&Number.isInteger(lessonIndex)&&lesson===8){
+    selected=null;
     log('Training record: inspect Falcon Flight and review this sample event.','training')
   }
   if(m==='academy'&&Number.isInteger(lessonIndex)&&lesson===17){
@@ -2048,6 +2108,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
     normalizeTerrain(u);
     syncObjectiveFacilities()
   }
+  if(m==='academy')resetCoach();
   detect();
   renderPanel();
   updateLesson();
@@ -2073,6 +2134,7 @@ function select(id){
   orderError='';
   let u=getUnit();
   if(u&&u.side==='blue'){
+    if(mode==='academy'&&lesson===8)lessonFlags.inspect=true;
     lessonFlags.select=true;
     if(mode==='academy'&&lesson===4&&lessonFlags.pausePressed)lessonFlags.pauseInspect=true
   }
@@ -2162,7 +2224,7 @@ function renderPanel(){
     }
     dirty=true
   };
-  if(own&&mode==='academy'&&lesson>=8)lessonFlags.inspect=true;
+
   renderRoster()
 }
 function renderRoster(){
@@ -2562,8 +2624,9 @@ function updateLesson(){
   a.classList.toggle('show',mode==='academy');
   if(mode!=='academy')return;
   let l=lessons[lesson],done=!!l[2]();
-  $('lessonTitle').textContent=(practice?'PRACTICE':'COMMAND ACADEMY')+' · '+(lesson+1)+' / '+lessons.length+' — '+l[0];
-  $('lessonText').textContent=l[1];
+  if(done&&speed)setSpeed(0);
+  $('lessonTitle').textContent=(practice?'PRACTICE':'COMMAND ACADEMY')+' · '+(lesson===lessons.length-1?'COMPLETE':(lesson+1)+' / '+(lessons.length-1))+' — '+l[0];
+  refreshCoach();
   $('lessonNext').textContent=practice?'Finish practice':lesson===lessons.length-1?'Main menu':'Next lesson';
   $('lessonNext').disabled=!done;
   $('lessonRetry').hidden=lesson===lessons.length-1;
@@ -2591,13 +2654,8 @@ $('lessonNext').onclick=()=>{
     return
   }
   if(lessons[lesson][2]()){
-    lesson++;
-    setSpeed(0);
-    prepareLesson();
-    detect();
-    renderPanel();
-    updateLesson();
-    storeGame()
+    rememberLesson();
+    start('academy',true,lesson+1,false)
   }
 };
 
@@ -2620,7 +2678,8 @@ function openMenu(){
 }
 $('menuBtn').onclick=openMenu;
 $('resume').onclick=()=>{
-  $('menu').hidden=true
+  $('menu').hidden=true;
+  refreshCoach()
 };
 $('restart').onclick=()=>{
   if(practice){
@@ -3267,6 +3326,7 @@ function frame(now){
     dirty=false
   }
   if(now-lastUI>250){
+    if(mode==='academy')refreshCoach();
     timeText();
     let u=getUnit();
     if(u&&usingTracks()&&!friendly(u)){
@@ -3519,6 +3579,7 @@ function missionTypeUI(){
     cb.type='checkbox';
     cb.value=u.id;
     cb.checked=u.id===selected;
+    lab.dataset.guide='mission-'+u.id;
     lab.append(cb,document.createTextNode(u.name+' · '+u.id+(activeMission(u)?' (assigned)':'')));
     $('missionUnits').append(lab)
   }
@@ -3928,6 +3989,7 @@ function appendSupplyControls(u,p){
 function supplyButton(text,fn){
   let b=document.createElement('button');
   b.textContent=text;
+  b.dataset.guide=text;
   b.onclick=fn;
   return b
 }
@@ -4014,6 +4076,7 @@ function refreshSupply(){
   for(let c of game.units.filter(v=>v.side===perspective&&v.type==='logistics')){
     let tile=document.createElement('div');
     tile.className='supplyTile';
+    tile.dataset.guide='convoy-'+c.id;
     let t=document.createElement('strong');
     t.textContent=c.name+' · '+(alive(c)?'Cargo '+Math.round(c.cargo)+' / 180':'Lost');
     let d=document.createElement('small');
@@ -4022,6 +4085,7 @@ function refreshSupply(){
     if(controllable(c)){
       let sel=document.createElement('select');
       sel.setAttribute('aria-label','Delivery destination');
+      sel.dataset.guide='delivery-'+c.id;
       for(let f of [...facilities.filter(f=>f.side===c.side&&f.kind!=='depot'),...game.units.filter(v=>v.side===c.side&&v.type==='ground'&&alive(v))]){
         let op=document.createElement('option');
         op.value=f.id;
@@ -4388,6 +4452,7 @@ function renderObjectives(){
   for(let o of objectives){
     let row=document.createElement('div');
     row.className='objectiveTile';
+    row.dataset.guide='objective-'+o.id;
     let t=document.createElement('strong');
     t.textContent=o.name+' · '+o.kind;
     let detail=document.createElement('small');
@@ -4524,6 +4589,7 @@ function appendEWControls(u,p){
     for(let key of ewModes){
       let b=document.createElement('button');
       b.textContent=ewNames[key];
+      b.dataset.guide='ew-'+key;
       b.className=u.ewMode===key?'active':'';
       b.onclick=()=>{
         if(!controllable(u))return;
@@ -4544,6 +4610,7 @@ function appendEWControls(u,p){
   if(controllable(u)&&(u.type==='air'||u.type==='naval')){
     let b=document.createElement('button');
     b.textContent='Countermeasures: '+(u.ewShield?'On':'Off');
+    b.dataset.guide='countermeasures';
     b.title='Reduced incoming game damage at a small sensor penalty';
     b.className=u.ewShield?'active':'';
     b.onclick=()=>{
@@ -4674,6 +4741,219 @@ function ewLessonStatus(){
     'Assign Prism and wait on station.'
   ][lesson-22]||''
 }
+
+// ==== 18-guided-academy.js ====
+// Guided Academy layer. All objectives are checked by the real game engine.
+// Guidance never issues an order, changes a mission, or grants completion.
+let coachLast='',coachMarked=[],coachCurrent=null,coachHintOpen=false;
+const coachUnit=id=>game?.units.find(u=>u.id===id);
+const coachButton=(text,selector,hint)=>({text,selector,hint});
+const coachMap=(text,point,hint)=>({text,point,hint});
+const coachPoint=(id,label)=>({id,label});
+const coachArea=(x,y,label='Training area')=>({x,y,label});
+const coachTag=key=>'[data-guide="'+key+'"]';
+const coachRun=(text,hint='Time is paused. Tap 20× to advance the simulation; pause whenever you need.')=>coachButton(text,'[data-speed="20"]',hint);
+function coachRunning(text,hint,point){
+  return speed?{text,hint,point}:coachRun('Tap 20×. '+text,hint)
+}
+function coachSelect(id,reason){
+  let name=coachUnit(id)?.name||id;
+  if(!$('unitlist').classList.contains('hidden'))return coachButton('Tap '+name+' ('+id+') in Units.','[data-unit="'+id+'"]',reason);
+  return {...coachMap('Select '+name+' ('+id+').',coachPoint(id,name),reason),selector:'#rosterBtn'};
+}
+function coachMove(id,point,description){
+  if(selected!==id)return coachSelect(id,'Select the highlighted formation or open Units and choose its name.');
+  if(!ordering)return coachButton('Tap Move order in the command panel.','#move','A movement order selects a destination; the unit only moves while time runs.');
+  return coachMap(description,point,'Tap inside the gold ring. If the target is outside the viewport, use Show me to center it.');
+}
+function coachMission(type,ids,point,reason){
+  let m=missions.find(m=>m.type===type&&ids.every(id=>m.units.includes(id)));
+  if(m)return coachRunning('Wait for the formation'+(ids.length>1?'s':'')+' to reach station.',reason,coachArea(m.x,m.y,'Mission area'));
+  if(draft?.type===type&&ids.every(id=>draft.ids.includes(id)))return coachMap('Tap the highlighted area to assign the mission.',point,reason);
+  if($('missionModal').hidden)return coachButton('Tap Missions in the command panel.','#missionBtn',reason);
+  if($('missionType').value!==type)return coachButton('Set New mission to '+MISSION_TYPES[type].name+'.','#missionType','Tap the dropdown and select the named mission type.');
+  const checked=[...$('missionUnits').querySelectorAll('input:checked')].map(c=>c.value);
+  let missing=ids.find(id=>!checked.includes(id));
+  if(missing)return coachButton('Check '+coachUnit(missing).name+' ('+missing+').',coachTag('mission-'+missing),'Use the checkbox beside the formation name.');
+  let extra=checked.find(id=>!ids.includes(id));
+  if(extra)return coachButton('Uncheck '+coachUnit(extra).name+'; keep the training formations selected.',coachTag('mission-'+extra),'Only the requested formations are needed for this drill.');
+  return coachButton('Tap Choose area on map.','#missionPick','This closes the planner. The gold ring marks a suitable mission location.');
+}
+function coachStage(){
+  const f=lessonFlags,a=coachUnit('B03'),g=coachUnit('B01'),p=coachUnit('B08'),t=coachUnit('R01'),c=coachUnit('B07'),target=objectives.find(o=>o.id==='WESTWATCH');
+  const B=(text,selector,hint)=>coachButton(text,selector,hint);
+  const S=(id,hint)=>coachSelect(id,hint);
+  const M=(text,point,hint)=>coachMap(text,point,hint);
+  const isModal=(! $('missionModal').hidden?'mission':!$('supplyModal').hidden?'supply':!$('objectiveModal').hidden?'objective':null);
+  // Even if a lesson completes when opening a modal, make closing it the next visible instruction.
+  if(lessons[lesson][2]()){
+    if(isModal)return B(lesson===12?'Review each installation’s stock and capacity, then tap Close.':lesson===15?'Review Blue, Red and neutral ownership, then tap Close.':'Objective complete. Tap Close to return to the lesson.','#'+isModal+'Close','The exercise has registered successfully. Next lesson becomes available on the main screen.');
+    return B(lesson===28?'All 28 lessons complete. Return to the main menu.':'Objective complete. Tap '+(practice?'Finish practice':'Next lesson')+'.','#lessonNext','Your completed objective is recorded. You can replay any lesson from Lessons.');
+  }
+  if(isModal&&!(isModal==='mission'&&[9,10,11,27].includes(lesson))&&!(isModal==='supply'&&[12,13,14].includes(lesson))&&!(isModal==='objective'&&[15,16].includes(lesson)))return B('Tap Close to return to the lesson.','#'+isModal+'Close','This panel is not required for the current objective.');
+  switch(lesson){
+    case 0:
+      if(!f.pan)return B('Drag the map with one finger.','#canvas','Move your finger across the map, then lift it. This pans the camera without moving units.');
+      return B('Pinch the map or tap + to zoom in.','#zin','Zoom changes only the map view. Use the minus button to zoom back out.');
+    case 1:return S('B01','Blue formations are yours. Tap the gold-ringed infantry marker or open Units.');
+    case 2:{
+      const u=getUnit();
+      if(!u||!controllable(u)||u.id!=='B01')return S('B01','The first drill uses a ground formation, which must remain on land.');
+      return coachMove('B01',coachArea(325,265,'Land destination'),'Tap the gold-ringed land destination.');
+    }
+    case 3:return coachRunning('Wait until 1st Infantry Group arrives.', 'Simulation speed controls how quickly orders execute. The training formation has a route already assigned.',coachPoint('B01','Moving infantry'));
+    case 4:
+      if(!f.pausePressed||speed!==0)return B('Tap Ⅱ Pause in the time controls.','[data-speed="0"]','Pause freezes the simulation so you can inspect formations safely.');
+      if(selected&&friendly(getUnit()))return B('Tap Locate, or select another Blue formation.','#focus','Locate centers the camera on the selected formation.');
+      return S('B01','Select a formation while paused to inspect it.');
+    case 5:
+      if(!f.order)return coachMove('B03',coachArea(690,425,'Vesper Island'),'Tap the highlighted area near Vesper Island.');
+      return coachRunning('Wait for the training contact to appear.','Falcon detects contacts within its sensor range. The contact counter increases when the training target is revealed.',coachArea(720,449,'Vesper Island'));
+    case 6:
+      if(selected!=='B03')return S('B03','Rules of engagement are set for each formation.');
+      if(!f.holdFire)return B(a.roe==='hold'?'Choose Defensive only, then switch back to Hold fire.':'Open Rules of engagement and choose Hold fire.','#roe','Hold fire prevents automatic engagement even when a contact is close.');
+      return B('Set Rules of engagement to Weapons free.','#roe','Weapons free permits automatic engagement of eligible hostile contacts. Defensive only responds to an attacker.');
+    case 7:
+      if(selected!=='B03')return S('B03','Use Falcon for this fictional training engagement.');
+      if(a.roe!=='free'||!f.freeFire)return B(a.roe==='free'?'Choose Hold fire, then Weapons free.':'Set Rules of engagement to Weapons free.','#roe','The training unit starts paused. The game checks its engagement automatically.');
+      if(!f.order)return coachMove('B03',coachArea(720,449,'Training area'),'Tap the highlighted training area near Vesper Island.');
+      return coachRunning('Wait for Falcon to register an engagement.','The inner ring denotes the engagement range in this simulation. The combat log records an engagement when the objective is met.',coachPoint('B03','Falcon Flight'));
+    case 8:
+      if(!f.inspect)return S('B03','A friendly formation shows strength, ammunition, fuel and morale in the readiness panel.');
+      return B('Tap Log to review the training record.','#logBtn','The battle log records simulation events and helps you understand what happened.');
+    case 9:return coachMission('recon',['B03'],coachArea(520,300,'Recon area'),'Recon missions use assigned air formations to observe an area. Let Falcon reach its patrol station.');
+    case 10:return coachMission('sea',['B05'],coachArea(610,590,'Water patrol'),'Maritime patrols must be assigned to water. Kestrel will move to a legal patrol station.');
+    case 11:return coachMission('joint',['B01','B03'],coachArea(330,290,'Land support area'),'Joint support uses compatible formations from different domains. Both infantry and Falcon must reach their stations.');
+    case 12:return B('Tap Supply to inspect installation stock.','#supplyBtn','Depots, airfields and ports hold finite supply points. Aircraft and ships need compatible installations.');
+    case 13:
+      if(a.supplyOrder)return coachRunning('Wait for Falcon to return and recover.', 'Falcon travels to Alder Airfield, lands and consumes stock while recovering.',coachPoint('B03','Falcon return'));
+      if(selected!=='B03')return S('B03','Select the reduced-readiness training aircraft so its resupply options appear.');
+      if($('supplyModal').hidden)return B('Tap Supply.','#supplyBtn','The selected formation can request a return to a compatible installation.');
+      return B('Tap Resupply now for Falcon Flight.','#supplySelected '+coachTag('Resupply now'),'The return order sends Falcon to Alder Airfield. Resume time after the panel closes.');
+    case 14:
+      if(c.convoyOrder){
+        if(!$('supplyModal').hidden)return B('Delivery assigned. Tap Close.','#supplyClose','The convoy must load at a depot, travel to Alder Airfield and unload supplies.');
+        return coachRunning('Wait for the delivery to arrive.','The convoy automatically loads, moves and unloads. Follow the blue logistics marker.',coachPoint('B07','Supply convoy'));
+      }
+      if($('supplyModal').hidden)return B('Tap Supply.','#supplyBtn','Scroll to Supply convoys to replenish an installation.');
+      if(document.querySelectorAll(coachTag('delivery-B07'))[0]?.value!=='BA')return B('Under Blue Supply Convoy, choose Alder Airfield.',coachTag('delivery-B07'),'Use the Delivery destination dropdown.');
+      return B('Tap Start delivery for Blue Supply Convoy.',coachTag('convoy-B07')+' '+coachTag('Start delivery'),'This assigns the route. Close the panel and advance time.');
+    case 15:return B('Tap Objectives to inspect the territory ledger.','#objectiveBtn','The ledger shows who owns each location, including neutral and contested objectives.');
+    case 16:
+      if(g.gx!==null|| (Math.hypot(g.x-target.x,g.y-target.y)<40))return coachRunning('Wait for Westwatch to become Blue.','Ground formations must remain at the objective long enough to capture it.',coachArea(target.x,target.y,'Westwatch'));
+      if(selected!=='B01')return S('B01','Only eligible ground formations can capture objectives.');
+      if($('objectiveModal').hidden)return B('Tap Objectives.','#objectiveBtn','Find the neutral Westwatch objective.');
+      return B('Tap Capture / move at Westwatch.',coachTag('objective-WESTWATCH')+' '+coachTag('Capture / move'),'This creates a movement order for the selected infantry group.');
+    case 17:return coachRunning('Keep infantry at Westwatch: '+Math.floor(f.holdSeconds||0)+' / 30 seconds.','The clock must run for 30 simulation seconds without losing control. B01 is already positioned.',coachArea(target.x,target.y,'Hold Westwatch'));
+    case 18:
+      if(selected!=='B03')return S('B03','Inspect Falcon’s readiness and fuel before resuming.');
+      return coachRunning(f.fuelBingo?'Watch Falcon land and recover.':'Watch Falcon burn fuel and automatically return at bingo.','Fuel falls while airborne even without a move order. Bingo is the reserve needed to return to a friendly airfield.',coachPoint('B03','Falcon Flight'));
+    case 19:
+      if(selected!=='B03')return S('B03','Falcon’s radar is controlled in the Sensors section.');
+      return f.radarAcquired?B('Tap Passive. Watch the live contact disappear.',coachTag('radar-passive'),'Passive reduces detection range. The contact becomes last known.'):B('Tap Active radar. Watch for a live contact.',coachTag('radar-active'),'Active radar extends the simulated detection range at the cost of increased visibility.');
+    case 20:
+      if(!f.classified)return coachRunning('Watch the contact become Confirmed.','Observation increases classification confidence. The counter and marker update as the contact is tracked.',coachPoint('R01','Training contact'));
+      return S('R01','Tap the confirmed contact to inspect its classification. The roster also lists tracked contacts.');
+    case 21:
+      if(book().R01&&!book().R01.live)return S('R01','Inspect the dashed last-known marker or choose it from Units. Its position is not live.');
+      if(selected!=='B03')return S('B03','Switch the observing aircraft to passive to lose live tracking.');
+      return B('Tap Passive to create a last-known contact.',coachTag('radar-passive'),'Last-known contacts remain for a limited simulation time. Inspect one before it expires.');
+    case 22:
+      if(selected!=='B08')return S('B08','Prism is an electronic support formation.');
+      if(!ewOverlay)return B('Tap EW: Off to turn the overlay on.','#ewBtn','The overlay displays fictional signal and support effects on the map.');
+      return B('Tap Jam in Electronic support.',coachTag('ew-jam'),'The exercise checks that the training signal reduces simulated sensor quality.');
+    case 23:
+      if(selected!=='B08')return S('B08','Select the signal aircraft.');
+      if(!ewOverlay)return B('Tap EW: Off to turn the overlay on.','#ewBtn','The overlay shows approximate emissions.');
+      return B('Tap Listen in Electronic support.',coachTag('ew-listen'),'Listen reveals an approximate signal marker instead of a precise target.');
+    case 24:
+      if(selected!=='B08')return S('B08','Choose Prism’s electronic support mode.');
+      return B('Tap Decoy in Electronic support.',coachTag('ew-decoy'),'Decoy creates a synthetic signal in the opposing simulated contact picture; it is not attackable.');
+    case 25:
+      if(selected!=='B08')return S('B08','Choose Prism’s electronic support mode.');
+      if(p.ewMode!=='disrupt')return B('Tap Disrupt in Electronic support.',coachTag('ew-disrupt'),'Disrupt reduces shared-contact quality in this simulation.');
+      return coachRunning('Wait for the disruption check.','The exercise registers after simulation time advances.');
+    case 26:
+      if(selected!=='B03')return S('B03','Falcon has defensive countermeasures.');
+      if(!a.ewShield)return B('Tap Countermeasures: Off to enable them.',coachTag('countermeasures'),'Countermeasures trade a small sensor penalty for reduced simulated incoming damage.');
+      return coachRunning('Wait for the countermeasures check.','The objective registers when the simulation is running.');
+    case 27:return coachMission('ew',['B08'],coachArea(630,345,'Support area'),'Electronic support activates when Prism reaches its assigned station.');
+    default:return B('Select Next lesson.','#lessonNext','Continue when ready.');
+  }
+}
+function clearCoach(){
+  for(const e of coachMarked)e.classList.remove('guide-target');
+  coachMarked=[];
+  $('guideMarker').hidden=true;
+  for(const n of ['mission','supply','objective'])$(n+'Guide').hidden=true;
+  coachLast='';
+}
+function resetCoach(){
+  clearCoach();
+  coachHintOpen=false;
+  $('lessonHint').hidden=true;
+  $('guideHint').setAttribute('aria-expanded','false');
+}
+function coachPosition(point){
+  if(!point)return null;
+  if(point.id){
+    const u=coachUnit(point.id);
+    if(!u||!viewable(u))return null;
+    let q=trackPos(u);
+    return {x:q.x,y:q.y,p:markerPos.get(u.id)||screen(q.x,q.y),label:point.label};
+  }
+  return {x:point.x,y:point.y,p:screen(point.x,point.y),label:point.label};
+}
+function refreshCoach(){
+  if(mode!=='academy'||!game||!$('menu').hidden){
+    if(coachLast)clearCoach();
+    return
+  }
+  const state=coachStage();
+  coachCurrent=state;
+  const key=state.selector+'|'+(state.point?.id||state.point?.label||'')+'|'+state.text.replace(/\d+ \/ 30/g,'n / 30');
+  const changed=key!==coachLast;
+  const mark=state.selector?[...document.querySelectorAll(state.selector)]:[];
+  for(const e of coachMarked)if(!mark.includes(e))e.classList.remove('guide-target');
+  for(const e of mark)e.classList.add('guide-target');
+  coachMarked=mark;
+  setTextIfChanged($('lessonText'),state.text);
+  setTextIfChanged($('lessonHint'),state.hint||lessons[lesson][1]);
+  $('lessonHint').hidden=!coachHintOpen;
+  $('guideLocate').hidden=(!state.selector&&!state.point)||state.selector==='#canvas';
+  if(changed){
+    coachLast=key;
+    if(mark.length&&state.selector!=='#canvas'&&state.selector!=='#lessonNext'&&state.selector!=='#rosterBtn'&&state.selector!=='#ewBtn'&&state.selector!=='#missionBtn'&&state.selector!=='#supplyBtn'&&state.selector!=='#objectiveBtn'&&state.selector!=='#logBtn'&&!state.selector.startsWith('[data-speed'))mark[0].scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  for(const n of ['mission','supply','objective']){
+    const el=$(n+'Guide'),open=!$(n+'Modal').hidden;
+    el.hidden=!open;
+    if(open)setTextIfChanged(el,state.text)
+  }
+  const ring=$('guideMarker'),pos=coachPosition(state.point);
+  if(pos&&pos.p[0]>15&&pos.p[0]<width-15&&pos.p[1]>15&&pos.p[1]<height-15){
+    ring.hidden=false;
+    ring.style.left=pos.p[0]+'px';
+    ring.style.top=pos.p[1]+'px';
+    setTextIfChanged(ring.querySelector('span'),pos.label);
+  }else ring.hidden=true;
+}
+$('guideHint').onclick=()=>{
+  coachHintOpen=!coachHintOpen;
+  $('guideHint').setAttribute('aria-expanded',String(coachHintOpen));
+  refreshCoach()
+};
+$('guideLocate').onclick=()=>{
+  const s=coachCurrent;
+  if(!s)return;
+  const p=coachPosition(s.point);
+  if(p){
+    cam.x=p.x;cam.y=p.y;cam.z=Math.max(1.4,cam.z);
+    clampCam();dirty=true;draw();refreshCoach()
+  }else if(s.selector){
+    document.querySelectorAll(s.selector)[0]?.scrollIntoView({block:'center',inline:'nearest'})
+  }
+};
 
 // ==== 17-launch.js ====
 window.addEventListener('pagehide',storeGame);
