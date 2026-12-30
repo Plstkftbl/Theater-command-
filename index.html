@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.6.2</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.7.1</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1449,14 +1449,20 @@ footer button {
 /* Combined platform + electronic warfare badge. */
 .unitGlyph.ewGlyph {width:42px; height:24px;}
 .uniticon .unitGlyph.ewGlyph {width:44px; height:28px;}
+
+/* V0.8.7 installation-level logistics */
+.shipmentStatus {color:#e8d8a6;line-height:1.45;overflow-wrap:anywhere}
+.supplyTile .orders .deliveryAction:not(:disabled){border-color:#a9d9b0;color:#d2f0d7;background:#214734}
+.supplyTile .orders .deliveryAction:disabled{opacity:.65}
+.supplyTile .orders button[aria-pressed="true"]{border-color:#a9d9b0;color:#d2f0d7}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.8.6.2</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.8.7.1</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
 <aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.6.2 · GUIDED ACADEMY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.7.1 · LOGISTICS HOTFIX</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><div id="objectiveResult" class="objectiveResult" hidden></div><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
@@ -2002,6 +2008,7 @@ function upgrade(u){
     cargo:clamp(u.cargo??0,0,180),
     supplyOrder:u.supplyOrder||null,
     convoyOrder:u.convoyOrder||null,
+    recoveryOrder:u.type==='logistics'&&typeof u.recoveryOrder?.depot==='string'?{depot:u.recoveryOrder.depot}:null,
     roe:u.type==='logistics'||ewCapable(u)?'hold':(['hold','defensive','free'].includes(u.roe)?u.roe:'free')
   };
 }
@@ -2084,7 +2091,7 @@ function meter(name,value){
   return '<div class="meter"><span>'+name+'<b>'+v+'%</b></span><i><em class="'+(v<35?'low':'')+'" style="width:'+v+'%"></em></i></div>'
 }
 function stateLabel(u){
-  return !alive(u)?'Lost':u.supplyOrder?'Resupply':u.convoyOrder?'Convoy':u.fuel<=0?'No fuel':u.engaging?'Engaging':u.tx!==null?'Moving':activeMission(u)?'On mission':'Holding'
+  return !alive(u)?'Lost':u.recoveryOrder?'Recovery tow':u.supplyOrder?'Resupply':u.convoyOrder?'Convoy':u.fuel<=0?'No fuel':u.engaging?'Engaging':u.tx!==null?'Moving':activeMission(u)?'On mission':'Holding'
 }
 
 // ==== 05-save-session.js ====
@@ -2221,7 +2228,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.6.2';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.7.1';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch views or disable Red AI in sandbox controls.':'Select a Blue unit to issue orders.';
   $('battlelog').classList.add('hidden');
@@ -2317,7 +2324,7 @@ function renderPanel(){
     return
   }
   let moving=u.tx!==null,own=friendly(u),f=faction(u),can=controllable(u),state=own?stateLabel(u):'Detected';
-  p.innerHTML='<div class="unithead"><div class="uniticon" style="color:'+f.color+'">'+unitGlyph(u)+'</div><div><h3>'+u.name+'</h3><p>'+f.name+' force · '+u.type+' formation</p></div></div>'+unitPurposeHTML(u)+'<div class="stats"><div><small>UNIT ID</small><b>'+u.id+'</b></div><div><small>STATUS</small><b id="unitState">'+state+'</b></div><div><small>GRID</small><b id="gridPos">'+Math.round(u.x/10)+' / '+Math.round(u.y/10)+'</b></div></div>'+ (own?'<div id="readiness" class="readiness">'+meter('Strength',u.hp)+meter('Ammo',u.ammo)+meter('Fuel',u.fuel)+meter('Morale',u.morale)+'</div><div class="rangeNote">Terrain: <span id="terrainName">'+terrainName(u)+'</span> · Sensor '+Math.round(sensor(u))+' · Engagement '+range(u)+' grid units</div><div class="roe"><label for="roe">Rules of engagement</label><select id="roe" '+(!can?'disabled':'')+'><option value="hold">Hold fire</option><option value="defensive">Defensive only</option><option value="free">Weapons free</option></select></div>':'<p class="rangeNote">Tracked contact · readiness and orders unknown.</p>')+'<div class="orders"><button id="move" class="primary" '+(!can?'disabled':'')+'>'+ (ordering?'Cancel order':'Move order')+'</button><button id="hold" '+(!can||(!moving&&!activeMission(u)&&!u.supplyOrder&&!u.convoyOrder)?'disabled':'')+'>Hold</button><button id="focus">Locate</button></div>';
+  p.innerHTML='<div class="unithead"><div class="uniticon" style="color:'+f.color+'">'+unitGlyph(u)+'</div><div><h3>'+u.name+'</h3><p>'+f.name+' force · '+u.type+' formation</p></div></div>'+unitPurposeHTML(u)+'<div class="stats"><div><small>UNIT ID</small><b>'+u.id+'</b></div><div><small>STATUS</small><b id="unitState">'+state+'</b></div><div><small>GRID</small><b id="gridPos">'+Math.round(u.x/10)+' / '+Math.round(u.y/10)+'</b></div></div>'+ (own?'<div id="readiness" class="readiness">'+meter('Strength',u.hp)+meter('Ammo',u.ammo)+meter('Fuel',u.fuel)+meter('Morale',u.morale)+'</div><div class="rangeNote">Terrain: <span id="terrainName">'+terrainName(u)+'</span> · Sensor '+Math.round(sensor(u))+' · Engagement '+range(u)+' grid units</div><div class="roe"><label for="roe">Rules of engagement</label><select id="roe" '+(!can?'disabled':'')+'><option value="hold">Hold fire</option><option value="defensive">Defensive only</option><option value="free">Weapons free</option></select></div>':'<p class="rangeNote">Tracked contact · readiness and orders unknown.</p>')+'<div class="orders"><button id="move" class="primary" '+(!can?'disabled':'')+'>'+ (ordering?'Cancel order':'Move order')+'</button><button id="hold" '+(!can||(!moving&&!activeMission(u)&&!u.supplyOrder&&!u.convoyOrder&&!u.recoveryOrder)?'disabled':'')+'>Hold</button><button id="focus">Locate</button></div>';
   if(own){
     appendSensorControls(u,p);
     appendEWControls(u,p);
@@ -2535,7 +2542,7 @@ const lessons=[
   ],
   [
     'Supply transport',
-    'Open Supply, choose Alder Airfield as the Blue Supply Convoy destination and start a delivery. Resume time until stock is delivered.',
+    'Open Supply and tap Request delivery at Alder Airfield. Close the panel and resume time until the convoy delivers stock.',
     ()=>lessonFlags.supplyDelivered
   ],
   ['Territorial control','Open Objectives to inspect the territory ledger and ownership colors.',()=>lessonFlags.objectiveInspect],
@@ -3190,18 +3197,23 @@ function drawBackground(){
 let markerPos=new Map(),markerOffsets=new Map(),markerSettling=false,markerScope='';
 function resetMarkerLayout(){markerPos.clear();markerOffsets.clear();markerSettling=false;markerScope=''}
 function spreadMarkers(list){
-  let m=list.filter(u=>friendly(u)&&alive(u)).map(u=>({u,p:screen(u.x,u.y)}));
+  const scope=String(mode)+'|'+perspective;
+  if(scope!==markerScope){resetMarkerLayout();markerScope=scope}
+  let m=list.filter(u=>friendly(u)&&alive(u)).sort((a,b)=>a.id.localeCompare(b.id)).map(u=>({u,p:screen(u.x,u.y)}));
   for(let k=0;k<30;k++)for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){
     let a=m[i].p,b=m[j].p,dx=b[0]-a[0],dy=b[1]-a[1],ox=36-Math.abs(dx),oy=46-Math.abs(dy);
     if(ox<=0||oy<=0)continue;
-    let axis=ox<oy?0:1,push=(axis?oy:ox)/2,sign=(axis?dy:dx)<0?-1:1;
+    let axis=ox<oy?0:1,delta=axis?dy:dx,sign=delta<0?-1:1;
+    // Near a tie, retain the previous screen ordering so two crossing symbols
+    // don't swap sides at every tiny change in simulation coordinates.
+    let pa=markerOffsets.get(m[i].u.id),pb=markerOffsets.get(m[j].u.id);
+    if(Math.abs(delta)<8&&pa&&pb&&Math.abs(pb[axis]-pa[axis])>8)sign=pb[axis]>pa[axis]?1:-1;
+    let push=((axis?46:36)-sign*delta)/2;
     a[axis]-=push*sign;
     b[axis]+=push*sign
   }
   // Interpolate only screen-space offsets, never world positions. Keep camera
   // motion instant and hit testing aligned with the actual displayed symbol.
-  const scope=String(mode)+'|'+perspective;
-  if(scope!==markerScope){resetMarkerLayout();markerScope=scope}
   const nextOffsets=new Map(),nextPos=new Map();
   markerSettling=false;
   for(const {u,p} of m){
@@ -3331,7 +3343,7 @@ function draw(){
       ctx.lineWidth=1.5;
       ctx.setLineDash([6,5]);
       ctx.beginPath();
-      ctx.moveTo(x,y);
+      ctx.moveTo(ax,ay);
       for(let pt of path)ctx.lineTo(...screen(...pt));
       ctx.stroke();
       ctx.setLineDash([]);
@@ -3525,9 +3537,10 @@ function tick(dt){
     }
     for(let u of game.units)airStep(u,sim);
     for(let u of game.units){
-      if(!alive(u)||u.tx===null||u.fuel<=0)continue;
-      let dx=u.tx-u.x,dy=u.ty-u.y,d=Math.hypot(dx,dy),step=u.rate*faction(u).perks.speed*sim*(.65+.35*u.morale/100)*movementFactor(u);
-      if(mode==='academy'?lesson>=5&&!trainingFlight(u):u.type!=='air')u.fuel=clamp(u.fuel-profile(u).fuel*sim);
+      let towing=u.type==='logistics'&&!!u.recoveryOrder;
+      if(!alive(u)||u.tx===null||u.fuel<=0&&!towing)continue;
+      let dx=u.tx-u.x,dy=u.ty-u.y,d=Math.hypot(dx,dy),step=u.rate*faction(u).perks.speed*sim*(.65+.35*u.morale/100)*movementFactor(u)*(towing?RECOVERY_SPEED:1);
+      if(!towing&&(mode==='academy'?lesson>=5&&!trainingFlight(u):u.type!=='air'))u.fuel=clamp(u.fuel-profile(u).fuel*sim);
       let next=step>=d?[u.tx,u.ty]:[u.x+dx/d*step,u.y+dy/d*step];
       if(!segmentOK(domain(u),[u.x,u.y],next)){
         clearRoute(u);
@@ -3594,7 +3607,7 @@ function frame(now){
         }
         if($('ewStatus'))setTextIfChanged($('ewStatus'),ewSummary(u));
         if($('ewExplanation'))setTextIfChanged($('ewExplanation'),ewModeExplanation(u));
-        if($('hold'))$('hold').disabled=!controllable(u)||(u.tx===null&&!activeMission(u)&&!u.supplyOrder&&!u.convoyOrder)
+        if($('hold'))$('hold').disabled=!controllable(u)||(u.tx===null&&!activeMission(u)&&!u.supplyOrder&&!u.convoyOrder&&!u.recoveryOrder)
       }
     }
     lastUI=now
@@ -3977,7 +3990,8 @@ let facilities=restoreFacilities();
 function restoreFacilities(saved){
   return SUPPLY_SITES.map(f=>{
     let old=Array.isArray(saved)?saved.find(v=>v.id===f.id):null;
-    return {...f,stock:clamp(old&&Number.isFinite(old.stock)?old.stock:f.capacity*.8,0,f.capacity)}
+    return {...f,stock:clamp(old&&Number.isFinite(old.stock)?old.stock:f.capacity*.8,0,f.capacity),
+      requestedAt:Number.isFinite(old?.requestedAt)?old.requestedAt:null,autoReplenish:!!old?.autoReplenish}
   })
 }
 function sitePoint(f,d){
@@ -3989,6 +4003,7 @@ function compatible(u,f){
 function cancelSupply(u,clear=true){
   u.supplyOrder=null;
   u.convoyOrder=null;
+  u.recoveryOrder=null;
   u.supplyWait=0;
   if(clear)clearRoute(u)
 }
@@ -3996,10 +4011,17 @@ function supplyStatus(u){
   if(u.type==='air'&&alive(u)&&!hasFriendlyAirfield(u))return '⚠ No friendly airfield · return unavailable';
   if(u.type==='logistics'){
     let f=deliveryPoint(u.convoyOrder?.destination,u.side);
-    return 'Cargo '+Math.round(u.cargo||0)+' / 180 pts · '+(f?(u.convoyOrder.phase==='load'?'Loading / returning':'Delivering to '+f.name):'Idle')
+    let o=u.convoyOrder;
+    if(!alive(u))return 'Convoy lost';
+    if(u.recoveryOrder){
+      let depot=facilities.find(d=>d.id===u.recoveryOrder.depot&&d.side===u.side);
+      return 'Recovery tow · '+(depot?.name||'depot unavailable')+' · '+Math.round(u.cargo||0)+' pts retained'
+    }
+    if(u.fuel<=0)return 'Out of fuel · stranded · Recover convoy in Supply';
+    return 'Cargo '+Math.round(u.cargo||0)+' / 180 pts · '+(f?(o.phase==='wait'?'Standing by':o.phase==='load'?'Loading / returning for '+f.name:'Delivering to '+f.name):u.tx!==null?'Moving independently':'Idle')
   }
   let f=facilities.find(f=>f.id===u.supplyOrder?.site);
-  return f?'Resupply · '+f.name+' · '+(u.tx!==null?'En route':f.stock<1?'Waiting for stock':'Recovering'):'Auto resupply '+(u.autoSupply?'ON':'OFF')
+  return f?'Resupply · '+f.name+' · '+(u.tx!==null?(u.fuel<=0?'Stranded · no fuel':'En route'):u.threat>0?'Recovery suspended · under threat':f.stock<1?'Waiting for stock · request delivery in Supply':u.fuel<=0&&dist(u,f)>40?'Out of fuel':'Recovering'):'Auto resupply '+(u.autoSupply?'ON':'OFF')
 }
 function supplyLog(u,msg){
   if(friendly(u))log(u.id+' '+msg,'supply')
@@ -4033,8 +4055,8 @@ function orderSupply(u,siteId,manual=false){
     if(distance>18&&u.fuel<=0)continue;
     let need=distance/u.rate*profile(u).fuel/(domain(u)==='land'?.36:.65);
     if(distance>18&&need>u.fuel+1)continue;
-    let m=activeMission(u);
-    u.supplyOrder={site:f.id,resume:!!m,previous:!m&&Number.isFinite(u.gx)?[u.gx,u.gy]:null};
+    let m=activeMission(u),prior=u.supplyOrder;
+    u.supplyOrder={site:f.id,resume:!!m,previous:prior?prior.previous:!m&&Number.isFinite(u.gx)?[u.gx,u.gy]:null};
     u.mstate='Resupplying';
     clearRoute(u);
     if(distance>12)orderRoute(u,...p);
@@ -4074,37 +4096,212 @@ function deliveryPoint(id,side){
   let t=game?.units.find(v=>v.id===id&&v.side===side&&v.type==='ground'&&alive(v));
   return t?{id:t.id,name:t.name,x:t.x,y:t.y,field:t}:null
 }
-function orderConvoy(u,id,repeat){
-  let dest=deliveryPoint(id,u.side),depot=facilities.find(f=>f.side===u.side&&f.kind==='depot');
-  if(!dest||!depot||u.type!=='logistics'||!alive(u))return false;
-  let p=sitePoint(depot,'land'),q=sitePoint(dest,'land');
-  if(!p||!q||!routeFor('land',[u.x,u.y],p)||!routeFor('land',p,q))return false;
-  cancelSupply(u);
-  u.convoyOrder={destination:id,repeat:!!repeat&&!dest.field,phase:u.cargo>20?'deliver':'load'};
-  supplyLog(u,'delivery assigned to '+dest.name);
+// One convoy carries at most 180 points. Requests persist independently of the
+// convoy and dispatch in order as transport becomes available.
+const sideConvoys=side=>game.units.filter(u=>u.side===side&&u.type==='logistics'&&alive(u));
+// A stopped shipment no longer reserves a destination. A convoy loading at
+// its own depot is different: it can refuel there from real stock.
+function loadingAtDepot(c){
+  let o=c.convoyOrder;
+  return o?.phase==='load'&&facilities.some(d=>d.side===c.side&&d.kind==='depot'&&(!o.depot||o.depot===d.id)&&dist(c,d)<=15)
+}
+const deliveryInProgress=f=>sideConvoys(f.side).find(c=>c.convoyOrder?.destination===f.id&&c.convoyOrder.phase!=='wait'&&!c.recoveryOrder&&(c.fuel>0||loadingAtDepot(c)));
+const CONVOY_RETRY=30,RECOVERY_COST=40,RECOVERY_FUEL=20,RECOVERY_SPEED=.5;
+function requeueStranded(c){
+  let f=facilities.find(f=>f.id===c.convoyOrder?.destination&&f.side===c.side&&f.kind!=='depot');
+  if(c.convoyOrder){
+    c.convoyOrder=null;
+    clearRoute(c);
+    if(f&&f.stock<f.capacity-.1&&!deliveryInProgress(f))f.requestedAt??=clock;
+    supplyLog(c,'shipment suspended · out of fuel')
+  }
+}
+// Abstract paid depot recovery. The original convoy is towed along a legal
+// route, remains vulnerable, and keeps its existing cargo and damage.
+function recoveryDepot(c){
+  for(let f of facilities.filter(f=>f.side===c.side&&f.kind==='depot'&&f.stock>=RECOVERY_COST).sort((a,b)=>dist(c,a)-dist(c,b))){
+    let p=sitePoint(f,'land'),path=p&&routeFor('land',[c.x,c.y],p);
+    if(path)return {f,p,path}
+  }
+  return null
+}
+function requestConvoyRecovery(c){
+  if(!alive(c)||c.type!=='logistics'||c.fuel>0||c.recoveryOrder)return false;
+  let plan=recoveryDepot(c);
+  if(!plan)return false;
+  // Preserve the lost installation request without manufacturing cargo.
+  requeueStranded(c);
+  clearRoute(c);
+  [c.gx,c.gy]=plan.p;
+  [c.tx,c.ty]=plan.path[0];
+  c.route=plan.path.slice(1);
+  plan.f.stock-=RECOVERY_COST;
+  c.recoveryOrder={depot:plan.f.id};
+  c.supplyWait=0;
+  supplyLog(c,'recovery tow assigned to '+plan.f.name+' · '+RECOVERY_COST+' depot points');
   return true
 }
-function convoyTick(u,dt){
-  let depot=facilities.find(f=>f.side===u.side&&f.kind==='depot');
-  if(!depot){
-    if(u.convoyOrder)cancelSupply(u);
+function recoveryTick(c){
+  let f=facilities.find(f=>f.id===c.recoveryOrder.depot&&f.side===c.side&&f.kind==='depot');
+  if(!f){
+    cancelSupply(c);
+    supplyLog(c,'recovery cancelled · depot lost');
     return
   }
+  let p=sitePoint(f,'land');
+  if(!p)return;
+  if(dist(c,{x:p[0],y:p[1]})<=15){
+    clearRoute(c);
+    c.fuel=RECOVERY_FUEL;
+    c.recoveryOrder=null;
+    c.supplyWait=0;
+    supplyLog(c,'recovered at '+f.name+' · '+RECOVERY_FUEL+'% fuel');
+    if(c.id===selected)renderPanel();
+    return
+  }
+  if(c.tx===null&&(c.supplyWait||0)<=clock){
+    c.supplyWait=clock+CONVOY_RETRY;
+    orderRoute(c,...p)
+  }
+}
+function convoyDepot(u,dest){
+  let q=sitePoint(dest,'land');
+  if(!q)return null;
+  for(let depot of facilities.filter(f=>f.side===u.side&&f.kind==='depot').sort((a,b)=>dist(u,a)-dist(u,b))){
+    let p=sitePoint(depot,'land');
+    if(p&&routeFor('land',[u.x,u.y],p)&&routeFor('land',p,q))return depot
+  }
+  return null
+}
+function orderConvoy(u,id,repeat){
+  let dest=deliveryPoint(id,u.side);
+  if(!dest||u.type!=='logistics'||!alive(u)||u.fuel<=0||u.recoveryOrder)return false;
+  if(!dest.field){
+    let incoming=deliveryInProgress(dest);
+    if(incoming&&incoming!==u)return false
+  }
+  let depot=convoyDepot(u,dest);
+  if(!depot)return false;
+  let p=sitePoint(dest,'land'),loaded=u.cargo>20&&routeFor('land',[u.x,u.y],p);
+  cancelSupply(u);
+  u.convoyOrder={destination:id,depot:depot.id,repeat:!!repeat&&!dest.field,phase:loaded?'deliver':'load'};
+  if(!dest.field){
+    dest.requestedAt=null;
+    if(repeat)dest.autoReplenish=true
+  }
+  supplyLog(u,'delivery assigned to '+dest.name+' from '+depot.name);
+  return true
+}
+function pendingDeliveries(side){
+  return facilities.filter(f=>f.side===side&&f.kind!=='depot'&&!deliveryInProgress(f)&&(f.requestedAt!==null||f.autoReplenish&&f.stock<f.capacity*.65)&&f.stock<f.capacity-.1)
+    .sort((a,b)=>(a.requestedAt??Infinity)-(b.requestedAt??Infinity)||a.stock/a.capacity-b.stock/b.capacity)
+}
+function dispatchDeliveries(side){
+  for(let f of facilities.filter(f=>f.side===side&&f.stock>=f.capacity-.1))f.requestedAt=null;
+  for(let c of sideConvoys(side)){
+    if(c.convoyOrder||c.recoveryOrder||c.tx!==null||c.fuel<=0||(c.supplyWait||0)>clock)continue;
+    let pending=pendingDeliveries(side);
+    if(pending.length&&!pending.some(f=>orderConvoy(c,f.id,false)))c.supplyWait=clock+CONVOY_RETRY
+  }
+}
+function requestDelivery(f){
+  if(f.side!==perspective||f.kind==='depot'||f.stock>=f.capacity-.1)return false;
+  if(!sideConvoys(f.side).some(controllable))return false;
+  if(!facilities.some(d=>d.side===f.side&&d.kind==='depot'))return false;
+  if(deliveryInProgress(f))return false;
+  f.requestedAt??=clock;
+  for(let c of sideConvoys(f.side))if(!c.convoyOrder&&!c.recoveryOrder)c.supplyWait=0;
+  dispatchDeliveries(f.side);
+  return true
+}
+function releaseRepeat(u){
+  let o=u.convoyOrder,f=facilities.find(f=>f.id===o?.destination&&f.side===u.side);
+  if(o?.repeat&&f)f.autoReplenish=true;
+  u.convoyOrder=null;
+  u.supplyWait=0;
+  clearRoute(u)
+}
+function durationText(seconds){
+  if(!Number.isFinite(seconds))return 'ETA unavailable';
+  let n=Math.max(1,Math.ceil(seconds/60));
+  return '~'+(n>=60?Math.floor(n/60)+'h '+n%60+'m':n+' min')+' sim'
+}
+function convoyETA(c,dest){
+  if(!alive(c)||c.fuel<=0)return 'No ETA · convoy unavailable';
+  let o=c.convoyOrder,depot=facilities.find(f=>f.id===o?.depot&&f.side===c.side)||convoyDepot(c,dest);
+  let q=sitePoint(dest,'land'),p=depot&&sitePoint(depot,'land'),a=[c.x,c.y];
+  if(!p||!q)return 'No reachable supply depot';
+  let travel=(a,b)=>{
+    let path=routeFor('land',a,b);
+    if(!path)return Infinity;
+    let sec=0;
+    for(let point of path){
+      let n=Math.hypot(point[0]-a[0],point[1]-a[1]),samples=Math.max(1,Math.ceil(n/24));
+      for(let i=0;i<samples;i++){let t=(i+.5)/samples;sec+=n/samples/terrainAt(a[0]+(point[0]-a[0])*t,a[1]+(point[1]-a[1])*t).factor}
+      a=point
+    }
+    return sec/(c.rate*faction(c).perks.speed*(.65+.35*c.morale/100))
+  };
+  let load=o?.phase!=='deliver',seconds=load?travel(a,p)+travel(p,q)+Math.max(0,180-c.cargo)/6:travel(a,q);
+  return depot.name+' · arrival '+durationText(seconds)+(load&&depot.stock<180-c.cargo?' + stock wait':'')
+}
+function facilityDeliveryStatus(f){
+  let incoming=deliveryInProgress(f);
+  if(incoming){
+    if(incoming.fuel<=0)return 'Loading · awaiting fuel stock at depot';
+    let o=incoming.convoyOrder;
+    return (o.phase==='load'?'Loading / returning for shipment':'Incoming shipment · '+Math.round(incoming.cargo)+' pts')+' · '+convoyETA(incoming,f)
+  }
+  let convoys=sideConvoys(f.side),convoy=convoys.find(c=>c.fuel>0&&!c.recoveryOrder&&!c.convoyOrder&&c.tx===null)||convoys.find(c=>c.fuel>0&&!c.recoveryOrder),depot=facilities.find(d=>d.side===f.side&&d.kind==='depot');
+  if(f.stock>=f.capacity-.1)return 'Stock full';
+  if(!depot)return 'No friendly depot · deliveries unavailable';
+  if(!convoy){
+    if(convoys.some(c=>c.recoveryOrder))return (f.requestedAt!==null?'Queued · ':'')+'waiting for convoy recovery';
+    if(convoys.length)return (f.requestedAt!==null?'Queued · ':'')+'convoy stranded · recover in Supply';
+    return 'No operational convoy · deliveries unavailable'
+  }
+  if(f.requestedAt!==null)return 'Queued · '+(convoy.convoyOrder||convoy.tx!==null?'waiting for convoy to finish current order':(convoy.supplyWait||0)>clock?'route retry in '+Math.ceil(convoy.supplyWait-clock)+' sim sec':convoyDepot(convoy,f)?'awaiting dispatch':'no legal delivery route');
+  if(convoys.some(c=>c.fuel<=0&&c.convoyOrder?.destination===f.id))return 'Shipment stalled · request another convoy';
+  if(f.autoReplenish)return f.stock<f.capacity*.65?'Auto delivery pending · waiting for convoy':'Auto delivery when stock falls below 65%';
+  return 'No incoming shipment · request delivery from '+depot.name
+}
+function convoyTick(u,dt){
+  if(u.recoveryOrder){recoveryTick(u);return}
   let o=u.convoyOrder;
+  if(o?.phase==='wait'){releaseRepeat(u);o=null}
   let auto=faction(u).controller==='ai'&&mode!=='academy'&&(mode!=='sandbox'||redAI);
+  // A loading convoy already at its depot can service itself. Any other
+  // stranded convoy releases the job so the installation can be served again.
+  if(u.fuel<=0&&!loadingAtDepot(u)){
+    requeueStranded(u);
+    if(auto&&(u.supplyWait||0)<=clock&&!requestConvoyRecovery(u))u.supplyWait=clock+CONVOY_RETRY;
+    return
+  }
+  let depot=facilities.find(f=>f.side===u.side&&f.kind==='depot'&&(o?.depot?f.id===o.depot:true));
+  if(!depot){
+    if(o)cancelSupply(u);
+    return
+  }
   if(!o&&auto){
-    let dest=facilities.filter(f=>f.side===u.side&&f.kind!=='depot'&&f.stock<f.capacity*.55).sort((a,b)=>a.stock-b.stock)[0];
-    if(dest)orderConvoy(u,dest.id,false);
+    if((u.supplyWait||0)<=clock){
+      let low=facilities.filter(f=>f.side===u.side&&f.kind!=='depot'&&(f.requestedAt!==null||f.stock<f.capacity*.55)&&f.stock<f.capacity-.1&&!deliveryInProgress(f)).sort((a,b)=>a.stock/a.capacity-b.stock/b.capacity);
+      if(low.length&&!low.some(f=>orderConvoy(u,f.id,false)))u.supplyWait=clock+CONVOY_RETRY
+    }
     o=u.convoyOrder
   }
   if(!o)return;
+  depot=facilities.find(f=>f.id===o.depot&&f.side===u.side)||depot;
+  o.depot=depot.id;
   let dest=deliveryPoint(o.destination,u.side);
   if(!dest){
     cancelSupply(u);
     return
   }
-  if(u.fuel<=0)return;
   let f=o.phase==='load'?depot:dest,p=sitePoint(f,'land');
+  if(u.fuel<=0){
+    if(o.phase==='load'&&p&&dist(u,{x:p[0],y:p[1]})<=15)serviceUnit(u,depot,dt);
+    if(u.fuel<=0)return
+  }
   if(!p)return;
   if(dist(u,{x:p[0],y:p[1]})>15){
     if((u.tx===null||dest.field&&o.phase==='deliver'&&Math.hypot(u.gx-p[0],u.gy-p[1])>45)&&(u.supplyWait||0)<=clock){
@@ -4141,19 +4338,11 @@ function convoyTick(u,dt){
     if(n>0&&mode==='academy'&&u.id==='B07'&&lesson>=14)lessonFlags.supplyDelivered=true;
     if(u.cargo<=.1||dest.stock>=dest.capacity-.1){
       supplyLog(u,'delivery complete · '+dest.name);
-      if(o.repeat&&dest.stock<dest.capacity*.8){
-        o.phase='load'
-      }else if(o.repeat){
-        o.phase='wait';
-        u.supplyWait=clock+60
-      }else{
-        u.convoyOrder=null
-      }
+      // Repeating jobs become installation auto-replenishment. Release the
+      // convoy so another installation can be served instead of monopolizing it.
+      releaseRepeat(u)
       if(u.id===selected)renderPanel()
     }
-  }
-  if(o.phase==='wait'){
-    if(dest.stock<dest.capacity*.65)o.phase='load';else return
   }
 }
 function supplyStep(dt){
@@ -4163,10 +4352,6 @@ function supplyStep(dt){
   for(let u of game.units){
     if(!alive(u))continue;
     if(u.type==='logistics'){
-      if(u.convoyOrder?.phase==='wait'){
-        let f=facilities.find(f=>f.id===u.convoyOrder.destination);
-        if(f&&f.stock<f.capacity*.65)u.convoyOrder.phase='load';else continue
-      }
       convoyTick(u,dt);
       continue
     }
@@ -4197,6 +4382,10 @@ function supplyStep(dt){
     if(u.threat>0)continue;
     serviceUnit(u,f,dt);
     if(u.fuel>=99.5&&u.ammo>=99.5&&u.hp>=99.5&&u.morale>=99.5)supplyComplete(u)
+  }
+  // Academy keeps its scripted exercise; player requests dispatch directly.
+  if(mode!=='academy')for(let side of Object.keys(FACTIONS)){
+    if(FACTIONS[side].controller!=='ai'||mode==='sandbox'&&!redAI)dispatchDeliveries(side)
   }
 }
 function drawSupplySites(){
@@ -4265,8 +4454,9 @@ function refreshSupply(){
       refreshSupply();
       renderPanel()
     }));
-    if(u.supplyOrder)ops.append(supplyButton('Cancel return',()=>{
+    if(u.supplyOrder)ops.append(supplyButton('Cancel return (auto off)',()=>{
       cancelSupply(u);
+      u.autoSupply=false;
       u.nextMission=0;
       storeGame();
       refreshSupply();
@@ -4277,21 +4467,27 @@ function refreshSupply(){
   }
   else{
     let note=document.createElement('p');
-    note.textContent='Select a friendly combat formation to order a return for resupply.';
+    note.textContent='Unit recovery: select a combat formation to return it to a stocked installation. To refill a port or airfield, request a delivery below.';
     panel.append(note)
   }
   let head=document.createElement('strong');
-  head.textContent='Friendly installations';
-  list.append(head);
+  head.textContent='Installation stock & deliveries';
+  let help=document.createElement('small');
+  help.className='shipmentStatus';
+  help.textContent='Request delivery: send a convoy from a depot to refill stock. One convoy carries 180 points; other requests wait in the queue. Auto deliveries are optional.';
+  list.append(head,help);
   for(let f of facilities.filter(f=>f.side===perspective)){
     let tile=document.createElement('div');
     tile.className='supplyTile';
+    tile.dataset.guide='facility-'+f.id;
     let t=document.createElement('strong');
     t.textContent=f.name+' · '+Math.round(f.stock)+' / '+f.capacity+' pts';
     let bar=document.createElement('div');
     bar.innerHTML=meter('Stock',100*f.stock/f.capacity);
     let d=document.createElement('small');
-    d.textContent=f.kind==='depot'?'Regenerates supply points · ground recovery':f.kind==='airfield'?'Air & ground recovery · convoy replenished':'Naval & ground recovery · convoy replenished';
+    d.textContent=f.kind==='depot'?'Source depot · regenerates 39 points per simulation minute, up to capacity':f.kind==='airfield'?'Air & ground recovery · replenished by convoy':'Naval & ground recovery · replenished by convoy';
+    let shipment=document.createElement('small');shipment.className='shipmentStatus';
+    if(f.kind!=='depot')shipment.textContent=facilityDeliveryStatus(f);
     let ops=document.createElement('div');
     ops.className='orders';
     ops.append(supplyButton('Locate',()=>{
@@ -4310,8 +4506,31 @@ function refreshSupply(){
         status('Return ordered. Resume time.')
       }else $('supplyError').textContent='Not reachable with current terrain or fuel.'
     }));
-    tile.append(t,d,bar,ops);
-    list.append(tile)
+    if(f.kind!=='depot'&&(FACTIONS[f.side].controller!=='ai'||mode==='sandbox'&&!redAI)){
+      let incoming=deliveryInProgress(f),queued=f.requestedAt!==null;
+      let request=supplyButton(incoming?'Shipment in progress':queued?'Cancel queued request':'Request delivery',()=>{
+        if(queued){f.requestedAt=null;storeGame();refreshSupply();return}
+        if(requestDelivery(f)){
+          storeGame();refreshSupply();renderPanel();
+          $('supplyError').textContent=sideConvoys(f.side).some(c=>c.fuel>0||c.recoveryOrder)?'Delivery requested. Close and resume time.':'Delivery queued. Recover the stranded convoy below before advancing time.'
+        }else $('supplyError').textContent='Delivery unavailable: check stock, depot and operational convoy.'
+      });
+      request.className='deliveryAction';
+      request.disabled=!!incoming||(!queued&&f.stock>=f.capacity-.1);
+      ops.append(request);
+      if(mode!=='academy'){
+        let toggle=supplyButton('Auto deliveries: '+(f.autoReplenish?'ON':'OFF'),()=>{
+          f.autoReplenish=!f.autoReplenish;
+          if(!f.autoReplenish){for(let c of sideConvoys(f.side))if(c.convoyOrder?.destination===f.id)c.convoyOrder.repeat=false}
+          else dispatchDeliveries(f.side);
+          storeGame();refreshSupply();renderPanel()
+        });
+        toggle.setAttribute('aria-pressed',String(f.autoReplenish));ops.append(toggle)
+      }
+    }
+    tile.append(t,d,bar);
+    if(f.kind!=='depot')tile.append(shipment);
+    tile.append(ops);list.append(tile)
   }
   let h=document.createElement('strong');
   h.textContent='Supply convoys';
@@ -4339,17 +4558,19 @@ function refreshSupply(){
       let repeat=document.createElement('label'),check=document.createElement('input');
       check.type='checkbox';
       check.checked=!!c.convoyOrder?.repeat;
-      repeat.append(check,document.createTextNode(' Repeat installation deliveries when stock runs low'));
+      repeat.append(check,document.createTextNode(' Automatically replenish this installation when stock falls below 65%'));
       let ops=document.createElement('div');
       ops.className='orders';
-      ops.append(supplyButton('Start delivery',()=>{
+      let startDelivery=supplyButton('Start delivery',()=>{
         if(orderConvoy(c,sel.value,check.checked)){
           storeGame();
           refreshSupply();
           renderPanel();
           $('supplyError').textContent='Delivery assigned. Close and resume time.'
-        }else $('supplyError').textContent='Delivery route unavailable.'
-      }),supplyButton('Locate convoy',()=>{
+        }else $('supplyError').textContent='Delivery unavailable: check fuel, route and other shipments.'
+      });
+      startDelivery.disabled=c.fuel<=0||!!c.recoveryOrder;
+      ops.append(startDelivery,supplyButton('Locate convoy',()=>{
         select(c.id);
         cam.x=c.x;
         cam.y=c.y;
@@ -4358,7 +4579,29 @@ function refreshSupply(){
         dirty=true;
         $('supplyModal').hidden=true
       }));
+      if(c.fuel<=0&&!c.recoveryOrder){
+        let plan=recoveryDepot(c),recover=supplyButton('Recover convoy ('+RECOVERY_COST+' pts)',()=>{
+          if(requestConvoyRecovery(c)){
+            storeGame();refreshSupply();renderPanel();
+            $('supplyError').textContent='Recovery tow assigned. Close and resume time.'
+          }else $('supplyError').textContent='Recovery unavailable: needs a reachable friendly depot with '+RECOVERY_COST+' points.'
+        });
+        recover.className='deliveryAction';
+        recover.disabled=!plan;
+        let detail=document.createElement('small');
+        detail.className='shipmentStatus';
+        detail.textContent=plan?'Tow to '+plan.f.name+' at reduced speed. '+RECOVERY_COST+' depot points includes '+RECOVERY_FUEL+'% fuel; cargo is retained.':'Recovery requires a reachable friendly depot with '+RECOVERY_COST+' stock points.';
+        tile.append(detail);
+        ops.append(recover)
+      }
+      if(c.recoveryOrder)ops.append(supplyButton('Cancel tow',()=>{
+        cancelSupply(c);
+        storeGame();refreshSupply();renderPanel();
+        $('supplyError').textContent='Recovery cancelled. Spent depot points are not refunded.'
+      }));
       if(c.convoyOrder)ops.append(supplyButton('Cancel delivery',()=>{
+        let f=facilities.find(f=>f.id===c.convoyOrder.destination);
+        if(f){f.requestedAt=null;f.autoReplenish=false}
         cancelSupply(c);
         storeGame();
         refreshSupply();
@@ -4552,13 +4795,19 @@ function transferObjective(o,side){
   let f=facilities.find(f=>f.id===o.facility);
   if(f){
     f.side=side;
+    f.requestedAt=null;
+    f.autoReplenish=false;
     for(let u of game.units){
       if(u.supplyOrder?.site===f.id&&u.side!==side){
         cancelSupply(u);
         u.nextMission=0
       }
       if(u.convoyOrder?.destination===f.id&&u.side!==side)cancelSupply(u);
-      if(f.kind==='depot'&&u.side===old&&u.convoyOrder)cancelSupply(u)
+      if(f.kind==='depot'&&u.side===old&&u.convoyOrder&&(!u.convoyOrder.depot||u.convoyOrder.depot===f.id))cancelSupply(u);
+      if(f.kind==='depot'&&u.side===old&&u.recoveryOrder?.depot===f.id){
+        cancelSupply(u);
+        supplyLog(u,'recovery cancelled · depot lost')
+      }
     }
   }
   log(o.name+' captured by '+FACTIONS[side].name,'objective');
@@ -4571,7 +4820,7 @@ function captureEligibility(u){
   if(!u)return 'Select a friendly infantry or armored formation to capture.';
   if(!canCaptureTerritory(u))return 'Cannot capture territory · '+(ewCapable(u)?'Electronic warfare support':u.type==='logistics'?'Logistics support':u.type==='air'?'Aircraft':'Naval formation');
   if(!alive(u)||u.hp<15)return 'Cannot capture territory · strength below 15%';
-  return 'Can capture territory · 24 uncontested simulation seconds';
+  return 'Can capture territory · 24 uncontested simulation seconds. Use Objectives → Capture / move.';
 }
 function objectiveStep(dt){
   if(mode==='academy'&&lesson<15||!game)return;
@@ -5172,9 +5421,8 @@ function coachStage(){
         if(!$('supplyModal').hidden)return B('Delivery assigned. Tap Close.','#supplyClose','The convoy must load at a depot, travel to Alder Airfield and unload supplies.');
         return coachRunning('Wait for the delivery to arrive.','The convoy automatically loads, moves and unloads. Follow the blue logistics marker.',coachPoint('B07','Supply convoy'));
       }
-      if($('supplyModal').hidden)return B('Tap Supply.','#supplyBtn','Scroll to Supply convoys to replenish an installation.');
-      if(document.querySelectorAll(coachTag('delivery-B07'))[0]?.value!=='BA')return B('Under Blue Supply Convoy, choose Alder Airfield.',coachTag('delivery-B07'),'Use the Delivery destination dropdown.');
-      return B('Tap Start delivery for Blue Supply Convoy.',coachTag('convoy-B07')+' '+coachTag('Start delivery'),'This assigns the route. Close the panel and advance time.');
+      if($('supplyModal').hidden)return B('Tap Supply.','#supplyBtn','Return for resupply restores a unit; request delivery replenishes an installation.');
+      return B('At Alder Airfield, tap Request delivery.',coachTag('facility-BA')+' '+coachTag('Request delivery'),'The convoy loads at Northhaven Depot, travels to Alder and unloads. Close the panel and advance time.');
     case 15:return B('Tap Objectives to inspect the territory ledger.','#objectiveBtn','The ledger shows who owns each location, including neutral and contested objectives.');
     case 16:
       if(g.gx!==null|| (Math.hypot(g.x-target.x,g.y-target.y)<40))return coachRunning('Wait for Westwatch to become Blue.','Ground formations must remain at the objective long enough to capture it.',coachArea(target.x,target.y,'Westwatch'));
