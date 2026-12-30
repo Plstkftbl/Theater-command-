@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.5.2</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.6</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1432,13 +1432,13 @@ footer button {
 .resetActions button {flex:1 1 110px; min-height:46px;}
 .resetActions .danger {background:#543039; border-color:#c77c7e; color:#ffe7e6;}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.8.5.2</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.8.6</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
 <aside class="side"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.5.2 · GUIDED ACADEMY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.6 · GUIDED ACADEMY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><div id="objectiveResult" class="objectiveResult" hidden></div><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
@@ -1568,13 +1568,49 @@ function permitted(d,x,y){
   let land=onLand(x,y);
   return d==='land'?(land||!!bridgeAt(x,y)):!land
 }
+// Partition at exact shoreline and bridge-capsule boundaries. Fixed-distance
+// samples could miss a very narrow water gap that the movement step later hit.
+const boundaryEdges=landPolys.flatMap(poly=>poly.map((p,i)=>[p,poly[(i+1)%poly.length]]));
+const bridgeEdges=bridges.flatMap(({a,b,width})=>{
+  const dx=b[0]-a[0],dy=b[1]-a[1],k=width/(2*Math.hypot(dx,dy)),nx=-dy*k,ny=dx*k;
+  const q=[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]];
+  return q.map((p,i)=>[p,q[(i+1)%4]])
+});
+const bridgeCircles=bridges.flatMap(b=>[b.a,b.b].map(p=>({p,r:b.width/2})));
 function segmentOK(d,a,b){
   if(!permitted(d,...a)||!permitted(d,...b))return false;
   if(d==='air'||d==='amphibious')return true;
-  let n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2));
-  for(let i=1;i<n;i++){
-    let f=i/n;
-    if(!permitted(d,a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f))return false
+  const dx=b[0]-a[0],dy=b[1]-a[1],len2=dx*dx+dy*dy;
+  if(len2<1e-16)return true;
+  const minX=Math.min(a[0],b[0]),maxX=Math.max(a[0],b[0]),minY=Math.min(a[1],b[1]),maxY=Math.max(a[1],b[1]);
+  let cuts=[0,1];
+  const add=t=>{if(t>0&&t<1)cuts.push(t)};
+  const edgeCuts=edges=>{
+    for(let [p,q] of edges){
+      if(maxX<Math.min(p[0],q[0])||minX>Math.max(p[0],q[0])||maxY<Math.min(p[1],q[1])||minY>Math.max(p[1],q[1]))continue;
+      const ex=q[0]-p[0],ey=q[1]-p[1],px=p[0]-a[0],py=p[1]-a[1],den=dx*ey-dy*ex;
+      if(Math.abs(den)<1e-10){
+        if(Math.abs(px*dy-py*dx)<1e-8){add((px*dx+py*dy)/len2);add(((q[0]-a[0])*dx+(q[1]-a[1])*dy)/len2)}
+        continue
+      }
+      const u=(px*dy-py*dx)/den;
+      if(u>=-1e-10&&u<=1+1e-10)add((px*ey-py*ex)/den)
+    }
+  };
+  edgeCuts(boundaryEdges);
+  if(d==='land'){
+    edgeCuts(bridgeEdges);
+    for(const {p,r} of bridgeCircles){
+      if(maxX<p[0]-r||minX>p[0]+r||maxY<p[1]-r||minY>p[1]+r)continue;
+      const px=a[0]-p[0],py=a[1]-p[1],dot=px*dx+py*dy,disc=dot*dot-len2*(px*px+py*py-r*r);
+      if(disc>=0){let root=Math.sqrt(disc);add((-dot-root)/len2);add((-dot+root)/len2)}
+    }
+  }
+  cuts.sort((x,y)=>x-y);
+  for(let i=1;i<cuts.length;i++){
+    if(cuts[i]-cuts[i-1]<1e-12)continue;
+    const t=(cuts[i]+cuts[i-1])/2;
+    if(!permitted(d,a[0]+dx*t,a[1]+dy*t))return false
   }
   return true
 }
@@ -2112,6 +2148,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   let s=!reset&&valid(saves[m])?saves[m]:fresh(m);
   if(m==='academy'&&Number.isInteger(lessonIndex))s={...s,lesson:lessonIndex,lessonFlags:{}};
   mode=m;
+  resetMarkerLayout();
   game={units:s.units.map(upgrade)};
   ewOverlay=!!s.ewOverlay;
   syncEWButton();
@@ -2164,7 +2201,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.5.2';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.6';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch views or disable Red AI in sandbox controls.':'Select a Blue unit to issue orders.';
   $('battlelog').classList.add('hidden');
@@ -2264,6 +2301,9 @@ function renderPanel(){
     appendSensorControls(u,p);
     appendEWControls(u,p);
     appendSupplyControls(u,p);
+    if(mode!=='academy'||lesson>=15){
+      let capture=document.createElement('p');capture.className='rangeNote';capture.id='captureEligibility';capture.textContent=captureEligibility(u);p.append(capture)
+    }
     let m=activeMission(u);
     if(m){
       let el=document.createElement('div');
@@ -3118,7 +3158,8 @@ function drawBackground(){
   ctx.setTransform(dpr,0,0,dpr,0,0)
 }
 // Nudge overlapping friendly markers apart on screen only; true positions are unchanged.
-let markerPos=new Map();
+let markerPos=new Map(),markerOffsets=new Map(),markerSettling=false,markerScope='';
+function resetMarkerLayout(){markerPos.clear();markerOffsets.clear();markerSettling=false;markerScope=''}
 function spreadMarkers(list){
   let m=list.filter(u=>friendly(u)&&alive(u)).map(u=>({u,p:screen(u.x,u.y)}));
   for(let k=0;k<30;k++)for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){
@@ -3128,7 +3169,28 @@ function spreadMarkers(list){
     a[axis]-=push*sign;
     b[axis]+=push*sign
   }
-  markerPos=new Map(m.map(n=>[n.u.id,n.p]))
+  // Interpolate only screen-space offsets, never world positions. Keep camera
+  // motion instant and hit testing aligned with the actual displayed symbol.
+  const scope=String(mode)+'|'+perspective;
+  if(scope!==markerScope){resetMarkerLayout();markerScope=scope}
+  const nextOffsets=new Map(),nextPos=new Map();
+  markerSettling=false;
+  for(const {u,p} of m){
+    const origin=screen(u.x,u.y),target=[p[0]-origin[0],p[1]-origin[1]],previous=markerOffsets.get(u.id);
+    let offset=target;
+    if(previous){
+      const dx=target[0]-previous[0],dy=target[1]-previous[1],distance=Math.hypot(dx,dy);
+      if(distance>.15){
+        const f=Math.min(.22,3/distance);
+        offset=[previous[0]+dx*f,previous[1]+dy*f];
+        markerSettling=true
+      }
+    }
+    nextOffsets.set(u.id,offset);
+    nextPos.set(u.id,[origin[0]+offset[0],origin[1]+offset[1]])
+  }
+  markerOffsets=nextOffsets;
+  markerPos=nextPos
 }
 function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -3471,7 +3533,7 @@ function frame(now){
   let dt=last?Math.min(.1,(now-last)/1000):0;
   last=now;
   tick(dt);
-  if(dirty){
+  if(dirty||markerSettling){
     draw();
     dirty=false
   }
@@ -3490,6 +3552,7 @@ function frame(now){
       if(friendly(u)&&$('readiness')){
         setHTMLIfChanged($('readiness'),meter('Strength',u.hp)+meter('Ammo',u.ammo)+meter('Fuel',u.fuel)+meter('Morale',u.morale));
         setTextIfChanged($('unitState'),stateLabel(u));
+        if($('captureEligibility'))setTextIfChanged($('captureEligibility'),captureEligibility(u));
         if($('terrainName'))setTextIfChanged($('terrainName'),terrainName(u));
         if($('unitMission')){
           let m=activeMission(u);
@@ -4436,10 +4499,17 @@ function transferObjective(o,side){
   dirty=true;
   updateObjectiveScore()
 }
+const canCaptureTerritory=u=>!!u&&u.type==='ground'&&!ewCapable(u);
+function captureEligibility(u){
+  if(!u)return 'Select a friendly infantry or armored formation to capture.';
+  if(!canCaptureTerritory(u))return 'Cannot capture territory · '+(ewCapable(u)?'Electronic warfare support':u.type==='logistics'?'Logistics support':u.type==='air'?'Aircraft':'Naval formation');
+  if(!alive(u)||u.hp<15)return 'Cannot capture territory · strength below 15%';
+  return 'Can capture territory · 24 uncontested simulation seconds';
+}
 function objectiveStep(dt){
   if(mode==='academy'&&lesson<15||!game)return;
   for(let o of objectives){
-    let nearby=game.units.filter(u=>u.type==='ground'&&!ewCapable(u)&&alive(u)&&u.hp>=15&&dist(u,o)<=CAPTURE_RADIUS);
+    let nearby=game.units.filter(u=>canCaptureTerritory(u)&&alive(u)&&u.hp>=15&&dist(u,o)<=CAPTURE_RADIUS);
     let sides=[...new Set(nearby.map(u=>u.side))];
     o.contested=sides.length>1;
     if(o.contested){
@@ -4567,7 +4637,7 @@ function aiObjective(side,m){
 }
 function objectiveOrder(o){
   let u=getUnit();
-  if(!controllable(u)||u.type!=='ground'||ewCapable(u)||u.fuel<=0)return false;
+  if(!controllable(u)||!canCaptureTerritory(u)||u.fuel<=0)return false;
   let p=nearestLegal('land',o.x,o.y);
   if(!p||!orderRoute(u,...p))return false;
   cancelSupply(u,false);
@@ -4595,7 +4665,7 @@ function renderObjectives(){
   let legend=document.createElement('span');
   legend.textContent='Neutral / contested '+objectives.filter(o=>o.owner==='neutral'||o.contested||o.pressure).length;
   score.append(legend);
-  $('objectiveRule').textContent=mode==='campaign'?'Campaign victory: control '+VICTORY_TARGET+' objectives uncontested for '+VICTORY_HOLD+' simulation seconds. Ground formations capture; ships, aircraft and convoys cannot.':'Ground formations capture after '+CAPTURE_TIME+' uninterrupted simulation seconds. Aircraft, ships and convoys cannot capture territory.';
+  $('objectiveRule').textContent=mode==='campaign'?'Campaign victory: control '+VICTORY_TARGET+' objectives uncontested for '+VICTORY_HOLD+' simulation seconds. Infantry and armor capture; electronic warfare, ships, aircraft and convoys cannot.':'Infantry and armor capture after '+CAPTURE_TIME+' uninterrupted simulation seconds. Electronic warfare, aircraft, ships and convoys cannot capture territory.';
   let result=$('objectiveResult');
   result.hidden=!victory.winner&&!victory.side;
   result.textContent=victory.winner?(victory.winner===perspective?'Victory — ':'Defeat — ')+FACTIONS[victory.winner].name+' secured the theater':victory.side?FACTIONS[victory.side].name+' victory progress '+Math.floor(victory.held)+' / '+VICTORY_HOLD+' sec':'';
@@ -4619,13 +4689,13 @@ function renderObjectives(){
       $('objectiveModal').hidden=true;
       dirty=true
     }));
-    if(controllable(u)&&u.type==='ground'&&!ewCapable(u))buttons.append(supplyButton('Capture / move',()=>{
+    if(controllable(u)&&canCaptureTerritory(u))buttons.append(supplyButton('Capture / move',()=>{
       if(!objectiveOrder(o))$('objectiveNotice').textContent='No legal route for selected formation.'
     }));
     row.append(t,detail,buttons);
     list.append(row)
   }
-  if(!controllable(u)||u.type!=='ground')$('objectiveNotice').textContent='Select a friendly infantry or armored formation to issue a capture order.';else $('objectiveNotice').textContent='Selected: '+u.name;
+  $('objectiveNotice').textContent=controllable(u)?u.name+' · '+captureEligibility(u):captureEligibility(null);
 }
 function openObjectives(){
   if(!game)return;
