@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.6</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.6.1</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1431,14 +1431,28 @@ footer button {
 .resetActions {display:flex; flex-wrap:wrap; gap:10px;}
 .resetActions button {flex:1 1 110px; min-height:46px;}
 .resetActions .danger {background:#543039; border-color:#c77c7e; color:#ffe7e6;}
+
+/* Compact role descriptions above the existing unit statistics and controls. */
+.unitPurpose {padding:8px 10px; border:1px solid #3d5965; border-radius:6px; background:#152b35;}
+.unitPurpose strong {display:block; font-size:14px; color:#cee8f3; margin-bottom:3px;}
+.unitPurpose p {font-size:13px; line-height:1.4; color:#d2e0e4; margin:0;}
+.unitPurpose.ewPurpose {border-color:#78658e; background:#302640;}
+.unitPurpose.ewPurpose strong {color:#e9d8ff;}
+.rosterIdentity {display:grid; gap:3px; flex:1; min-width:0;}
+.rosterIdentity strong {font-size:13px; line-height:1.25; overflow-wrap:anywhere;}
+.rosterIdentity small {font-size:12px; line-height:1.25; color:var(--muted);}
+@media (max-width:480px) and (orientation:portrait) {
+  .unitlist {grid-template-columns:1fr;}
+  .unitPurpose p {font-size:13px;}
+}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.8.6</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.8.6.1</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
-<aside class="side"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
+<aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.6 · GUIDED ACADEMY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.6.1 · GUIDED ACADEMY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><div id="objectiveResult" class="objectiveResult" hidden></div><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
@@ -1880,6 +1894,8 @@ function setRadar(u,radar){
   dirty=true;
   storeGame()
 }
+// Classification exposes domain only; the signal/armor role is revealed at confirmation.
+function contactGlyphUnit(u,t){return trackStage(t)==='Confirmed'?u:{type:u.type,name:'',id:''}}
 function drawTrack(u,t){
   let [x,y]=screen(t.x,t.y),stage=trackStage(t),c=t.live?(stage==='Confirmed'?faction(u).color:'#f0cf8a'):'#9ba9aa';
   ctx.save();
@@ -1901,7 +1917,7 @@ function drawTrack(u,t){
     ctx.font='bold 15px system-ui';
     ctx.textAlign='center';
     ctx.fillText('?',x,y+5)
-  }else drawUnitGlyph(stage==='Classified'?{...u,name:''}:u,x,y,c);
+  }else drawUnitGlyph(contactGlyphUnit(u,t),x,y,c);
   if(u.id===selected){
     ctx.strokeStyle='#f7edac';
     ctx.beginPath();
@@ -1916,7 +1932,7 @@ function drawTrack(u,t){
 }
 function renderTrackPanel(u,t,p){
   let stage=trackStage(t);
-  p.innerHTML='<div class="unithead"><div class="uniticon contactGlyph">'+(stage==='Unknown'?'?':unitGlyph(stage==='Classified'?{...u,name:''}:u))+'</div><div><h3>'+trackTitle(t)+'</h3><p>'+trackLabel(t)+' · '+stage+'</p></div></div><div class="stats"><div><small>TRACK</small><b>'+trackLabel(t)+'</b></div><div><small>STATUS</small><b>'+(t.live?'Live':'Last known')+'</b></div><div><small>GRID</small><b id="contactGrid">'+Math.round(t.x/10)+' / '+Math.round(t.y/10)+'</b></div></div><div class="contactDetail">'+(t.live?'Shared sensor contact. Classification improves while observed.':'Last-known position only; current location is unknown. This marker expires after '+CONTACT_TTL+' simulation seconds.')+' <span id="contactAge" class="contactAge">'+(t.live?'':'Age '+Math.floor(clock-t.lastSeen)+'s')+'</span></div><button id="trackFocus">Locate contact</button>';
+  p.innerHTML='<div class="unithead"><div class="uniticon contactGlyph">'+(stage==='Unknown'?'?':unitGlyph(contactGlyphUnit(u,t)))+'</div><div><h3>'+trackTitle(t)+'</h3><p>'+trackLabel(t)+' · '+stage+'</p></div></div>'+(stage==='Confirmed'?unitPurposeHTML(u):'')+'<div class="stats"><div><small>TRACK</small><b>'+trackLabel(t)+'</b></div><div><small>STATUS</small><b>'+(t.live?'Live':'Last known')+'</b></div><div><small>GRID</small><b id="contactGrid">'+Math.round(t.x/10)+' / '+Math.round(t.y/10)+'</b></div></div><div class="contactDetail">'+(t.live?'Shared sensor contact. Classification improves while observed.':'Last-known position only; current location is unknown. This marker expires after '+CONTACT_TTL+' simulation seconds.')+' <span id="contactAge" class="contactAge">'+(t.live?'':'Age '+Math.floor(clock-t.lastSeen)+'s')+'</span></div><button id="trackFocus">Locate contact</button>';
   $('trackFocus').onclick=()=>{
     cam.x=t.x;
     cam.y=t.y;
@@ -2201,7 +2217,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.6';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.6.1';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch views or disable Red AI in sandbox controls.':'Select a Blue unit to issue orders.';
   $('battlelog').classList.add('hidden');
@@ -2272,6 +2288,7 @@ function select(id){
     if(lesson===21&&lessonFlags.memoryAcquired&&t&&!t.live)lessonFlags.memoryInspect=true
   }
   renderPanel();
+  $('commandSide').scrollTop=0;
   updateLesson();
   dirty=true
 }
@@ -2296,7 +2313,7 @@ function renderPanel(){
     return
   }
   let moving=u.tx!==null,own=friendly(u),f=faction(u),can=controllable(u),state=own?stateLabel(u):'Detected';
-  p.innerHTML='<div class="unithead"><div class="uniticon" style="color:'+f.color+'">'+unitGlyph(u)+'</div><div><h3>'+u.name+'</h3><p>'+f.name+' force · '+u.type+' formation</p></div></div><div class="stats"><div><small>UNIT ID</small><b>'+u.id+'</b></div><div><small>STATUS</small><b id="unitState">'+state+'</b></div><div><small>GRID</small><b id="gridPos">'+Math.round(u.x/10)+' / '+Math.round(u.y/10)+'</b></div></div>'+ (own?'<div id="readiness" class="readiness">'+meter('Strength',u.hp)+meter('Ammo',u.ammo)+meter('Fuel',u.fuel)+meter('Morale',u.morale)+'</div><div class="rangeNote">Terrain: <span id="terrainName">'+terrainName(u)+'</span> · Sensor '+Math.round(sensor(u))+' · Engagement '+range(u)+' grid units</div><div class="roe"><label for="roe">Rules of engagement</label><select id="roe" '+(!can?'disabled':'')+'><option value="hold">Hold fire</option><option value="defensive">Defensive only</option><option value="free">Weapons free</option></select></div>':'<p class="rangeNote">Tracked contact · readiness and orders unknown.</p>')+'<div class="orders"><button id="move" class="primary" '+(!can?'disabled':'')+'>'+ (ordering?'Cancel order':'Move order')+'</button><button id="hold" '+(!can||(!moving&&!activeMission(u)&&!u.supplyOrder&&!u.convoyOrder)?'disabled':'')+'>Hold</button><button id="focus">Locate</button></div>';
+  p.innerHTML='<div class="unithead"><div class="uniticon" style="color:'+f.color+'">'+unitGlyph(u)+'</div><div><h3>'+u.name+'</h3><p>'+f.name+' force · '+u.type+' formation</p></div></div>'+unitPurposeHTML(u)+'<div class="stats"><div><small>UNIT ID</small><b>'+u.id+'</b></div><div><small>STATUS</small><b id="unitState">'+state+'</b></div><div><small>GRID</small><b id="gridPos">'+Math.round(u.x/10)+' / '+Math.round(u.y/10)+'</b></div></div>'+ (own?'<div id="readiness" class="readiness">'+meter('Strength',u.hp)+meter('Ammo',u.ammo)+meter('Fuel',u.fuel)+meter('Morale',u.morale)+'</div><div class="rangeNote">Terrain: <span id="terrainName">'+terrainName(u)+'</span> · Sensor '+Math.round(sensor(u))+' · Engagement '+range(u)+' grid units</div><div class="roe"><label for="roe">Rules of engagement</label><select id="roe" '+(!can?'disabled':'')+'><option value="hold">Hold fire</option><option value="defensive">Defensive only</option><option value="free">Weapons free</option></select></div>':'<p class="rangeNote">Tracked contact · readiness and orders unknown.</p>')+'<div class="orders"><button id="move" class="primary" '+(!can?'disabled':'')+'>'+ (ordering?'Cancel order':'Move order')+'</button><button id="hold" '+(!can||(!moving&&!activeMission(u)&&!u.supplyOrder&&!u.convoyOrder)?'disabled':'')+'>Hold</button><button id="focus">Locate</button></div>';
   if(own){
     appendSensorControls(u,p);
     appendEWControls(u,p);
@@ -2361,10 +2378,18 @@ function renderPanel(){
 function renderRoster(){
   if(!game||$('unitlist').classList.contains('hidden'))return;
   let shown=game.units.filter(viewable);
-  $('unitlist').innerHTML='<div class="sectionLabel">FORCE ROSTER · '+shown.length+'</div>'+shown.map(u=>usingTracks()&&!friendly(u)?'<button data-unit="'+u.id+'" class="'+(u.id===selected?'selected ':'')+'"><b class="contactGlyph">'+(trackStage(trackFor(u))==='Unknown'?'?':unitGlyph(trackStage(trackFor(u))==='Classified'?{...u,name:''}:u))+'</b>'+trackTitle(trackFor(u))+'<span>'+trackLabel(trackFor(u))+(trackFor(u).live?'':' · Last known')+'</span></button>':'<button data-unit="'+u.id+'" class="'+(u.id===selected?'selected ':'')+(!alive(u)?'destroyed':'')+'"><b style="color:'+faction(u).color+'">'+unitGlyph(u)+'</b>'+u.name+'<span>'+u.id+(!alive(u)?' · Lost':'')+'</span></button>').join('');
+  $('unitlist').innerHTML='<div class="sectionLabel">FORCE ROSTER · '+shown.length+'</div>'+shown.map(u=>{
+    const contact=usingTracks()&&!friendly(u),t=contact?trackFor(u):null,stage=t?trackStage(t):null;
+    const known=!contact||stage==='Confirmed';
+    const name=contact?trackTitle(t):u.name;
+    const detail=contact?trackLabel(t)+(t.live?'':' · Last known')+(known?' · '+unitRole(u).label:''):u.id+' · '+unitRole(u).label+(!alive(u)?' · Lost':'');
+    const glyph=stage==='Unknown'?'?':unitGlyph(contact?contactGlyphUnit(u,t):u);
+    return '<button data-unit="'+u.id+'" class="'+(u.id===selected?'selected ':'')+(!contact&&!alive(u)?'destroyed':'')+'"><b class="'+(contact?'contactGlyph':'')+'" style="'+(contact?'':'color:'+faction(u).color)+'">'+glyph+'</b><div class="rosterIdentity"><strong>'+name+'</strong><small>'+detail+'</small></div></button>'
+  }).join('');
   $('unitlist').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     select(b.dataset.unit);
     $('unitlist').classList.add('hidden');
+    if(mode!=='academy')$('commandSide').scrollTop=0;
     let u=trackPos(getUnit());
     if(!u)return;
     cam.x=u.x;
@@ -3794,7 +3819,7 @@ function missionTypeUI(){
     cb.value=u.id;
     cb.checked=u.id===selected;
     lab.dataset.guide='mission-'+u.id;
-    lab.append(cb,document.createTextNode(u.name+' · '+u.id+(activeMission(u)?' (assigned)':'')));
+    lab.append(cb,document.createTextNode(u.name+' · '+unitRole(u).label+' · '+u.id+(activeMission(u)?' (assigned)':'')));
     $('missionUnits').append(lab)
   }
   $('missionPick').disabled=!list.length;
@@ -4381,9 +4406,28 @@ const territoryColors={blue:'#48799e',red:'#a15c55',neutral:'#777e75',contested:
 const CAPTURE_RADIUS=56,CAPTURE_TIME=24,VICTORY_TARGET=8,VICTORY_HOLD=60;
 let objectives=restoreObjectives(),victory=restoreVictory(),regions5=makeTerritoryPolys(),territoryVisible=true;
 function unitKind(u){
-  return u.type==='ground'&&/armor/i.test(u.name)?'armor':u.type
+  return ewCapable(u)?'ew':u.type==='ground'&&/armor/i.test(u.name)?'armor':u.type
+}
+const UNIT_ROLES={
+  ground:{label:'Infantry',description:'Ground combat formation for securing and holding objectives. Can capture territory and engage nearby hostile units.'},
+  armor:{label:'Armor',description:'Mobile ground combat formation for securing objectives and supporting infantry. Can capture territory.'},
+  air:{label:'Combat aircraft',description:'Fights hostile units, patrols assigned areas or supports ground formations. Returns to an airfield to refuel and recover. Cannot capture territory.'},
+  naval:{label:'Surface combat',description:'Patrols waterways, escorts ships and engages nearby hostile units. Recovers at a friendly port. Cannot capture territory.'},
+  logistics:{label:'Supply convoy',description:'Transports supply points from a depot to airfields, ports or ground formations. Does not fight or capture territory.'},
+  'ew-air':{label:'Air EW support',description:'Airborne electronic warfare support for jamming, listening, decoys and disruption. Does not fire weapons or capture territory.'},
+  'ew-naval':{label:'Naval EW support',description:'Shipborne electronic warfare support for jamming, listening, decoys and disruption. Does not fire weapons or capture territory.'},
+  'ew-ground':{label:'Ground EW support',description:'Land-based electronic warfare support for jamming, listening, decoys and disruption. Not infantry or armor; cannot fight or capture territory.'}
+};
+function unitRole(u){
+  const kind=unitKind(u);
+  return UNIT_ROLES[kind==='ew'?'ew-'+u.type:kind]||UNIT_ROLES.ground
+}
+function unitPurposeHTML(u){
+  const r=unitRole(u);
+  return '<div class="unitPurpose'+(ewCapable(u)?' ewPurpose':'')+'"><strong>'+r.label+'</strong><p>'+r.description+'</p></div>'
 }
 const glyphPaths={
+  ew:'<path d="M2 7H7L10 2L14 11L18 3L21 7H28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><text x="15" y="23" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="currentColor">EW</text>',
   ground:'<path d="M5 5L25 19M25 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/>',
   armor:'<ellipse cx="15" cy="12" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/>',
   air:'<path d="M15 1L18 9L28 15L28 18L18 15L17 20L21 23L15 21L9 23L13 20L12 15L2 18L2 15L12 9Z" fill="currentColor"/>',
@@ -4407,7 +4451,13 @@ function drawUnitGlyph(u,x,y,c){
     ctx.closePath();
     ctx.fill()
   };
-  if(k==='ground'){
+  if(k==='ew'){
+    ctx.beginPath();
+    [[2,7],[7,7],[10,2],[14,11],[18,3],[21,7],[28,7]].forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));
+    ctx.stroke();
+    ctx.font='800 13px system-ui';ctx.textAlign='center';ctx.fillText('EW',15,23)
+  }
+  else if(k==='ground'){
     ctx.beginPath();
     ctx.moveTo(5,5);
     ctx.lineTo(25,19);
@@ -4896,7 +4946,7 @@ function appendEWControls(u,p){
   legend.className='ewLegend';
   legend.textContent='EW: On/Off shows map effects, not mode activation. Violet = support zone · amber SIG = approximate emissions · ? = unresolved signal.';
   el.append(legend);
-  if(ewCapable(u)&&p.children.length)p.insertBefore(el,p.children[1]||null);else p.append(el)
+  if(ewCapable(u)&&p.children.length)p.insertBefore(el,p.children[p.children[1]?.className?.includes('unitPurpose')?2:1]||null);else p.append(el)
 }
 function ewAI(){
   if(!ewEnabled()||mode==='academy'||mode==='sandbox'&&!redAI)return;
