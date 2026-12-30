@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.4</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.5</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1341,17 +1341,97 @@ footer button {
 #objectiveGuide { top: 46px; }
 .missionCard:has(.modalGuide:not([hidden])) .guide-target { scroll-margin-top:100px; scroll-margin-bottom:12px; }
 .side .guide-target { scroll-margin-top:55px; scroll-margin-bottom:8px; }
+
+/* V0.8.5 — each dialog has its OWN pinned coaching area and a separate scrollable
+   content pane. Neither the guide nor Close can scroll behind a long supply list. */
+.missionCard {
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  max-height:min(94dvh, calc(100dvh - 28px));
+  gap:10px;
+}
+.missionCard .missionHead,
+.missionCard:has(#objectiveList) .missionHead {
+  position:static;
+  flex:0 0 auto;
+  padding:0;
+  z-index:auto;
+}
+.missionCard .missionHead h2 { margin:0; }
+.missionCard .missionHead button { flex:0 0 auto; }
+.modalBody {
+  display:grid;
+  align-content:start;
+  gap:10px;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  padding:2px 3px 5px;
+}
+.modalGuide, #objectiveGuide {
+  position:static;
+  flex:0 0 auto;
+  z-index:auto;
+  display:grid;
+  gap:6px;
+  padding:8px 10px;
+}
+.modalGuide[hidden] {display:none}
+.modalGuideHead {display:flex; align-items:center; flex-wrap:wrap; gap:6px; justify-content:space-between}
+.modalGuideHead strong {color:#cee9b9; font-size:13px; flex:1 1 145px; line-height:1.3}
+.modalGuideActions {display:flex; gap:5px; flex-shrink:0}
+.modalGuideActions button {min-height:36px; padding:5px 8px; font-size:12px;}
+.modalGuide p {margin:0; color:#fff1ce; font-size:15px; line-height:1.3;}
+.modalGuide p.modalGuideWhy {color:#d0e4c9; font-size:13px; font-weight:400; max-height:100px; overflow:auto; border-top:1px solid #58714d; padding-top:6px;}
+.modalGuideWhy[hidden], .modalGuideActions button[hidden] {display:none}
+.missionCard .modalBody .guide-target {scroll-margin:8px;}
+.academy.coach-in-modal {visibility:hidden; pointer-events:none;}
+.ewExplanation {
+  color:#e7d9ff;
+  font-size:13px;
+  line-height:1.4;
+  padding:7px 8px;
+  margin:0;
+  border:1px solid #615080;
+  border-radius:5px;
+  background:#302640;
+}
+.ewHelp {border-top:1px solid #615080; padding:5px 0; color:#e5d6fa;}
+.ewHelp summary {font-weight:650; font-size:14px; cursor:pointer; padding:8px 2px; min-height:34px}
+.ewHelp p {font-size:13px; line-height:1.4; margin:5px 0; color:#ddc9fa}
+@media (max-width:700px) and (orientation:portrait) {
+  .missionCard:has(.modalGuide:not([hidden])) {width:100%; max-height:calc(100dvh - 20px); padding:12px; gap:8px;}
+  .missionShield:has(.modalGuide:not([hidden])) {padding:10px;}
+  .modalGuideHead strong {font-size:12px}
+  .modalGuide p {font-size:14px}
+  .modalBody {gap:8px;}
+  .modalBody .missionChoices {max-height:none; overflow:visible;}
+  .ewPanel .orders button {min-height:40px}
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .missionCard {max-height:calc(100dvh - 16px); padding:8px; gap:5px;}
+  .missionShield{padding:8px;}
+  .modalGuide {gap:3px; padding:5px 7px;}
+  .modalGuideHead strong {font-size:12px}
+  .modalGuideActions button {min-height:30px;}
+  .modalGuide p {font-size:13px}
+  .modalGuide p.modalGuideWhy {max-height:55px; font-size:12px}
+  .modalBody .missionChoices {max-height:none;overflow:visible;}
+}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.8.4</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.8.5</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
 <aside class="side"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.4 · GUIDED ACADEMY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
-<div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden aria-live="polite"></div><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></section></div>
-<div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden aria-live="polite"></div><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></section></div>
-<div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden aria-live="polite"></div><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><div id="objectiveResult" class="objectiveResult" hidden></div><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></section></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.5 · GUIDED ACADEMY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
+<div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
+<div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><div id="objectiveResult" class="objectiveResult" hidden></div><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
 <script>
 // ==== 00-bootstrap.js ====
 'use strict';
@@ -2073,7 +2153,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.4';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.5';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch views or disable Red AI in sandbox controls.':'Select a Blue unit to issue orders.';
   $('battlelog').classList.add('hidden');
@@ -2640,7 +2720,7 @@ function updateLesson(){
       msg+=' | '+(lessonFlags.fuelBurned?'✓ Fuel burn':'○ Fuel burn')+' · '+(lessonFlags.fuelBingo?'✓ Bingo return':'○ Bingo return')+' · '+(lessonFlags.fuelRecovered?'✓ Recovery':'○ Recovery')
     }
   }else if(ewTraining()){
-    msg=done?'✓ Lesson objective complete':ewLessonStatus()
+    msg=ewLessonConcept()
   }else if(sensorTraining()){
     let t=book().R01;
     msg=done?'✓ Lesson objective complete':lesson===19?(lessonFlags.radarAcquired?'✓ Contact acquired · switch to Passive':'Switch Falcon to Active radar'):lesson===20?(t?trackStage(t)+' · '+Math.floor(t.confidence)+' / 10 observation seconds':'Waiting for contact') : (t?.live?'Contact live · switch Falcon to Passive':t?'Last known · select '+trackLabel(t):'Contact expired · restart lesson');
@@ -3351,6 +3431,7 @@ function frame(now){
           el.classList.toggle('airfieldWarning',u.type==='air'&&alive(u)&&!hasFriendlyAirfield(u));
         }
         if($('ewStatus'))setTextIfChanged($('ewStatus'),ewSummary(u));
+        if($('ewExplanation'))setTextIfChanged($('ewExplanation'),ewModeExplanation(u));
         if($('hold'))$('hold').disabled=!controllable(u)||(u.tx===null&&!activeMission(u)&&!u.supplyOrder&&!u.convoyOrder)
       }
     }
@@ -4504,6 +4585,32 @@ const ewCapable=u=>unitHasCapability(u,'ew');
 const ewTraining=()=>mode==='academy'&&lesson>=22&&lesson<28;
 const ewEnabled=()=>mode!=='academy'||ewTraining();
 const ewNames={off:'Standby',jam:'Jam',listen:'Listen',decoy:'Decoy',disrupt:'Disrupt'};
+// These descriptions explain the EXISTING fictional balancing rules; no engine changes.
+const EW_EXPLAIN={
+  off:'Standby: no electronic support effect is active.',
+  jam:'Jam: affected opposing units have 35% less sensor range. It interferes with detection.',
+  listen:'Listen: shows approximate emissions as amber SIG markers when the EW overlay is on. These are not confirmed targets.',
+  decoy:'Decoy: adds a false, unresolved signal to the opposing map. It is not a real or attackable unit.',
+  disrupt:'Disrupt: slows opposing contact classification when their observing formations are affected. It does not erase contacts or directly damage units.',
+  shield:'Countermeasures: air and naval units take 20% less simulated incoming damage while active and incur a 10% sensor-range penalty.',
+  overlay:'EW: On/Off only shows or hides map effects. It does not change the formation’s selected mode.'
+};
+let ewHelpOpen=false;
+function ewModeExplanation(u){
+  if(ewCapable(u))return EW_EXPLAIN[effectiveEW(u)]||EW_EXPLAIN.off;
+  return (u.type==='air'||u.type==='naval')?EW_EXPLAIN.shield:'This formation has no selectable EW mode. Electronic status reports any simulated interference it receives.';
+}
+function ewLessonConcept(i=lesson){
+  return [
+    'Jam reduces affected enemy sensor range by 35%.',
+    'Listen reveals approximate emissions, not confirmed targets.',
+    'Decoy adds a false signal to the opposing map.',
+    'Disrupt slows opposing contact classification; it does not shorten sensor range.',
+    'Countermeasures reduce incoming damage by 20% and sensor range by 10%.',
+    'Electronic support activates Jam automatically when the assigned formation reaches station.'
+  ][i-22]||'';
+}
+
 let ewOverlay=false,ewSources=[],ewSignals={blue:[],red:[]},ewGhosts={blue:[],red:[]};
 const EW_RADIUS=175;
 function ewReady(u){
@@ -4624,9 +4731,30 @@ function appendEWControls(u,p){
     controls.append(b)
   }
   if(controls.children.length)el.append(controls);
+  // Concise active-mode explanation and a touch-friendly, expandable command glossary.
+  let explanation=document.createElement('p');
+  explanation.id='ewExplanation';
+  explanation.className='ewExplanation';
+  explanation.textContent=ewModeExplanation(u);
+  el.append(explanation);
+  if(ewCapable(u)){
+    let help=document.createElement('details');
+    help.className='ewHelp';
+    help.open=ewHelpOpen;
+    help.ontoggle=()=>{ewHelpOpen=help.open};
+    let sum=document.createElement('summary');
+    sum.textContent='What do these EW commands do?';
+    help.append(sum);
+    for(let key of [...ewModes,'shield','overlay']){
+      let line=document.createElement('p');
+      line.textContent=EW_EXPLAIN[key];
+      help.append(line)
+    }
+    el.append(help)
+  }
   let legend=document.createElement('small');
   legend.className='ewLegend';
-  legend.textContent='EW overlay: violet support zones · amber approximate emissions · dashed unresolved signals. Signals are not targetable. Countermeasures trade sensor quality for protection.';
+  legend.textContent='EW: On/Off shows map effects, not mode activation. Violet = support zone · amber SIG = approximate emissions · ? = unresolved signal.';
   el.append(legend);
   if(ewCapable(u)&&p.children.length)p.insertBefore(el,p.children[1]||null);else p.append(el)
 }
@@ -4746,6 +4874,8 @@ function ewLessonStatus(){
 // Guided Academy layer. All objectives are checked by the real game engine.
 // Guidance never issues an order, changes a mission, or grants completion.
 let coachLast='',coachMarked=[],coachCurrent=null,coachHintOpen=false;
+const coachModals=['mission','supply','objective'];
+const activeCoachModal=()=>coachModals.find(n=>!$(n+'Modal').hidden)||null;
 const coachUnit=id=>game?.units.find(u=>u.id===id);
 const coachButton=(text,selector,hint)=>({text,selector,hint});
 const coachMap=(text,point,hint)=>({text,point,hint});
@@ -4784,11 +4914,11 @@ function coachStage(){
   const B=(text,selector,hint)=>coachButton(text,selector,hint);
   const S=(id,hint)=>coachSelect(id,hint);
   const M=(text,point,hint)=>coachMap(text,point,hint);
-  const isModal=(! $('missionModal').hidden?'mission':!$('supplyModal').hidden?'supply':!$('objectiveModal').hidden?'objective':null);
+  const isModal=activeCoachModal();
   // Even if a lesson completes when opening a modal, make closing it the next visible instruction.
   if(lessons[lesson][2]()){
     if(isModal)return B(lesson===12?'Review each installation’s stock and capacity, then tap Close.':lesson===15?'Review Blue, Red and neutral ownership, then tap Close.':'Objective complete. Tap Close to return to the lesson.','#'+isModal+'Close','The exercise has registered successfully. Next lesson becomes available on the main screen.');
-    return B(lesson===28?'All 28 lessons complete. Return to the main menu.':'Objective complete. Tap '+(practice?'Finish practice':'Next lesson')+'.','#lessonNext','Your completed objective is recorded. You can replay any lesson from Lessons.');
+    return B(lesson===28?'All 28 lessons complete. Return to the main menu.':'Objective complete. Tap '+(practice?'Finish practice':'Next lesson')+'.','#lessonNext',(ewTraining()?ewLessonConcept()+' ':'')+'Your completed objective is recorded. You can replay any lesson from Lessons.');
   }
   if(isModal&&!(isModal==='mission'&&[9,10,11,27].includes(lesson))&&!(isModal==='supply'&&[12,13,14].includes(lesson))&&!(isModal==='objective'&&[15,16].includes(lesson)))return B('Tap Close to return to the lesson.','#'+isModal+'Close','This panel is not required for the current objective.');
   switch(lesson){
@@ -4861,22 +4991,22 @@ function coachStage(){
     case 22:
       if(selected!=='B08')return S('B08','Prism is an electronic support formation.');
       if(!ewOverlay)return B('Tap EW: Off to turn the overlay on.','#ewBtn','The overlay displays fictional signal and support effects on the map.');
-      return B('Tap Jam in Electronic support.',coachTag('ew-jam'),'The exercise checks that the training signal reduces simulated sensor quality.');
+      return B('Tap Jam in Electronic support.',coachTag('ew-jam'),EW_EXPLAIN.jam);
     case 23:
       if(selected!=='B08')return S('B08','Select the signal aircraft.');
       if(!ewOverlay)return B('Tap EW: Off to turn the overlay on.','#ewBtn','The overlay shows approximate emissions.');
-      return B('Tap Listen in Electronic support.',coachTag('ew-listen'),'Listen reveals an approximate signal marker instead of a precise target.');
+      return B('Tap Listen in Electronic support.',coachTag('ew-listen'),EW_EXPLAIN.listen);
     case 24:
       if(selected!=='B08')return S('B08','Choose Prism’s electronic support mode.');
-      return B('Tap Decoy in Electronic support.',coachTag('ew-decoy'),'Decoy creates a synthetic signal in the opposing simulated contact picture; it is not attackable.');
+      return B('Tap Decoy in Electronic support.',coachTag('ew-decoy'),EW_EXPLAIN.decoy);
     case 25:
       if(selected!=='B08')return S('B08','Choose Prism’s electronic support mode.');
-      if(p.ewMode!=='disrupt')return B('Tap Disrupt in Electronic support.',coachTag('ew-disrupt'),'Disrupt reduces shared-contact quality in this simulation.');
-      return coachRunning('Wait for the disruption check.','The exercise registers after simulation time advances.');
+      if(p.ewMode!=='disrupt')return B('Tap Disrupt in Electronic support.',coachTag('ew-disrupt'),EW_EXPLAIN.disrupt+' A contact may still be visible, but confirmation takes longer.');
+      return coachRunning('Wait for the disruption check.',EW_EXPLAIN.disrupt+' The exercise registers after simulation time advances.');
     case 26:
       if(selected!=='B03')return S('B03','Falcon has defensive countermeasures.');
-      if(!a.ewShield)return B('Tap Countermeasures: Off to enable them.',coachTag('countermeasures'),'Countermeasures trade a small sensor penalty for reduced simulated incoming damage.');
-      return coachRunning('Wait for the countermeasures check.','The objective registers when the simulation is running.');
+      if(!a.ewShield)return B('Tap Countermeasures: Off to enable them.',coachTag('countermeasures'),EW_EXPLAIN.shield);
+      return coachRunning('Wait for the countermeasures check.',EW_EXPLAIN.shield+' The objective registers when simulation time advances.');
     case 27:return coachMission('ew',['B08'],coachArea(630,345,'Support area'),'Electronic support activates when Prism reaches its assigned station.');
     default:return B('Select Next lesson.','#lessonNext','Continue when ready.');
   }
@@ -4885,7 +5015,8 @@ function clearCoach(){
   for(const e of coachMarked)e.classList.remove('guide-target');
   coachMarked=[];
   $('guideMarker').hidden=true;
-  for(const n of ['mission','supply','objective'])$(n+'Guide').hidden=true;
+  for(const n of coachModals)$(n+'Guide').hidden=true;
+  $('academy').classList.remove('coach-in-modal');
   coachLast='';
 }
 function resetCoach(){
@@ -4911,9 +5042,11 @@ function refreshCoach(){
   }
   const state=coachStage();
   coachCurrent=state;
-  const key=state.selector+'|'+(state.point?.id||state.point?.label||'')+'|'+state.text.replace(/\d+ \/ 30/g,'n / 30');
+  const modal=activeCoachModal();
+  const key=(modal||'main')+'|'+state.selector+'|'+(state.point?.id||state.point?.label||'')+'|'+state.text.replace(/\d+ \/ 30/g,'n / 30');
   const changed=key!==coachLast;
   const mark=state.selector?[...document.querySelectorAll(state.selector)]:[];
+  const newTarget=mark.some(e=>!coachMarked.includes(e));
   for(const e of coachMarked)if(!mark.includes(e))e.classList.remove('guide-target');
   for(const e of mark)e.classList.add('guide-target');
   coachMarked=mark;
@@ -4921,14 +5054,27 @@ function refreshCoach(){
   setTextIfChanged($('lessonHint'),state.hint||lessons[lesson][1]);
   $('lessonHint').hidden=!coachHintOpen;
   $('guideLocate').hidden=(!state.selector&&!state.point)||state.selector==='#canvas';
-  if(changed){
-    coachLast=key;
-    if(mark.length&&state.selector!=='#canvas'&&state.selector!=='#lessonNext'&&state.selector!=='#rosterBtn'&&state.selector!=='#ewBtn'&&state.selector!=='#missionBtn'&&state.selector!=='#supplyBtn'&&state.selector!=='#objectiveBtn'&&state.selector!=='#logBtn'&&!state.selector.startsWith('[data-speed'))mark[0].scrollIntoView({block:'nearest',inline:'nearest'});
-  }
-  for(const n of ['mission','supply','objective']){
-    const el=$(n+'Guide'),open=!$(n+'Modal').hidden;
+  // The active dialog has a dedicated NON-scrolling instruction area, including Hint/Show me.
+  // Hide the duplicate, obscured background coach while that dialog is present.
+  $('academy').classList.toggle('coach-in-modal',!!modal);
+  for(const n of coachModals){
+    const el=$(n+'Guide'),open=n===modal;
     el.hidden=!open;
-    if(open)setTextIfChanged(el,state.text)
+    if(open){
+      setTextIfChanged($(n+'GuideTitle'),'Lesson '+(lesson+1)+' / '+(lessons.length-1)+' · '+lessons[lesson][0]);
+      setTextIfChanged($(n+'GuideText'),state.text);
+      setTextIfChanged($(n+'GuideWhy'),state.hint||lessons[lesson][1]);
+      $(n+'GuideWhy').hidden=!coachHintOpen;
+      $(n+'GuideHint').setAttribute('aria-expanded',String(coachHintOpen));
+      $(n+'GuideLocate').hidden=!state.selector;
+    }
+  }
+  if(changed||newTarget){
+    coachLast=key;
+    if(mark.length&&state.selector!=='#canvas'&&state.selector!=='#lessonNext'&&state.selector!=='#rosterBtn'&&state.selector!=='#ewBtn'&&state.selector!=='#missionBtn'&&state.selector!=='#supplyBtn'&&state.selector!=='#objectiveBtn'&&state.selector!=='#logBtn'&&!state.selector.startsWith('[data-speed')){
+      // Center in the actual scroll pane rather than placing a highlight under the pinned header.
+      mark[0].scrollIntoView({block:modal?'center':'nearest',inline:'nearest'});
+    }
   }
   const ring=$('guideMarker'),pos=coachPosition(state.point);
   if(pos&&pos.p[0]>15&&pos.p[0]<width-15&&pos.p[1]>15&&pos.p[1]<height-15){
@@ -4938,12 +5084,13 @@ function refreshCoach(){
     setTextIfChanged(ring.querySelector('span'),pos.label);
   }else ring.hidden=true;
 }
-$('guideHint').onclick=()=>{
+function toggleCoachHint(){
   coachHintOpen=!coachHintOpen;
   $('guideHint').setAttribute('aria-expanded',String(coachHintOpen));
-  refreshCoach()
-};
-$('guideLocate').onclick=()=>{
+  refreshCoach();
+  if(activeCoachModal())locateCoach();
+}
+function locateCoach(){
   const s=coachCurrent;
   if(!s)return;
   const p=coachPosition(s.point);
@@ -4953,7 +5100,13 @@ $('guideLocate').onclick=()=>{
   }else if(s.selector){
     document.querySelectorAll(s.selector)[0]?.scrollIntoView({block:'center',inline:'nearest'})
   }
-};
+}
+$('guideHint').onclick=toggleCoachHint;
+$('guideLocate').onclick=locateCoach;
+for(const n of coachModals){
+  $(n+'GuideHint').onclick=toggleCoachHint;
+  $(n+'GuideLocate').onclick=locateCoach;
+}
 
 // ==== 17-launch.js ====
 window.addEventListener('pagehide',storeGame);
