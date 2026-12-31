@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.9.3</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.9.6</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1517,14 +1517,27 @@ footer button {
 .reportFactions{display:grid;gap:6px}
 .reportFactionRow{display:grid;grid-template-columns:minmax(65px,auto) 1fr;gap:10px;align-items:center;border:1px solid #344d58;background:#10232d;border-radius:6px;padding:9px}
 .reportFactionRow small{font-size:13px;color:#c1d1d4;line-height:1.4}
+
+/* V0.9.6: fixed-faction campaign selection and diplomacy. */
+.triadLaunch{padding:12px 14px;background:#1d3541;border:1px solid #44616a;border-radius:8px}
+.triadLaunch summary{cursor:pointer;color:var(--text);font-size:17px;line-height:1.25;font-weight:700;min-height:44px;padding:4px 0}
+.triadLaunch summary small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin:5px 0 0 16px}
+.triadLaunch p,.triadLaunch>small{font-size:14px;color:#aec2c9;line-height:1.45;display:block;margin:8px 0}
+.triadChoices{display:grid;gap:6px}
+.triadChoices button{min-height:44px;text-align:left;font-size:14px;font-weight:650}
+#triad-blue{color:var(--blue)}#triad-red{color:var(--red)}#triad-green{color:#a6e3a1}
+.campaignDiplomacy #aiToggle,.campaignDiplomacy #viewToggle,.campaignDiplomacy #fogToggle{display:none}
+#relationNotice:empty{display:none}
+
+.campaignDiplomacy .sandboxVictoryBtn{white-space:normal;line-height:1.35}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.9.3</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.9.6</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span id="factionLegend" class="factionLegend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span></span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
-<aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><details class="relationSettings"><summary>Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><small>Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
+<aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><details class="relationSettings"><summary>Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><small id="relationHelp">Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small><small id="relationNotice" aria-live="polite"></small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.9.3 · COALITION VICTORY &amp; DEFEAT</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>Green starts with six formations, including a reserve infantry group, and benefits from diplomacy. All factions begin hostile.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.9.6 · COALITION BALANCE &amp; DIPLOMACY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><section id="sandboxVictorySettings" class="sandboxVictorySettings" hidden><h3>Sandbox victory rules</h3><label for="sandboxLead">Scoring faction</label><select id="sandboxLead"></select><label for="sandboxRule">Victory condition</label><select id="sandboxRule"><option value="conquest">Total conquest</option><option value="domination">Domination (75%)</option><option value="elimination">Elimination</option><option value="standing">Last faction standing</option><option value="unlimited">Unlimited</option></select><p id="sandboxRuleDesc"></p><p class="reportMeta">Your scoring faction and its direct allies form the coalition. Switching views does not change it. Active rules end immediately when met, including on an existing map. Lose if your coalition loses every formation; territorial rules also lose if no capture units survive or a hostile bloc meets the target.</p><button id="sandboxApply" class="primary">Apply victory rules</button><p id="sandboxProgress" class="sandboxProgress" aria-live="polite"></p></section><div id="objectiveResult" class="objectiveResult" hidden></div><button id="objectiveReportBtn" class="primary" hidden>View after-action report</button><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
@@ -1615,7 +1628,8 @@ const templates=[
   ['G02','green','air','Green Test Flight',170,540,3.5],
   ['G03','green','ground','Juniper Armor Group',275,600,1.2],
   ['G04','green','naval','Greenwater Patrol',350,650,1.1],
-  ['G05','green','logistics','Green Supply Convoy',75,510,1.5]
+  ['G05','green','logistics','Green Supply Convoy',75,510,1.5],
+  ['G06','green','ground','Greenhaven Reserve Group',95,495,1.1,{triadOnly:true}]
 ];
 // Index scenario definitions once; future factions can supply their own unit capabilities.
 const templateById=new Map(templates.map(t=>[t[0],t]));
@@ -1636,9 +1650,14 @@ const CLASSES={
 };
 // Scenario configuration is deliberately separate from the shared engine.
 const SCENARIO={id:'vesper-strait',playerSide:'blue',defeatSide:'red',landOwners:['blue','red'],victoryTarget:8,victoryHold:60};
-let activeMode='campaign';
-const factionIds=(m=activeMode)=>Object.keys(FACTIONS).filter(id=>!FACTIONS[id].sandboxOnly||m==='sandbox');
+let activeMode='campaign', coalitionSide='blue';
+const isCoalition=(m=activeMode)=>m==='coalition';
+const scoredMode=(m=activeMode)=>m==='sandbox'||isCoalition(m);
+const saveSlot=(m,side=coalitionSide)=>isCoalition(m)?'coalition:'+side:m;
+const COALITION_NAME='Operation Triad';
+const factionIds=(m=activeMode)=>Object.keys(FACTIONS).filter(id=>!FACTIONS[id].sandboxOnly||scoredMode(m));
 const activeFaction=id=>factionIds().includes(id);
+const activeTemplate=(t,m=activeMode)=>factionIds(m).includes(t[1])&&(!t[7]?.triadOnly||isCoalition(m));
 const hasFaction=id=>typeof id==='string'&&Object.hasOwn(FACTIONS,id);
 const factionMap=make=>Object.fromEntries(factionIds().map(id=>[id,make(id)]));
 const faction=u=>FACTIONS[u.side]||FACTIONS[SCENARIO.playerSide], profile=u=>CLASSES[u.type]||CLASSES.ground;
@@ -1670,7 +1689,7 @@ const hostileSides=(a,b)=>relationBetween(a,b)==='hostile';
 const hostile=(a,b)=>hostileSides(a.side,b.side);
 const sharesIntel=(a,b)=>a===b||relationBetween(a,b)==='allied';
 const canUseFacilities=(side,owner)=>hasFaction(side)&&hasFaction(owner)&&sharesIntel(side,owner);
-const isAIControlled=side=>mode!=='academy'&&FACTIONS[side]?.controller==='ai'&&(mode!=='sandbox'||redAI);
+const isAIControlled=side=>isCoalition()?activeFaction(side)&&side!==coalitionSide:mode!=='academy'&&FACTIONS[side]?.controller==='ai'&&(mode!=='sandbox'||redAI);
 const aiEnabled=()=>factionIds().some(isAIControlled);
 const aiLabel=()=>{const ai=factionIds().filter(id=>FACTIONS[id].controller==='ai');return ai.length===1?FACTIONS[ai[0]].name+' AI':'Faction AI'};
 function factionAnchor(side,type){
@@ -2255,7 +2274,7 @@ function storeGame(){
     return
   }
   try{
-    saves[mode]={
+    saves[saveSlot(mode)]={
       units:game.units.map(u=>({...u})),
       clock,
       selected,
@@ -2274,11 +2293,11 @@ function storeGame(){
       trackSerial,
       objectives:objectives.map(o=>({...o})),
       victory:{...victory},
-      ...(mode==='sandbox'?{sandboxVictory:{...sandboxVictory}}:{}),
+      ...(scoredMode(mode)?{sandboxVictory:{...sandboxVictory}}:{}),
       supply:facilities.map(f=>({...f})),
       missions:missions.map(m=>({...m,units:[...m.units]}))
     };
-    localStorage.setItem(KEY,JSON.stringify({version:1,modes:saves,lastMode:mode}));
+    localStorage.setItem(KEY,JSON.stringify({version:1,modes:saves,lastMode:saveSlot(mode)}));
     $('saved').textContent='Saved'
   }catch{
     $('saved').textContent='Not saved';
@@ -2304,23 +2323,26 @@ function timeText(){
 }
 function fresh(m){
   let units=templates.map(([id,side,type,name,x,y,rate])=>({id,side,type,name,x,y,rate,tx:null,ty:null}));
-  units=units.filter(u=>factionIds(m).includes(u.side));
+  units=units.filter(u=>activeTemplate(templateById.get(u.id),m));
   if(m==='academy')units=units.filter(u=>['B01','B03','B05','R01','B07'].includes(u.id));
-  return {units,clock:21600,selected:null,lesson:0,lessonFlags:{},cam:{x:W/2,y:H/2,z:1},...(m==='sandbox'?{sandboxVictory:{lead:SCENARIO.playerSide,rule:DEFAULT_SANDBOX_RULE,report:null}}:{})}
+  return {units,clock:21600,selected:null,lesson:0,lessonFlags:{},cam:{x:W/2,y:H/2,z:1},...(scoredMode(m)?{sandboxVictory:{lead:isCoalition(m)?coalitionSide:SCENARIO.playerSide,rule:isCoalition(m)?'domination':DEFAULT_SANDBOX_RULE,report:null}}:{})}
 }
 function valid(v){
   return v&&Array.isArray(v.units)&&v.units.length&&v.units.every(u=>templateById.has(u.id)&&hasFaction(u.side)&&templateById.get(u.id)[1]===u.side&&Number.isFinite(u.x)&&Number.isFinite(u.y)&&Number.isFinite(u.rate))&&Number.isFinite(v.clock)
 }
-function start(m,reset=false,lessonIndex=null,practiceRun=false){
+function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coalitionSide){
   if(game&&mode&&!reset)storeGame();
   practice=m==='academy'&&practiceRun;
-  let s=!reset&&valid(saves[m])?saves[m]:fresh(m);
+  if(isCoalition(m))coalitionSide=['blue','red','green'].includes(chosenSide)?chosenSide:'blue';
+  const slot=saveSlot(m);
+  let s=!reset&&valid(saves[slot])?saves[slot]:fresh(m);
   if(m==='academy'&&Number.isInteger(lessonIndex))s={...s,lesson:lessonIndex,lessonFlags:{}};
   closeCampaignReport();
   mode=m;activeMode=m;
-  relations=restoreRelations(m==='sandbox'?s.relations:null);
+  relations=restoreRelations(scoredMode(m)?s.relations:null);
+  if(isCoalition(m)&&!s.relations){for(const a of factionIds())for(const b of factionIds())if(a<b)setRelation(a,b,'hostile');}
   resetMarkerLayout();
-  game={units:s.units.filter(u=>activeFaction(u.side)).map(upgrade)};
+  game={units:s.units.filter(u=>activeTemplate(templateById.get(u.id),m)).map(upgrade)};
   ewOverlay=!!s.ewOverlay;
   syncEWButton();
   for(let t of templates.filter(t=>activeFaction(t[1])&&ewCapable({id:t[0]})&&(m!=='academy'||['B08','R08'].includes(t[0])&&(s.lesson>=22)))){
@@ -2330,14 +2352,25 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
     if(!game.units.some(u=>u.id===t[0]))game.units.push(upgrade({id:t[0],side:t[1],type:t[2],name:t[3],x:t[4],y:t[5],rate:t[6],tx:null,ty:null}))
   }
   // Existing Sandbox saves gain only missing new-faction formations; destroyed units stay destroyed.
-  if(m==='sandbox')for(const t of templates.filter(t=>FACTIONS[t[1]].sandboxOnly)){
+  if(m==='sandbox')for(const t of templates.filter(t=>FACTIONS[t[1]].sandboxOnly&&activeTemplate(t,m))){
     if(!game.units.some(u=>u.id===t[0]))game.units.push(upgrade({id:t[0],side:t[1],type:t[2],name:t[3],x:t[4],y:t[5],rate:t[6],tx:null,ty:null}));
   }
   facilities=restoreFacilities(s.supply);
   objectives=restoreObjectives(s.objectives);
   regions5=makeTerritoryPolys();
   victory=restoreVictory(s.victory);
-  sandboxVictory=restoreSandboxVictory(m==='sandbox'?s.sandboxVictory:null,false);
+  sandboxVictory=restoreSandboxVictory(scoredMode(m)?s.sandboxVictory:null,false);
+  if(isCoalition(m)){
+    sandboxVictory.lead=coalitionSide;sandboxVictory.rule='domination';
+    // Only migrate a missing reserve in unfinished saves; dead reserves remain dead.
+    const t=templateById.get('G06');
+    if(!sandboxVictory.report&&!game.units.some(u=>u.id===t[0])){
+      const home=objectives.find(o=>o.id==='GREENHAVEN'&&o.owner==='green');
+      // Reinforcement at a still-controlled Green installation, not inside enemy territory.
+      const safe=home||objectives.find(o=>o.owner==='green'&&o.facility&&permitted('land',o.x,o.y));
+      if(safe)game.units.push(upgrade({id:t[0],side:t[1],type:t[2],name:t[3],x:home?t[4]:safe.x,y:home?t[5]:safe.y,rate:t[6],tx:null,ty:null}));
+    }
+  }
   syncObjectiveFacilities();
   $('objectiveModal').hidden=true;
   $('supplyModal').hidden=true;
@@ -2347,7 +2380,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   $('missionModal').hidden=true;
   clock=s.clock;
   restoreTracks(s.tracks,s.trackSerial);
-  perspective=m==="sandbox"&&activeFaction(s.perspective)?s.perspective:SCENARIO.playerSide;
+  perspective=isCoalition(m)?coalitionSide:m==="sandbox"&&activeFaction(s.perspective)?s.perspective:SCENARIO.playerSide;
   fog=m!=="sandbox"||s.fog!==false;
   redAI=m!=="sandbox"||s.redAI!==false;
   airDifficulty=m==='academy'?'standard':validAirDifficulty(s.airDifficulty);
@@ -2382,11 +2415,13 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.9.3';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.9.6';
   $('unitlist').classList.add('hidden');
-  $('status').textContent=m==='sandbox'?'Select a force. Switch faction views or disable faction AI in sandbox controls.':'Select a Blue unit to issue orders.';
+  $('status').textContent=m==='sandbox'?'Select a force. Switch faction views or disable faction AI in sandbox controls.':'Select a '+FACTIONS[perspective].name+' unit to issue orders.';
   $('battlelog').classList.add('hidden');
-  $('sandboxControls').classList.toggle('hidden',m!=='sandbox');
+  $('sandboxControls').classList.toggle('hidden',!scoredMode(m));
+  $('sandboxControls').classList.toggle('campaignDiplomacy',isCoalition(m));
+  $('relationHelp').textContent=isCoalition(m)?'Negotiate one alliance at a time against a common hostile rival. The other faction considers objective control and combat readiness. Allies share sensor sightings and facility stock, not command authority. Neutral factions cannot be attacked or captured.':'Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.';
   syncSandbox();
   renderFactionLegend();
   let corrected=game.units.filter(u=>normalizeTerrain(u));
@@ -2394,7 +2429,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
     log('Terrain update: '+corrected.filter(friendly).length+' formation(s) relocated or invalid orders cancelled.','terrain');
     status('Terrain updated: invalid saved movement corrected.')
   }
-  if(m==='sandbox')revalidateSupplyAccess();
+  if(scoredMode(m))revalidateSupplyAccess();
   prepareLesson();
   if(m==='academy'&&Number.isInteger(lessonIndex)&&lesson===3){
     let u=game.units.find(u=>u.id==='B01');
@@ -2433,7 +2468,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   }else if(m==='campaign'){
     // Recognize an already-unwinnable in-progress save immediately, without changing older completed results.
     checkCaptureForceDefeat();
-  }else if(m==='sandbox'){
+  }else if(scoredMode(m)){
     if(sandboxVictory.report)showSandboxReport();else checkSandboxOutcome();
   }
   storeGame()
@@ -2615,7 +2650,19 @@ $('viewToggle').onclick=()=>{
   dirty=true;
   storeGame()
 };
-// A minimal Sandbox-only relationship editor for validating the simulation foundation.
+// Operation Triad uses the same relationship editor, with independent AI acceptance.
+function triadCombatPower(side){
+  return game.units.filter(u=>u.side===side&&alive(u)&&u.type!=='logistics'&&!ewCapable(u)).reduce((sum,u)=>sum+(u.hp/100)*(.5+.5*u.morale/100)*(.5+.5*u.ammo/100),0);
+}
+function triadAllianceRefusal(requester,other){
+  const rival=factionIds().find(id=>id!==requester&&id!==other);
+  const name=FACTIONS[other].name;
+  if(!game.units.some(u=>u.side===requester&&alive(u)&&canCaptureTerritory(u))||!game.units.some(u=>u.side===other&&alive(u)&&canCaptureTerritory(u)))return name+' declined: both partners need surviving capture formations.';
+  if(!rival)return name+' declined: no common rival.';
+  const power=triadCombatPower(other),rivalPower=triadCombatPower(rival);
+  if((scoreBy(other)>scoreBy(rival)&&power>=rivalPower*.8)||(scoreBy(other)>=scoreBy(rival)&&power>rivalPower*1.5))return name+' refused: its position and combat readiness suggest it does not need help against '+FACTIONS[rival].name+'.';
+  return '';
+}
 function syncRelationsUI(){
   const other=$('relationFaction'),value=$('relationValue');
   const ids=factionIds().filter(id=>id!==perspective),previous=other.value;
@@ -2625,14 +2672,31 @@ function syncRelationsUI(){
   }
   other.value=ids.includes(previous)?previous:ids[0]||'';
   value.value=relationBetween(perspective,other.value);
+  $('relationNotice').textContent='';
   other.disabled=value.disabled=!ids.length;
   $('relationLabel').textContent=FACTIONS[perspective].name+' relationship with';
 }
-$('relationFaction').onchange=()=>{$('relationValue').value=relationBetween(perspective,$('relationFaction').value)};
+$('relationFaction').onchange=()=>{$('relationValue').value=relationBetween(perspective,$('relationFaction').value);$('relationNotice').textContent=''};
 $('relationValue').onchange=()=>{
-  if(mode!=='sandbox')return;
+  if(!scoredMode()||!activeFaction($('relationFaction').value))return;
   const other=$('relationFaction').value,value=$('relationValue').value;
+  if(isCoalition()&&value==='allied'){
+    const rival=factionIds().filter(id=>id!==perspective&&id!==other);
+    if(rival.some(id=>relationBetween(perspective,id)==='allied'||relationBetween(other,id)==='allied')||!rival.some(id=>hostileSides(perspective,id)&&hostileSides(other,id))){
+      $('relationValue').value=relationBetween(perspective,other);
+      $('relationNotice').textContent='Alliance declined: both factions must share a hostile rival and neither may have another ally.';return;
+    }
+  }
+  if(isCoalition()&&relationBetween(perspective,other)===value){
+    $('relationNotice').textContent='Relationship unchanged.';return;
+  }
+  if(isCoalition()&&value==='allied'){
+    const refusal=triadAllianceRefusal(perspective,other);
+    if(refusal){$('relationValue').value=relationBetween(perspective,other);$('relationNotice').textContent=refusal;return;}
+  }
   if(!setRelation(perspective,other,value))return;
+  if(isCoalition())sandboxVictory.holds={};
+  $('relationNotice').textContent='Relationship updated.';
   // Reset capture pressure immediately without advancing simulation time.
   updateCapturePressure(0);updateObjectiveScore();
   revalidateSupplyAccess();
@@ -3040,6 +3104,7 @@ function openMenu(){
     $('restart').textContent=practice?'Restart practice':mode==='academy'?'Reset Academy':'Reset current mode'
   }
   $('lessonLibrary').hidden=true;
+  refreshCampaignChoices();
   $('menu').hidden=false
 }
 $('menuBtn').onclick=openMenu;
@@ -3107,7 +3172,7 @@ $('restart').onclick=()=>{
     confirmAcademyReset()
   }else if(mode){
     const currentMode=mode;
-    const title=currentMode==='campaign'?'Campaign':'Sandbox';
+    const title=currentMode==='campaign'?'Campaign':isCoalition(currentMode)?COALITION_NAME+' · '+FACTIONS[coalitionSide].name:'Sandbox';
     requestReset('Reset '+title+'?', 'This will replace the saved '+title+' session with a new one. Your other modes are unchanged.', 'Reset '+title, ()=>start(currentMode,true))
   }
 };
@@ -3116,6 +3181,13 @@ document.querySelectorAll('[data-mode]').forEach(b=>{
   if(valid(saves[m]))b.querySelector('small').textContent+=' · Resume saved';
   b.onclick=()=>start(m)
 });
+function refreshCampaignChoices(){
+  for(const id of ['blue','red','green']){
+    $('triad-'+id).textContent=FACTIONS[id].name+' · '+(valid(saves[saveSlot('coalition',id)])?'Resume saved campaign':'Start campaign');
+  }
+}
+for(const id of ['blue','red','green'])$('triad-'+id).onclick=()=>start('coalition',false,null,false,id);
+refreshCampaignChoices();
 $('rosterBtn').onclick=()=>{
   $('unitlist').classList.toggle('hidden');
   $('battlelog').classList.add('hidden');
@@ -3864,6 +3936,7 @@ function frame(now){
   if(now-lastUI>250){
     if(mode==='academy')refreshCoach();
     timeText();
+    if(isCoalition()&&game)sandboxRuleButton();
     let u=getUnit();
     if(u&&trackedContact(u)){
       let t=trackFor(u);
@@ -5231,7 +5304,7 @@ function scoreBy(side){
 }
 function updateObjectiveScore(){
   let el=$('objectiveTop');
-  el.textContent='CONTROL · '+factionIds().map(id=>FACTIONS[id].name.toUpperCase()+' '+scoreBy(id)).join(' / ')+(mode==='campaign'&&victory.winner?' · '+(victory.winner===SCENARIO.playerSide?'VICTORY':'DEFEAT'):mode==='sandbox'&&sandboxVictory.report?' · '+(sandboxVictory.report.won?'VICTORY':'DEFEAT'):'')
+  el.textContent='CONTROL · '+factionIds().map(id=>FACTIONS[id].name.toUpperCase()+' '+scoreBy(id)).join(' / ')+(mode==='campaign'&&victory.winner?' · '+(victory.winner===SCENARIO.playerSide?'VICTORY':'DEFEAT'):scoredMode()&&sandboxVictory.report?' · '+(sandboxVictory.report.won?'VICTORY':'DEFEAT'):'')
 }
 function transferObjective(o,side){
   let old=o.owner;
@@ -5329,7 +5402,7 @@ function objectiveStep(dt){
       }
     }
   }
-  if(mode==='sandbox')checkSandboxOutcome();
+  if(scoredMode())checkSandboxOutcome();
   updateObjectiveScore();
   dirty=true
 }
@@ -5445,7 +5518,8 @@ function renderObjectives(){
   $('objectiveReportBtn').hidden=mode!=='campaign'||!victory.winner;
   result.textContent=victory.winner&&victory.reason==='capture-force-lost'?'Defeat — '+FACTIONS[SCENARIO.playerSide].name+' lost all territory-capturing formations':victory.winner?(victory.winner===perspective?'Victory — ':'Defeat — ')+FACTIONS[victory.winner].name+' secured the theater':victory.side?FACTIONS[victory.side].name+' victory progress '+Math.floor(victory.held)+' / '+VICTORY_HOLD+' sec':'';
   renderSandboxSettings();
-  if(mode==='sandbox'){
+  if(scoredMode()){
+    if(isCoalition())$('objectiveRule').textContent=COALITION_NAME+': hold 12 of 15 uncontested objectives as your coalition, including at least 3 held by your own faction and 1 held outside its starting territory, for 30 uninterrupted simulation minutes. A diplomacy change or loss of any requirement resets the timer. Hostile blocs can also win by holding 12 for 30 minutes. Losing all coalition capture formations, or your own capture formations before meeting your contribution, ends the campaign. '+sandboxProgress();
     result.hidden=!sandboxVictory.report;
     result.textContent=sandboxVictory.report?sandboxProgress():'';
     $('objectiveReportBtn').hidden=!sandboxVictory.report;
@@ -6111,14 +6185,14 @@ function closeCampaignReport(){
 $('reportContinue').onclick=()=>{
   closeCampaignReport();
   setSpeed(0);
-  status((mode==='sandbox'?'Sandbox '+(sandboxVictory.report?.won?'won':'lost'):'Campaign '+(victory.winner===SCENARIO.playerSide?'won':'lost'))+' · free play. Resume time when ready.');
+  status((scoredMode()?(isCoalition()?COALITION_NAME:'Sandbox')+' '+(sandboxVictory.report?.won?'won':'lost'):'Campaign '+(victory.winner===SCENARIO.playerSide?'won':'lost'))+' · free play. Resume time when ready.');
   renderPanel();storeGame();
   $('objectiveBtn').focus?.()
 };
 $('reportMenu').onclick=()=>{
   closeCampaignReport();openMenu();$('resume').focus?.()
 };
-$('objectiveReportBtn').onclick=()=>mode==='sandbox'?showSandboxReport():showCampaignReport();
+$('objectiveReportBtn').onclick=()=>scoredMode()?showSandboxReport():showCampaignReport();
 $('campaignReport').addEventListener('keydown',e=>{
   // No accidental dismissal: choose one of the two explicit actions.
   if(e.key==='Escape'){e.preventDefault();return}
@@ -6153,7 +6227,7 @@ const sandboxNames=ids=>ids.map(id=>FACTIONS[id]?.name||id).join(' + ');
 const coalitionControl=ids=>ids.reduce((n,id)=>n+scoreBy(id),0);
 const sandboxTarget=rule=>rule==='conquest'?objectives.length:Math.ceil(objectives.length*.75);
 const sandboxTerritorial=rule=>rule==='conquest'||rule==='domination';
-const SANDBOX_REASONS=['territory','elimination','standing','force-lost','capture-force-lost','opposing-territory'];
+const SANDBOX_REASONS=['territory','elimination','standing','force-lost','capture-force-lost','opposing-territory','player-capture-force-lost'];
 function validSandboxReport(r,rule,lead){
   if(!r||r.rule!==rule||r.lead!==lead||typeof r.won!=='boolean'||!SANDBOX_REASONS.includes(r.reason)||
     !Number.isFinite(r.elapsed)||r.elapsed<0||!Number.isInteger(r.total)||r.total<=0||
@@ -6168,7 +6242,12 @@ function validSandboxReport(r,rule,lead){
 function restoreSandboxVictory(raw,isFresh){
   const lead=activeFaction(raw?.lead)?raw.lead:SCENARIO.playerSide;
   const rule=validSandboxRule(raw?.rule)?raw.rule:isFresh?DEFAULT_SANDBOX_RULE:'unlimited';
-  return {lead,rule,report:rule!=='unlimited'&&validSandboxReport(raw?.report,rule,lead)?raw.report:null};
+  const result={lead,rule,report:rule!=='unlimited'&&validSandboxReport(raw?.report,rule,lead)?raw.report:null};
+  if(isCoalition()){
+    result.holdVersion=1;
+    result.holds=raw?.holdVersion===1?Object.fromEntries(Object.entries(raw.holds||{}).filter(([key,v])=>key.split('+').every(activeFaction)&&Number.isFinite(v)&&v>=21600)):{};
+  }
+  return result;
 }
 function sandboxTotals(r,ids){
   return r.rows.filter(row=>ids.includes(row.side)).reduce((a,row)=>({control:a.control+row.control,lost:a.lost+row.lost,total:a.total+row.total}),{control:0,lost:0,total:0});
@@ -6195,21 +6274,41 @@ function sandboxReason(r){
   if(r.reason==='elimination')return who+' eliminated all hostile formations.';
   if(r.reason==='standing')return who+' is the only coalition with surviving formations.';
   if(r.reason==='force-lost')return who+' has no surviving formations.';
+  if(r.reason==='player-capture-force-lost')return FACTIONS[r.lead].name+' lost its own capture formations before meeting the personal contribution requirement.';
   if(r.reason==='capture-force-lost')return who+' lost every territory-capturing formation before reaching the objective target.';
   return sandboxNames(r.victors)+' reached the territorial victory target first.';
 }
 function finishSandbox(won,reason,coalition,opponents,victors=[]){
-  if(mode!=='sandbox'||sandboxVictory.rule==='unlimited'||sandboxVictory.report)return false;
+  if(!scoredMode()||sandboxVictory.rule==='unlimited'||sandboxVictory.report)return false;
   sandboxVictory.report=makeSandboxReport(won,reason,coalition,opponents,victors);
   const r=sandboxVictory.report;
-  log((won?'Sandbox victory: ':'Sandbox defeat: ')+sandboxReason(r),'objective');
+  log((isCoalition()?COALITION_NAME:'Sandbox')+(won?' victory: ':' defeat: ')+sandboxReason(r),'objective');
   status((won?'Victory! ':'Defeat. ')+sandboxReason(r));
   showSandboxReport();
   storeGame();
   return true;
 }
+const TRIAD_HOLD=1800, TRIAD_PERSONAL=3, TRIAD_GAINED=1;
+const triadKey=ids=>[...ids].sort().join('+');
+function triadPersonalGained(side){
+  return objectives.filter(o=>o.owner===side&&!o.contested&&!o.pressure&&OBJECTIVE_DEFS.find(d=>d[0]===o.id)?.[4]!==side).length;
+}
+const triadPersonalReady=side=>scoreBy(side)>=TRIAD_PERSONAL&&triadPersonalGained(side)>=TRIAD_GAINED;
+function triadHeld(ids,target,personal=null){
+  if(!isCoalition())return coalitionControl(ids)>=target;
+  const key=triadKey(ids),holds=sandboxVictory.holds||(sandboxVictory.holds={});
+  if(coalitionControl(ids)<target||(personal&&!triadPersonalReady(personal))){delete holds[key];return false;}
+  if(!Number.isFinite(holds[key])||holds[key]>clock)holds[key]=clock;
+  return clock-holds[key]>=TRIAD_HOLD;
+}
+function triadHoldText(ids){
+  const since=sandboxVictory.holds?.[triadKey(ids)];
+  if(!Number.isFinite(since))return 'Hold timer: waiting for requirements';
+  const left=Math.max(0,Math.ceil(TRIAD_HOLD-(clock-since)));
+  return 'Hold '+fmt(Math.floor(left/60))+':'+fmt(left%60)+' remaining';
+}
 function checkSandboxOutcome(){
-  if(mode!=='sandbox'||!game||sandboxVictory.rule==='unlimited'||sandboxVictory.report)return false;
+  if(!scoredMode()||!game||sandboxVictory.rule==='unlimited'||sandboxVictory.report)return false;
   const {lead,rule}=sandboxVictory;
   const own=sandboxCoalition(lead),hostile=sandboxHostiles(own),outsiders=factionIds().filter(id=>!own.includes(id));
   const opponents=rule==='standing'?outsiders:hostile;
@@ -6219,14 +6318,20 @@ function checkSandboxOutcome(){
   if(!hasLiving(own))return finish(false,'force-lost');
   if(sandboxTerritorial(rule)){
     const target=sandboxTarget(rule);
-    if(coalitionControl(own)>=target)return finish(true,'territory');
+    if(isCoalition()){
+      // Drop obsolete coalition keys; save timestamps only while qualifying.
+      const keys=new Set([triadKey(own),...hostile.map(side=>triadKey(sandboxCoalition(side).filter(id=>!own.includes(id))))]);
+      for(const key of Object.keys(sandboxVictory.holds||{}))if(!keys.has(key))delete sandboxVictory.holds[key];
+    }
+    if(triadHeld(own,target,isCoalition()?lead:null))return finish(true,'territory');
     // A hostile bloc may win territory. Exclude the scoring coalition from the
     // opposition's membership even if inconsistent bilateral alliances overlap.
     for(const side of hostile){
       const rival=sandboxCoalition(side).filter(id=>!own.includes(id));
-      if(hasLiving(rival)&&coalitionControl(rival)>=target)return finishSandbox(false,'opposing-territory',own,[...new Set([...opponents,...rival])],rival);
+      if(hasLiving(rival)&&triadHeld(rival,target))return finishSandbox(false,'opposing-territory',own,[...new Set([...opponents,...rival])],rival);
     }
     if(!game.units.some(u=>own.includes(u.side)&&alive(u)&&canCaptureTerritory(u)))return finish(false,'capture-force-lost');
+    if(isCoalition()&&!triadPersonalReady(lead)&&!game.units.some(u=>u.side===lead&&alive(u)&&canCaptureTerritory(u)))return finish(false,'player-capture-force-lost');
   }else if(rule==='elimination'&&hostile.length&&!hasLiving(hostile))return finish(true,'elimination');
   else if(rule==='standing'&&outsiders.length&&!hasLiving(outsiders))return finish(true,'standing');
   return false;
@@ -6236,14 +6341,14 @@ function sandboxProgress(){
   if(report)return (report.won?'Victory — ':'Defeat — ')+sandboxReason(report);
   if(rule==='unlimited')return 'Unlimited simulation · enable a victory rule to end the match.';
   const own=sandboxCoalition(lead),title=sandboxNames(own)+' coalition';
-  if(sandboxTerritorial(rule))return title+' · '+coalitionControl(own)+' / '+sandboxTarget(rule)+' required objectives.';
+  if(sandboxTerritorial(rule))return title+' · '+coalitionControl(own)+' / '+sandboxTarget(rule)+' required objectives.'+(isCoalition()?' '+FACTIONS[lead].name+' control '+scoreBy(lead)+' / '+TRIAD_PERSONAL+' minimum; new objectives '+triadPersonalGained(lead)+' / '+TRIAD_GAINED+' minimum. '+triadHoldText(own)+'.':'');
   const opponents=rule==='standing'?factionIds().filter(id=>!own.includes(id)):sandboxHostiles(own);
   if(!opponents.length)return title+' · no opposing factions. Waiting for opposition.';
   return title+' · '+(rule==='elimination'?'eliminate hostile formations':'eliminate all outside formations')+'. Outcome checked automatically.';
 }
 function sandboxRuleButton(){
   const b=$('sandboxVictoryBtn');
-  b.textContent=sandboxVictory.report?'Result: '+(sandboxVictory.report.won?'Victory':'Defeat'):'Victory: '+SANDBOX_RULES[sandboxVictory.rule].label;
+  setTextIfChanged(b,sandboxVictory.report?'Result: '+(sandboxVictory.report.won?'Victory':'Defeat'):isCoalition()?'Victory: '+coalitionControl(sandboxCoalition(sandboxVictory.lead))+' / '+sandboxTarget(sandboxVictory.rule)+' · '+triadHoldText(sandboxCoalition(sandboxVictory.lead)):'Victory: '+SANDBOX_RULES[sandboxVictory.rule].label);
 }
 function renderSandboxSettings(){
   $('sandboxVictorySettings').hidden=mode!=='sandbox';
@@ -6272,14 +6377,14 @@ $('sandboxApply').onclick=()=>{
   if(!checkSandboxOutcome())storeGame();
 };
 $('sandboxVictoryBtn').onclick=()=>{
-  if(mode!=='sandbox')return;
+  if(!scoredMode())return;
   if(sandboxVictory.report)showSandboxReport();else openObjectives();
 };
 function showSandboxReport(){
-  if(mode!=='sandbox'||!sandboxVictory.report)return;
+  if(!scoredMode()||!sandboxVictory.report)return;
   const r=sandboxVictory.report,own=sandboxTotals(r,r.coalition),enemy=sandboxTotals(r,r.opponents);
   const other=r.total-own.control-enemy.control;
-  $('reportOperation').textContent='SANDBOX · '+SANDBOX_RULES[r.rule].label.toUpperCase();
+  $('reportOperation').textContent=(isCoalition()?COALITION_NAME.toUpperCase():'SANDBOX')+' · '+SANDBOX_RULES[r.rule].label.toUpperCase();
   $('reportReason').textContent=sandboxReason(r);
   $('reportTiming').textContent=reportDuration(r.elapsed)+' simulated · '+FACTIONS[r.lead].name+' scoring faction';
   $('reportBlueLabel').textContent='COALITION CONTROL';
@@ -6304,7 +6409,7 @@ function showSandboxReport(){
     el.append(name,info);rows.append(el);
   }
   $('reportFactionSection').hidden=false;
-  $('reportFooter').textContent='Sandbox result is recorded. Continue playing freely without changing the official outcome.';
+  $('reportFooter').textContent=(isCoalition()?'Campaign':'Sandbox')+' result is recorded. Continue playing freely without changing the official outcome.';
   openResultReport(r.won);
   sandboxRuleButton();
 }
