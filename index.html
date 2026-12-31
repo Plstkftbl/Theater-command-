@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.9.8.1</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.9.8.2</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1536,14 +1536,21 @@ footer button {
 #triadRelations{font-weight:650;white-space:normal}
 #triadAlert{margin-top:4px;color:#eed9a5;white-space:normal}
 #relationApply{margin-top:8px;width:100%;min-height:44px}
+
+/* Fixed mobile map viewport while the live command panel updates. Canvas
+   backing-store resizing no longer influences flex layout. */
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:700px) and (orientation:portrait){
+  #app:not([data-mode="academy"]) .side{flex:0 0 42%;max-height:42%;min-height:0}
+}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.9.8.1</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.9.8.2</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span id="factionLegend" class="factionLegend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span></span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
 <aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><div id="triadDiplomacySummary" hidden aria-live="polite"><div id="triadRelations"></div><div id="triadAlert"></div></div><details class="relationSettings"><summary id="relationSummary">Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><button id="relationApply" type="button" hidden>Apply diplomatic action</button><small id="relationHelp">Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small><small id="relationNotice" aria-live="polite"></small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.9.8.1 · MARKER SMOOTHNESS</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.9.8.2 · MOVEMENT STABILITY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><section id="sandboxVictorySettings" class="sandboxVictorySettings" hidden><h3>Sandbox victory rules</h3><label for="sandboxLead">Scoring faction</label><select id="sandboxLead"></select><label for="sandboxRule">Victory condition</label><select id="sandboxRule"><option value="conquest">Total conquest</option><option value="domination">Domination (75%)</option><option value="elimination">Elimination</option><option value="standing">Last faction standing</option><option value="unlimited">Unlimited</option></select><p id="sandboxRuleDesc"></p><p class="reportMeta">Your scoring faction and its direct allies form the coalition. Switching views does not change it. Active rules end immediately when met, including on an existing map. Lose if your coalition loses every formation; territorial rules also lose if no capture units survive or a hostile bloc meets the target.</p><button id="sandboxApply" class="primary">Apply victory rules</button><p id="sandboxProgress" class="sandboxProgress" aria-live="polite"></p></section><div id="objectiveResult" class="objectiveResult" hidden></div><button id="objectiveReportBtn" class="primary" hidden>View after-action report</button><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
@@ -2367,6 +2374,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   if(m==='academy'&&Number.isInteger(lessonIndex))s={...s,lesson:lessonIndex,lessonFlags:{}};
   closeCampaignReport();
   mode=m;activeMode=m;
+  $('app').dataset.mode=m;
   triadLayout=isCoalition(m)&&s.triadLayout===1;
   configureTriadTerrain(triadLayout);
   relations=restoreRelations(scoredMode(m)?s.relations:null);
@@ -2447,7 +2455,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.9.8.1';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.9.8.2';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch faction views or disable faction AI in sandbox controls.':'Select a '+FACTIONS[perspective].name+' unit to issue orders.';
   $('battlelog').classList.add('hidden');
@@ -3235,6 +3243,7 @@ function world(x,y){
   return [(x-width/2)/tr()+cam.x,(y-height/2)/tr()+cam.y]
 }
 function zoomAt(f,x=width/2,y=height/2){
+  lastMarkerTap=null;
   let p=world(x,y);
   cam.z*=f;
   clampCam();
@@ -3250,19 +3259,21 @@ $('zin').onclick=()=>zoomAt(1.35);
 $('zout').onclick=()=>zoomAt(1/1.35);
 $('fit').onclick=()=>{
   cam={x:W/2,y:H/2,z:1};
-  dirty=true
+  lastMarkerTap=null;dirty=true
 };
 function resize(){
-  let r=canvas.getBoundingClientRect();
-  width=r.width;
-  height=r.height;
-  dpr=Math.min(2,window.devicePixelRatio||1);
-  canvas.width=Math.max(1,Math.round(width*dpr));
-  canvas.height=Math.max(1,Math.round(height*dpr));
+  // Observe the parent viewport, not the canvas whose backing size we mutate.
+  // Ignore subpixel/no-op notifications (especially iOS ResizeObserver churn).
+  const r=$('map').getBoundingClientRect(),ratio=Math.min(2,window.devicePixelRatio||1);
+  const bw=Math.max(1,Math.round(r.width*ratio)),bh=Math.max(1,Math.round(r.height*ratio));
+  if(Math.abs(width-r.width)<.25&&Math.abs(height-r.height)<.25&&dpr===ratio&&canvas.width===bw&&canvas.height===bh)return;
+  width=r.width;height=r.height;dpr=ratio;
+  if(canvas.width!==bw)canvas.width=bw;
+  if(canvas.height!==bh)canvas.height=bh;
   base=Math.max(.01,Math.min(width/W,height/H));
-  dirty=true
+  resetMarkerLayout();dirty=true
 }
-new ResizeObserver(resize).observe(canvas);
+new ResizeObserver(resize).observe($('map'));
 window.addEventListener('orientationchange',()=>setTimeout(resize,100));
 function pos(e){
   let r=canvas.getBoundingClientRect();
@@ -3300,6 +3311,7 @@ canvas.addEventListener('pointermove',e=>{
     if(l){
       if(Math.hypot(p.x-(gesture.start?.x??p.x),p.y-(gesture.start?.y??p.y))>5)gesture.moved=true;
       if(gesture.moved){
+        lastMarkerTap=null;
         cam.x-=(p.x-l.x)/tr();
         cam.y-=(p.y-l.y)/tr();
         clampCam();
@@ -3323,17 +3335,23 @@ function endPointer(e,cancel){
       let w=world(p.x,p.y);
       issue(...w)
     }else if(game){
-      let hit=null,min=26;
-      for(let u of game.units.filter(u=>viewable(u)&&(alive(u)||usingTracks()&&trackFor(u)))){
-        let q=trackPos(u),s=markerPos.get(u.id)||screen(q.x,q.y),d=Math.hypot(s[0]-p.x,s[1]-p.y);
-        if(d<min){
-          min=d;
-          hit=u
+      // Only a repeated tap on essentially the same screen location cycles
+      // through truly overlapping visible formations. A new tap selects nearest.
+      const hits=game.units.filter(u=>viewable(u)&&(alive(u)||usingTracks()&&trackFor(u))).map(u=>{
+        const q=trackPos(u),s=screen(q.x,q.y);
+        return {u,s,d:Math.hypot(s[0]-p.x,s[1]-p.y)}
+      }).filter(h=>h.d<26).sort((a,b)=>a.d-b.d||a.u.id.localeCompare(b.u.id));
+      if(hits.length){
+        const closest=hits[0],stack=hits.filter(h=>Math.hypot(h.s[0]-closest.s[0],h.s[1]-closest.s[1])<=22);
+        let hit=closest;
+        if(lastMarkerTap&&Math.hypot(lastMarkerTap.x-p.x,lastMarkerTap.y-p.y)<=9&&stack.length>1){
+          const i=stack.findIndex(h=>h.u.id===selected);
+          if(i!==-1)hit=stack[(i+1)%stack.length];
         }
-      }
-      if(hit)select(hit.id);else{
-        select(null);
-        status('Tap a unit or open the roster.')
+        lastMarkerTap=p;select(hit.u.id);
+        if(stack.length>1)status(stack.length+' nearby formations · tap again to cycle or open Units.');
+      }else{
+        lastMarkerTap=null;select(null);status('Tap a unit or open the roster.')
       }
     }
   }
@@ -3484,89 +3502,13 @@ function drawBackground(){
   ctx.drawImage(terrainCache,0,0);
   ctx.setTransform(dpr,0,0,dpr,0,0)
 }
-// Stable screen-space marker groups. Unit world positions, routes and combat
-// never depend on this layout. Hysteresis stops close formations repeatedly
-// entering/leaving a group; slots never reorder while membership is unchanged.
-let markerPos=new Map(),markerOffsets=new Map(),markerSettling=false,markerScope='';
-let markerPairs=new Set(),markerGroups=new Map(),markerTransitions=new Map();
-const MARKER_W=36,MARKER_H=46,MARKER_EXIT=10;
-function resetMarkerLayout(){
-  markerPos.clear();markerOffsets.clear();markerPairs.clear();markerGroups.clear();
-  markerTransitions.clear();markerSettling=false;markerScope=''
-}
-function assignMarkerSlots(members,center){
-  if(members.length===1)return new Map([[members[0].u.id,[0,0]]]);
-  const n=members.length;
-  // Fit the initial spatial shape of the group, rather than laying a long
-  // column out as a compact square or spreading it across the entire map.
-  const xs=members.map(e=>e.p[0]),ys=members.map(e=>e.p[1]);
-  const aspect=clamp((Math.max(...xs)-Math.min(...xs)+MARKER_W)/(Math.max(...ys)-Math.min(...ys)+MARKER_H),.35,4);
-  const cols=n===2?((Math.max(...xs)-Math.min(...xs))/MARKER_W>=(Math.max(...ys)-Math.min(...ys))/MARKER_H?2:1):clamp(Math.round(Math.sqrt(n*aspect*MARKER_H/MARKER_W)),1,n);
-  const rows=Math.ceil(n/cols),slots=[];
-  for(let r=0;r<rows;r++){
-    const k=Math.min(cols,n-r*cols);
-    for(let c=0;c<k;c++)slots.push([(c-(k-1)/2)*MARKER_W,(r-(rows-1)/2)*MARKER_H]);
-  }
-  // Assign closest prior display position to a fresh slot, stable by unit ID
-  // on exact ties. Previous offsets keep displays consistent across merges.
-  const remaining=members.slice(),available=slots.slice(),result=new Map();
-  while(remaining.length){
-    let best=Infinity,mi=0,si=0;
-    for(let i=0;i<remaining.length;i++){
-      const e=remaining[i],prior=markerOffsets.get(e.u.id)||[0,0];
-      for(let j=0;j<available.length;j++){
-        const q=available[j],d=(center[0]+q[0]-e.p[0]-prior[0])**2+(center[1]+q[1]-e.p[1]-prior[1])**2;
-        if(d<best){best=d;mi=i;si=j}
-      }
-    }
-    result.set(remaining[mi].u.id,available[si]);remaining.splice(mi,1);available.splice(si,1)
-  }
-  return result
-}
-function spreadMarkers(list,dt=1/60){
-  const scope=String(mode)+'|'+perspective;
-  if(scope!==markerScope){resetMarkerLayout();markerScope=scope}
-  const m=list.filter(u=>knownUnit(u)&&alive(u)).sort((a,b)=>a.id.localeCompare(b.id)).map(u=>({u,p:screen(u.x,u.y)}));
-  const parents=m.map((_,i)=>i),find=i=>{while(parents[i]!==i){parents[i]=parents[parents[i]];i=parents[i]}return i};
-  const nextPairs=new Set();
-  for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){
-    const key=m[i].u.id+'|'+m[j].u.id,was=markerPairs.has(key),a=m[i].p,b=m[j].p,extra=was?MARKER_EXIT:0;
-    if(Math.abs(a[0]-b[0])<MARKER_W+extra&&Math.abs(a[1]-b[1])<MARKER_H+extra){
-      nextPairs.add(key);parents[find(j)]=find(i)
-    }
-  }
-  const groups=new Map();
-  for(let i=0;i<m.length;i++){
-    const root=find(i);
-    if(!groups.has(root))groups.set(root,[]);
-    groups.get(root).push(m[i])
-  }
-  const nextGroups=new Map(),nextTransitions=new Map(),nextOffsets=new Map(),nextPos=new Map();
-  // Decay only a layout-change residual using real frame time. The settled
-  // symbol follows its group centroid immediately; no per-frame repulsion.
-  const elapsed=clamp(dt,0,.1),ease=1-Math.exp(-elapsed/0.11);
-  markerSettling=false;
-  for(const members of groups.values()){
-    const key=members.map(e=>e.u.id).join('|'),n=members.length;
-    const center=[members.reduce((sum,e)=>sum+e.p[0],0)/n,members.reduce((sum,e)=>sum+e.p[1],0)/n];
-    const slots=markerGroups.get(key)||assignMarkerSlots(members,center);
-    nextGroups.set(key,slots);
-    for(const e of members){
-      const id=e.u.id,slot=slots.get(id),target=[center[0]+slot[0]-e.p[0],center[1]+slot[1]-e.p[1]];
-      const prior=markerOffsets.get(id),transition=markerTransitions.get(id);
-      let residual=transition?.key===key?transition.residual:prior?[prior[0]-target[0],prior[1]-target[1]]:[0,0];
-      const distance=Math.hypot(...residual);
-      if(distance>.15){
-        const f=Math.min(ease,180*elapsed/distance);
-        residual=[residual[0]*(1-f),residual[1]*(1-f)];
-        markerSettling=true
-      }else residual=[0,0];
-      const offset=[target[0]+residual[0],target[1]+residual[1]];
-      nextTransitions.set(id,{key,residual});nextOffsets.set(id,offset);nextPos.set(id,[e.p[0]+offset[0],e.p[1]+offset[1]])
-    }
-  }
-  markerPairs=nextPairs;markerGroups=nextGroups;markerTransitions=nextTransitions;
-  markerOffsets=nextOffsets;markerPos=nextPos
+// V0.9.8.2: render symbols at the actual projected position. No collision
+// solver, group centroid, offset, or interpolation may relocate a map marker.
+// The roster and repeated-tap cycling handle overlapping formations instead.
+let markerPos=new Map(),lastMarkerTap=null;
+function resetMarkerLayout(){markerPos.clear();lastMarkerTap=null}
+function layoutMarkers(list){
+  markerPos=new Map(list.filter(alive).map(u=>[u.id,screen(u.x,u.y)]));
 }
 function renderFactionLegend(){
   const el=$('factionLegend');el.replaceChildren();
@@ -3576,7 +3518,7 @@ function renderFactionLegend(){
     entry.style.color=f.color;entry.textContent=(symbols[f.shape]||'◆')+' '+f.name.toUpperCase();el.append(entry);
   }
 }
-function draw(dt=1/60){
+function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle='#112a34';
   ctx.fillRect(0,0,width,height);
@@ -3659,18 +3601,12 @@ function draw(dt=1/60){
       ctx.globalAlpha=1
     }
   }
-  spreadMarkers(units,dt);
+  // Draw the selected friendly symbol last so it is visible on a stack.
+  units.sort((a,b)=>Number(a.id===selected)-Number(b.id===selected));
+  layoutMarkers(units);
   for(let u of units){
     let [x,y]=markerPos.get(u.id)||screen(u.x,u.y),color=faction(u).color,active=u.id===selected;
     let [ax,ay]=screen(u.x,u.y);
-    if(Math.hypot(x-ax,y-ay)>4){
-      ctx.strokeStyle=color;
-      ctx.lineWidth=1;
-      ctx.beginPath();
-      ctx.moveTo(ax,ay);
-      ctx.lineTo(x,y);
-      ctx.stroke()
-    }
     if(!alive(u)){
       if(knownUnit(u)){
         ctx.strokeStyle='#9ba5a5';
@@ -3737,7 +3673,7 @@ function draw(dt=1/60){
       ctx.fillRect(x-14,y-19,28*u.hp/100,3)
     }
   }
-  if(game&&usingTracks())for(let u of game.units.filter(v=>trackedContact(v)))drawTrack(u,trackFor(u));
+  if(game&&usingTracks())for(let u of game.units.filter(v=>trackedContact(v)).sort((a,b)=>Number(a.id===selected)-Number(b.id===selected)))drawTrack(u,trackFor(u));
   ctx.fillStyle='#b7c8c9';
   ctx.font='10px system-ui';
   ctx.textAlign='right';
@@ -3995,12 +3931,25 @@ function tick(dt){
   updateLesson();
   dirty=true
 }
+// Accelerated time may be slower than the selected multiplier on a busy
+// device. Never catch up with a large visual leap or run several heavy
+// two-second strategic ticks between paints. The deterministic engine itself
+// remains unchanged; tests and saved positions still use simulation seconds.
+function frameDelta(elapsed){
+  let dt=clamp(Number.isFinite(elapsed)?elapsed:0,0,.1);
+  if(speed>1&&game){
+    const fastest=game.units.reduce((v,u)=>alive(u)?Math.max(v,u.rate*faction(u).perks.speed*(domain(u)==='land'?1.25:1)):v,0);
+    const maxSim=fastest>0?Math.min(2,8/(fastest*tr())):2;
+    dt=Math.min(dt,maxSim/speed);
+  }
+  return dt
+}
 function frame(now){
-  let dt=last?Math.min(.1,(now-last)/1000):0;
+  const dt=frameDelta(last?(now-last)/1000:0);
   last=now;
   tick(dt);
-  if(dirty||markerSettling){
-    draw(dt||1/60);
+  if(dirty){
+    draw();
     dirty=false
   }
   if(now-lastUI>250){
