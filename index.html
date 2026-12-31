@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.9.6</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.9.8.1</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1518,7 +1518,7 @@ footer button {
 .reportFactionRow{display:grid;grid-template-columns:minmax(65px,auto) 1fr;gap:10px;align-items:center;border:1px solid #344d58;background:#10232d;border-radius:6px;padding:9px}
 .reportFactionRow small{font-size:13px;color:#c1d1d4;line-height:1.4}
 
-/* V0.9.6: fixed-faction campaign selection and diplomacy. */
+/* V0.9.7: fixed-faction campaign selection and diplomacy. */
 .triadLaunch{padding:12px 14px;background:#1d3541;border:1px solid #44616a;border-radius:8px}
 .triadLaunch summary{cursor:pointer;color:var(--text);font-size:17px;line-height:1.25;font-weight:700;min-height:44px;padding:4px 0}
 .triadLaunch summary small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin:5px 0 0 16px}
@@ -1530,14 +1530,20 @@ footer button {
 #relationNotice:empty{display:none}
 
 .campaignDiplomacy .sandboxVictoryBtn{white-space:normal;line-height:1.35}
+
+/* Strategic diplomacy: compact status remains visible even when details are collapsed. */
+#triadDiplomacySummary{flex:1 0 100%;background:#162b36;border:1px solid #42606a;border-radius:6px;padding:8px;font-size:13px;line-height:1.4;color:#d7e6e0}
+#triadRelations{font-weight:650;white-space:normal}
+#triadAlert{margin-top:4px;color:#eed9a5;white-space:normal}
+#relationApply{margin-top:8px;width:100%;min-height:44px}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.9.6</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.9.8.1</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span id="factionLegend" class="factionLegend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span></span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
-<aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><details class="relationSettings"><summary>Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><small id="relationHelp">Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small><small id="relationNotice" aria-live="polite"></small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
+<aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><div id="triadDiplomacySummary" hidden aria-live="polite"><div id="triadRelations"></div><div id="triadAlert"></div></div><details class="relationSettings"><summary id="relationSummary">Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><button id="relationApply" type="button" hidden>Apply diplomatic action</button><small id="relationHelp">Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small><small id="relationNotice" aria-live="polite"></small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>Green starts with six formations, including a reserve infantry group, and benefits from diplomacy. All factions begin hostile.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.9.6 · COALITION BALANCE &amp; DIPLOMACY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.9.8.1 · MARKER SMOOTHNESS</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><section id="sandboxVictorySettings" class="sandboxVictorySettings" hidden><h3>Sandbox victory rules</h3><label for="sandboxLead">Scoring faction</label><select id="sandboxLead"></select><label for="sandboxRule">Victory condition</label><select id="sandboxRule"><option value="conquest">Total conquest</option><option value="domination">Domination (75%)</option><option value="elimination">Elimination</option><option value="standing">Last faction standing</option><option value="unlimited">Unlimited</option></select><p id="sandboxRuleDesc"></p><p class="reportMeta">Your scoring faction and its direct allies form the coalition. Switching views does not change it. Active rules end immediately when met, including on an existing map. Lose if your coalition loses every formation; territorial rules also lose if no capture units survive or a hostile bloc meets the target.</p><button id="sandboxApply" class="primary">Apply victory rules</button><p id="sandboxProgress" class="sandboxProgress" aria-live="polite"></p></section><div id="objectiveResult" class="objectiveResult" hidden></div><button id="objectiveReportBtn" class="primary" hidden>View after-action report</button><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
@@ -1650,7 +1656,7 @@ const CLASSES={
 };
 // Scenario configuration is deliberately separate from the shared engine.
 const SCENARIO={id:'vesper-strait',playerSide:'blue',defeatSide:'red',landOwners:['blue','red'],victoryTarget:8,victoryHold:60};
-let activeMode='campaign', coalitionSide='blue';
+let activeMode='campaign', coalitionSide='blue', triadLayout=false;
 const isCoalition=(m=activeMode)=>m==='coalition';
 const scoredMode=(m=activeMode)=>m==='sandbox'||isCoalition(m);
 const saveSlot=(m,side=coalitionSide)=>isCoalition(m)?'coalition:'+side:m;
@@ -1693,6 +1699,13 @@ const isAIControlled=side=>isCoalition()?activeFaction(side)&&side!==coalitionSi
 const aiEnabled=()=>factionIds().some(isAIControlled);
 const aiLabel=()=>{const ai=factionIds().filter(id=>FACTIONS[id].controller==='ai');return ai.length===1?FACTIONS[ai[0]].name+' AI':'Faction AI'};
 function factionAnchor(side,type){
+  if(isCoalition()&&triadLayout){
+    const anchors={
+      blue:{secure:[265,330],joint:[265,330],cap:[410,220],cas:[330,410],sea:[495,535]},
+      red:{secure:[1220,392],joint:[1220,392],cap:[1150,255],cas:[1150,410],sea:[900,640]},
+      green:{secure:[160,590],joint:[160,590],cap:[170,540],cas:[200,610],sea:[350,675]}
+    };if(anchors[side]?.[type])return anchors[side][type];
+  }
   const configured=FACTIONS[side]?.strategy?.anchors?.[type];
   if(configured)return configured;
   const wanted=['cap','cas','recon'].includes(type)?'air':type==='sea'||type==='escort'?'naval':'ground';
@@ -1704,10 +1717,15 @@ const alive=u=>u.hp>0, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), clamp=(v,a=0,b=1
 // ==== 02-terrain.js ====
 // Navigation uses the exact rendered coastlines. Bridges are ground corridors; water beneath stays navigable.
 const landPolys=[west,east,...islands];
-const bridges=[
+const baseBridges=[
 {name:'West Vesper Bridge',a:[465,315],b:[702,450],width:28},
 {name:'East Vesper Bridge',a:[748,450],b:[1040,422],width:28}
 ];
+const southernBridges=[
+  {name:'Southwatch West Crossing',a:[145,730],b:[770,760],width:34},
+  {name:'Southwatch East Crossing',a:[810,760],b:[1080,765],width:34}
+];
+let bridges=baseBridges;
 const roads=[[[235,160],[425,232],[300,385],[354,508],[160,678]],[[1300,176],[1152,260],[1220,392],[1100,630],[1370,760]]];
 const regions=[
   {name:'Forest',x:180,y:410,rx:112,ry:120,factor:.72},
@@ -1745,12 +1763,21 @@ function permitted(d,x,y){
 // Partition at exact shoreline and bridge-capsule boundaries. Fixed-distance
 // samples could miss a very narrow water gap that the movement step later hit.
 const boundaryEdges=landPolys.flatMap(poly=>poly.map((p,i)=>[p,poly[(i+1)%poly.length]]));
-const bridgeEdges=bridges.flatMap(({a,b,width})=>{
+const makeBridgeEdges=items=>items.flatMap(({a,b,width})=>{
   const dx=b[0]-a[0],dy=b[1]-a[1],k=width/(2*Math.hypot(dx,dy)),nx=-dy*k,ny=dx*k;
   const q=[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]];
   return q.map((p,i)=>[p,q[(i+1)%4]])
 });
-const bridgeCircles=bridges.flatMap(b=>[b.a,b.b].map(p=>({p,r:b.width/2})));
+let bridgeEdges=makeBridgeEdges(bridges);
+let bridgeCircles=bridges.flatMap(b=>[b.a,b.b].map(p=>({p,r:b.width/2})));
+function configureTriadTerrain(enabled){
+  const wanted=enabled?true:false;
+  if((bridges!==baseBridges)===wanted)return;
+  bridges=wanted?[...baseBridges,...southernBridges]:baseBridges;
+  bridgeEdges=makeBridgeEdges(bridges);
+  bridgeCircles=bridges.flatMap(b=>[b.a,b.b].map(p=>({p,r:b.width/2})));
+  for(const k of Object.keys(navCache))delete navCache[k];
+}
 function segmentOK(d,a,b){
   if(!permitted(d,...a)||!permitted(d,...b))return false;
   if(d==='air'||d==='amphibious')return true;
@@ -2288,6 +2315,7 @@ function storeGame(){
       airDifficulty,
       journal:journal.slice(0,100),
       schema:8,
+      ...(isCoalition()?{triadLayout:triadLayout?1:0,triadDiplomacy:JSON.parse(JSON.stringify(triadDiplomacy))}:{}),
       ewOverlay,
       tracks:trackBooks,
       trackSerial,
@@ -2325,7 +2353,7 @@ function fresh(m){
   let units=templates.map(([id,side,type,name,x,y,rate])=>({id,side,type,name,x,y,rate,tx:null,ty:null}));
   units=units.filter(u=>activeTemplate(templateById.get(u.id),m));
   if(m==='academy')units=units.filter(u=>['B01','B03','B05','R01','B07'].includes(u.id));
-  return {units,clock:21600,selected:null,lesson:0,lessonFlags:{},cam:{x:W/2,y:H/2,z:1},...(scoredMode(m)?{sandboxVictory:{lead:isCoalition(m)?coalitionSide:SCENARIO.playerSide,rule:isCoalition(m)?'domination':DEFAULT_SANDBOX_RULE,report:null}}:{})}
+  return {units,clock:21600,...(isCoalition(m)?{triadLayout:1}:{}),selected:null,lesson:0,lessonFlags:{},cam:{x:W/2,y:H/2,z:1},...(scoredMode(m)?{sandboxVictory:{lead:isCoalition(m)?coalitionSide:SCENARIO.playerSide,rule:isCoalition(m)?'domination':DEFAULT_SANDBOX_RULE,report:null}}:{})}
 }
 function valid(v){
   return v&&Array.isArray(v.units)&&v.units.length&&v.units.every(u=>templateById.has(u.id)&&hasFaction(u.side)&&templateById.get(u.id)[1]===u.side&&Number.isFinite(u.x)&&Number.isFinite(u.y)&&Number.isFinite(u.rate))&&Number.isFinite(v.clock)
@@ -2339,8 +2367,10 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   if(m==='academy'&&Number.isInteger(lessonIndex))s={...s,lesson:lessonIndex,lessonFlags:{}};
   closeCampaignReport();
   mode=m;activeMode=m;
+  triadLayout=isCoalition(m)&&s.triadLayout===1;
+  configureTriadTerrain(triadLayout);
   relations=restoreRelations(scoredMode(m)?s.relations:null);
-  if(isCoalition(m)&&!s.relations){for(const a of factionIds())for(const b of factionIds())if(a<b)setRelation(a,b,'hostile');}
+  if(isCoalition(m))for(const a of factionIds())for(const b of factionIds())if(a<b&&!relations[relationKey(a,b)])setRelation(a,b,triadLayout?'neutral':'hostile');
   resetMarkerLayout();
   game={units:s.units.filter(u=>activeTemplate(templateById.get(u.id),m)).map(upgrade)};
   ewOverlay=!!s.ewOverlay;
@@ -2379,6 +2409,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   missionSerial=0;
   $('missionModal').hidden=true;
   clock=s.clock;
+  triadDiplomacy=restoreTriadDiplomacy(s.triadDiplomacy,triadLayout);
   restoreTracks(s.tracks,s.trackSerial);
   perspective=isCoalition(m)?coalitionSide:m==="sandbox"&&activeFaction(s.perspective)?s.perspective:SCENARIO.playerSide;
   fog=m!=="sandbox"||s.fog!==false;
@@ -2388,6 +2419,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   // without touching player orders, supply orders or readiness.
   if(m!=='academy'&&s.airDifficulty===undefined&&redAI)splitLegacyAirMissions();
   journal=Array.isArray(s.journal)?s.journal.slice(0,100):[];
+  if(isCoalition(m)&&!s.triadDiplomacy)log(triadLayout?'Opening armistice: all powers neutral. Negotiate and secure unclaimed objectives before wars can begin.':'Legacy Triad campaign retained. Reset this command to use the new map and neutral opening.','relation');
   contacts=new Set();
   shots=[];
   combatClock=0;
@@ -2415,14 +2447,15 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.9.6';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.9.8.1';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch faction views or disable faction AI in sandbox controls.':'Select a '+FACTIONS[perspective].name+' unit to issue orders.';
   $('battlelog').classList.add('hidden');
   $('sandboxControls').classList.toggle('hidden',!scoredMode(m));
   $('sandboxControls').classList.toggle('campaignDiplomacy',isCoalition(m));
-  $('relationHelp').textContent=isCoalition(m)?'Negotiate one alliance at a time against a common hostile rival. The other faction considers objective control and combat readiness. Allies share sensor sightings and facility stock, not command authority. Neutral factions cannot be attacked or captured.':'Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.';
+  $('relationHelp').textContent=isCoalition(m)?'Negotiate a defensive pact, peace or war. Pacts share intelligence and facility stock, not orders or automatic war commitments. Only partners at war with the same third faction share victory credit. Neutral factions cannot attack or capture one another.':'Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.';
   syncSandbox();
+  if(isCoalition(m)&&triadLayout&&!s.triadDiplomacy)$('relationNotice').textContent='Secure neutral objectives and negotiate during the 10-minute armistice.';
   renderFactionLegend();
   let corrected=game.units.filter(u=>normalizeTerrain(u));
   if(corrected.some(friendly)){
@@ -2650,18 +2683,9 @@ $('viewToggle').onclick=()=>{
   dirty=true;
   storeGame()
 };
-// Operation Triad uses the same relationship editor, with independent AI acceptance.
+// Triad uses explicit diplomatic proposals; Sandbox retains direct relationship editing.
 function triadCombatPower(side){
   return game.units.filter(u=>u.side===side&&alive(u)&&u.type!=='logistics'&&!ewCapable(u)).reduce((sum,u)=>sum+(u.hp/100)*(.5+.5*u.morale/100)*(.5+.5*u.ammo/100),0);
-}
-function triadAllianceRefusal(requester,other){
-  const rival=factionIds().find(id=>id!==requester&&id!==other);
-  const name=FACTIONS[other].name;
-  if(!game.units.some(u=>u.side===requester&&alive(u)&&canCaptureTerritory(u))||!game.units.some(u=>u.side===other&&alive(u)&&canCaptureTerritory(u)))return name+' declined: both partners need surviving capture formations.';
-  if(!rival)return name+' declined: no common rival.';
-  const power=triadCombatPower(other),rivalPower=triadCombatPower(rival);
-  if((scoreBy(other)>scoreBy(rival)&&power>=rivalPower*.8)||(scoreBy(other)>=scoreBy(rival)&&power>rivalPower*1.5))return name+' refused: its position and combat readiness suggest it does not need help against '+FACTIONS[rival].name+'.';
-  return '';
 }
 function syncRelationsUI(){
   const other=$('relationFaction'),value=$('relationValue');
@@ -2675,34 +2699,30 @@ function syncRelationsUI(){
   $('relationNotice').textContent='';
   other.disabled=value.disabled=!ids.length;
   $('relationLabel').textContent=FACTIONS[perspective].name+' relationship with';
+  $('relationApply').hidden=!isCoalition();
+  $('relationValue').querySelector('option[value=allied]').textContent=isCoalition()?'Alliance / defensive pact':'Allied';
+  $('triadDiplomacySummary').hidden=!isCoalition();
+  $('relationSummary').textContent=isCoalition()?'Diplomacy · negotiate or declare war':'Faction relationships';
+  refreshTriadDiplomacyUI();
 }
 $('relationFaction').onchange=()=>{$('relationValue').value=relationBetween(perspective,$('relationFaction').value);$('relationNotice').textContent=''};
 $('relationValue').onchange=()=>{
+  if(isCoalition()){$('relationNotice').textContent='Select Apply diplomatic action to submit your request.';return;}
   if(!scoredMode()||!activeFaction($('relationFaction').value))return;
   const other=$('relationFaction').value,value=$('relationValue').value;
-  if(isCoalition()&&value==='allied'){
-    const rival=factionIds().filter(id=>id!==perspective&&id!==other);
-    if(rival.some(id=>relationBetween(perspective,id)==='allied'||relationBetween(other,id)==='allied')||!rival.some(id=>hostileSides(perspective,id)&&hostileSides(other,id))){
-      $('relationValue').value=relationBetween(perspective,other);
-      $('relationNotice').textContent='Alliance declined: both factions must share a hostile rival and neither may have another ally.';return;
-    }
-  }
-  if(isCoalition()&&relationBetween(perspective,other)===value){
-    $('relationNotice').textContent='Relationship unchanged.';return;
-  }
-  if(isCoalition()&&value==='allied'){
-    const refusal=triadAllianceRefusal(perspective,other);
-    if(refusal){$('relationValue').value=relationBetween(perspective,other);$('relationNotice').textContent=refusal;return;}
-  }
   if(!setRelation(perspective,other,value))return;
-  if(isCoalition())sandboxVictory.holds={};
   $('relationNotice').textContent='Relationship updated.';
-  // Reset capture pressure immediately without advancing simulation time.
-  updateCapturePressure(0);updateObjectiveScore();
-  revalidateSupplyAccess();
+  updateCapturePressure(0);updateObjectiveScore();revalidateSupplyAccess();
   detect();renderPanel();dirty=true;
   log(FACTIONS[perspective].name+' / '+FACTIONS[other].name+' relationship: '+value,'relation');
   if(!checkSandboxOutcome())storeGame();
+};
+$('relationApply').onclick=()=>{
+  if(!isCoalition())return;
+  const other=$('relationFaction').value,value=$('relationValue').value;
+  const result=triadPlayerAction(other,value);
+  $('relationNotice').textContent=result;
+  $('relationValue').value=relationBetween(perspective,other);
 };
 $('fogToggle').onclick=()=>{
   if(mode!=='sandbox')return;
@@ -3464,45 +3484,89 @@ function drawBackground(){
   ctx.drawImage(terrainCache,0,0);
   ctx.setTransform(dpr,0,0,dpr,0,0)
 }
-// Nudge overlapping friendly markers apart on screen only; true positions are unchanged.
+// Stable screen-space marker groups. Unit world positions, routes and combat
+// never depend on this layout. Hysteresis stops close formations repeatedly
+// entering/leaving a group; slots never reorder while membership is unchanged.
 let markerPos=new Map(),markerOffsets=new Map(),markerSettling=false,markerScope='';
-function resetMarkerLayout(){markerPos.clear();markerOffsets.clear();markerSettling=false;markerScope=''}
-function spreadMarkers(list){
-  const scope=String(mode)+'|'+perspective;
-  if(scope!==markerScope){resetMarkerLayout();markerScope=scope}
-  let m=list.filter(u=>knownUnit(u)&&alive(u)).sort((a,b)=>a.id.localeCompare(b.id)).map(u=>({u,p:screen(u.x,u.y)}));
-  for(let k=0;k<30;k++)for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){
-    let a=m[i].p,b=m[j].p,dx=b[0]-a[0],dy=b[1]-a[1],ox=36-Math.abs(dx),oy=46-Math.abs(dy);
-    if(ox<=0||oy<=0)continue;
-    let axis=ox<oy?0:1,delta=axis?dy:dx,sign=delta<0?-1:1;
-    // Near a tie, retain the previous screen ordering so two crossing symbols
-    // don't swap sides at every tiny change in simulation coordinates.
-    let pa=markerOffsets.get(m[i].u.id),pb=markerOffsets.get(m[j].u.id);
-    if(Math.abs(delta)<8&&pa&&pb&&Math.abs(pb[axis]-pa[axis])>8)sign=pb[axis]>pa[axis]?1:-1;
-    let push=((axis?46:36)-sign*delta)/2;
-    a[axis]-=push*sign;
-    b[axis]+=push*sign
+let markerPairs=new Set(),markerGroups=new Map(),markerTransitions=new Map();
+const MARKER_W=36,MARKER_H=46,MARKER_EXIT=10;
+function resetMarkerLayout(){
+  markerPos.clear();markerOffsets.clear();markerPairs.clear();markerGroups.clear();
+  markerTransitions.clear();markerSettling=false;markerScope=''
+}
+function assignMarkerSlots(members,center){
+  if(members.length===1)return new Map([[members[0].u.id,[0,0]]]);
+  const n=members.length;
+  // Fit the initial spatial shape of the group, rather than laying a long
+  // column out as a compact square or spreading it across the entire map.
+  const xs=members.map(e=>e.p[0]),ys=members.map(e=>e.p[1]);
+  const aspect=clamp((Math.max(...xs)-Math.min(...xs)+MARKER_W)/(Math.max(...ys)-Math.min(...ys)+MARKER_H),.35,4);
+  const cols=n===2?((Math.max(...xs)-Math.min(...xs))/MARKER_W>=(Math.max(...ys)-Math.min(...ys))/MARKER_H?2:1):clamp(Math.round(Math.sqrt(n*aspect*MARKER_H/MARKER_W)),1,n);
+  const rows=Math.ceil(n/cols),slots=[];
+  for(let r=0;r<rows;r++){
+    const k=Math.min(cols,n-r*cols);
+    for(let c=0;c<k;c++)slots.push([(c-(k-1)/2)*MARKER_W,(r-(rows-1)/2)*MARKER_H]);
   }
-  // Interpolate only screen-space offsets, never world positions. Keep camera
-  // motion instant and hit testing aligned with the actual displayed symbol.
-  const nextOffsets=new Map(),nextPos=new Map();
-  markerSettling=false;
-  for(const {u,p} of m){
-    const origin=screen(u.x,u.y),target=[p[0]-origin[0],p[1]-origin[1]],previous=markerOffsets.get(u.id);
-    let offset=target;
-    if(previous){
-      const dx=target[0]-previous[0],dy=target[1]-previous[1],distance=Math.hypot(dx,dy);
-      if(distance>.15){
-        const f=Math.min(.22,3/distance);
-        offset=[previous[0]+dx*f,previous[1]+dy*f];
-        markerSettling=true
+  // Assign closest prior display position to a fresh slot, stable by unit ID
+  // on exact ties. Previous offsets keep displays consistent across merges.
+  const remaining=members.slice(),available=slots.slice(),result=new Map();
+  while(remaining.length){
+    let best=Infinity,mi=0,si=0;
+    for(let i=0;i<remaining.length;i++){
+      const e=remaining[i],prior=markerOffsets.get(e.u.id)||[0,0];
+      for(let j=0;j<available.length;j++){
+        const q=available[j],d=(center[0]+q[0]-e.p[0]-prior[0])**2+(center[1]+q[1]-e.p[1]-prior[1])**2;
+        if(d<best){best=d;mi=i;si=j}
       }
     }
-    nextOffsets.set(u.id,offset);
-    nextPos.set(u.id,[origin[0]+offset[0],origin[1]+offset[1]])
+    result.set(remaining[mi].u.id,available[si]);remaining.splice(mi,1);available.splice(si,1)
   }
-  markerOffsets=nextOffsets;
-  markerPos=nextPos
+  return result
+}
+function spreadMarkers(list,dt=1/60){
+  const scope=String(mode)+'|'+perspective;
+  if(scope!==markerScope){resetMarkerLayout();markerScope=scope}
+  const m=list.filter(u=>knownUnit(u)&&alive(u)).sort((a,b)=>a.id.localeCompare(b.id)).map(u=>({u,p:screen(u.x,u.y)}));
+  const parents=m.map((_,i)=>i),find=i=>{while(parents[i]!==i){parents[i]=parents[parents[i]];i=parents[i]}return i};
+  const nextPairs=new Set();
+  for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){
+    const key=m[i].u.id+'|'+m[j].u.id,was=markerPairs.has(key),a=m[i].p,b=m[j].p,extra=was?MARKER_EXIT:0;
+    if(Math.abs(a[0]-b[0])<MARKER_W+extra&&Math.abs(a[1]-b[1])<MARKER_H+extra){
+      nextPairs.add(key);parents[find(j)]=find(i)
+    }
+  }
+  const groups=new Map();
+  for(let i=0;i<m.length;i++){
+    const root=find(i);
+    if(!groups.has(root))groups.set(root,[]);
+    groups.get(root).push(m[i])
+  }
+  const nextGroups=new Map(),nextTransitions=new Map(),nextOffsets=new Map(),nextPos=new Map();
+  // Decay only a layout-change residual using real frame time. The settled
+  // symbol follows its group centroid immediately; no per-frame repulsion.
+  const elapsed=clamp(dt,0,.1),ease=1-Math.exp(-elapsed/0.11);
+  markerSettling=false;
+  for(const members of groups.values()){
+    const key=members.map(e=>e.u.id).join('|'),n=members.length;
+    const center=[members.reduce((sum,e)=>sum+e.p[0],0)/n,members.reduce((sum,e)=>sum+e.p[1],0)/n];
+    const slots=markerGroups.get(key)||assignMarkerSlots(members,center);
+    nextGroups.set(key,slots);
+    for(const e of members){
+      const id=e.u.id,slot=slots.get(id),target=[center[0]+slot[0]-e.p[0],center[1]+slot[1]-e.p[1]];
+      const prior=markerOffsets.get(id),transition=markerTransitions.get(id);
+      let residual=transition?.key===key?transition.residual:prior?[prior[0]-target[0],prior[1]-target[1]]:[0,0];
+      const distance=Math.hypot(...residual);
+      if(distance>.15){
+        const f=Math.min(ease,180*elapsed/distance);
+        residual=[residual[0]*(1-f),residual[1]*(1-f)];
+        markerSettling=true
+      }else residual=[0,0];
+      const offset=[target[0]+residual[0],target[1]+residual[1]];
+      nextTransitions.set(id,{key,residual});nextOffsets.set(id,offset);nextPos.set(id,[e.p[0]+offset[0],e.p[1]+offset[1]])
+    }
+  }
+  markerPairs=nextPairs;markerGroups=nextGroups;markerTransitions=nextTransitions;
+  markerOffsets=nextOffsets;markerPos=nextPos
 }
 function renderFactionLegend(){
   const el=$('factionLegend');el.replaceChildren();
@@ -3512,7 +3576,7 @@ function renderFactionLegend(){
     entry.style.color=f.color;entry.textContent=(symbols[f.shape]||'◆')+' '+f.name.toUpperCase();el.append(entry);
   }
 }
-function draw(){
+function draw(dt=1/60){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle='#112a34';
   ctx.fillRect(0,0,width,height);
@@ -3532,6 +3596,7 @@ function draw(){
   label('V E S P E R  S T R A I T',770,595,'#9bc1c7',Math.min(13,Math.max(8,sc*17)),.75);
   if(cam.z>1.3||width>650)for(let b of bridges)label(b.name,(b.a[0]+b.b[0])/2,(b.a[1]+b.b[1])/2-16/sc,'#e8d8b3',10);
   for(let [name,x,y,type,side]of places){
+    if(isCoalition()&&triadLayout&&name==='Westwatch'){x=265;y=330;}
     if(side&&!activeFaction(side))continue;
     let [sx,sy]=screen(x,y);
     ctx.strokeStyle='#dbdfcc';
@@ -3554,6 +3619,10 @@ function draw(){
       ctx.fill()
     }
     if(cam.z>1.15||width>650)label(name,x,y+16/sc,'#d6deca',10)
+  }
+  if(isCoalition()&&triadLayout&&(cam.z>1.15||width>650)){
+    label('Marchlands',220,448,'#d6deca',10);
+    label('Southwatch Island',785,778,'#d6deca',10);
   }
   let units=game?game.units.filter(u=>visible(u)&&(!usingTracks()||knownUnit(u))):fresh('campaign').units.map(upgrade).filter(u=>u.side===SCENARIO.playerSide);
   let focus=getUnit();
@@ -3590,7 +3659,7 @@ function draw(){
       ctx.globalAlpha=1
     }
   }
-  spreadMarkers(units);
+  spreadMarkers(units,dt);
   for(let u of units){
     let [x,y]=markerPos.get(u.id)||screen(u.x,u.y),color=faction(u).color,active=u.id===selected;
     let [ax,ay]=screen(u.x,u.y);
@@ -3870,6 +3939,7 @@ function tick(dt){
     clock+=sim;
     combatClock+=sim;
     if(combatClock>=2){
+      if(isCoalition())triadDiplomacyStep();
       ewAI();
       detect();
       objectiveStep(combatClock);
@@ -3930,13 +4000,13 @@ function frame(now){
   last=now;
   tick(dt);
   if(dirty||markerSettling){
-    draw();
+    draw(dt||1/60);
     dirty=false
   }
   if(now-lastUI>250){
     if(mode==='academy')refreshCoach();
     timeText();
-    if(isCoalition()&&game)sandboxRuleButton();
+    if(isCoalition()&&game){sandboxRuleButton();refreshTriadDiplomacyUI();}
     let u=getUnit();
     if(u&&trackedContact(u)){
       let t=trackFor(u);
@@ -4234,7 +4304,8 @@ function planEnemyMissions(){
       let own=game.units.filter(u=>u.side===side&&alive(u)),observers=game.units.filter(u=>sharesIntel(side,u.side)&&alive(u)),known=game.units.filter(t=>hostileSides(side,t.side)&&observers.some(u=>sees(u,t)));
       let eligible=known.filter(t=>m.type==='cap'?t.type==='air':m.type==='sea'?t.type==='naval':['cas','joint','secure'].includes(m.type)?t.type==='ground':true);
       let t=eligible.sort((a,b)=>dist(a,m)-dist(b,m))[0];
-      if(!t&&m.units.some(id=>game.units.some(u=>u.id===id&&u.type==='ground'&&alive(u)))){
+      const hasGround=m.units.some(id=>game.units.some(u=>u.id===id&&u.type==='ground'&&alive(u)));
+      if((!t||isCoalition())&&hasGround){
         let goal=aiObjective(side,m);
         if(goal&&Math.hypot(m.x-goal.x,m.y-goal.y)>25){
           m.x=goal.x;
@@ -4246,7 +4317,7 @@ function planEnemyMissions(){
           }
         }
       }
-      if(t&&dist(t,m)>140){
+      if(t&&dist(t,m)>140&&!(isCoalition()&&hasGround)){
         let d=m.type==='sea'?'sea':['cap','cas'].includes(m.type)?'air':'land',p=nearestLegal(d,t.x,t.y);
         if(p){
           [m.x,m.y]=p;
@@ -5270,7 +5341,16 @@ function drawUnitGlyph(u,x,y,c){
     ctx.restore()
   }
 }
-function activeObjectiveDefs(){return OBJECTIVE_DEFS.filter(d=>d[4]==='neutral'||activeFaction(d[4]))}
+function activeObjectiveDefs(){
+  return OBJECTIVE_DEFS.filter(d=>d[4]==='neutral'||activeFaction(d[4])).map(d=>{
+    if(!isCoalition()||!triadLayout)return d;
+    if(d[0]==='WESTWATCH')return ['WESTWATCH','Westwatch',265,330,'blue','City',null];
+    if(d[0]==='CAPE')return [...d.slice(0,4),'green',...d.slice(5)];
+    if(d[0]==='WBRIDGE')return ['WBRIDGE','Marchlands',220,430,'neutral','District',null];
+    if(d[0]==='EBRIDGE')return ['EBRIDGE','Southwatch Island',785,760,'neutral','City',null];
+    return d;
+  });
+}
 function restoreObjectives(saved){
   return activeObjectiveDefs().map(([id,name,x,y,initial,kind,facility])=>{
     let o=Array.isArray(saved)?saved.find(z=>z.id===id):null;
@@ -5354,11 +5434,24 @@ function updateCapturePressure(dt){
   for(let o of objectives){
     let nearby=game.units.filter(u=>canCaptureTerritory(u)&&alive(u)&&u.hp>=15&&dist(u,o)<=CAPTURE_RADIUS);
     let sides=[...new Set(nearby.map(u=>u.side))];
-    const claimants=sides.filter(side=>canClaimObjective(side,o));
-    // Opposed claimants or an opposing defender prevent capture. Cooperating
-    // factions do not acquire each other's objectives; an ambiguous neutral
-    // claim waits until exactly one claimant is present.
-    o.contested=claimants.length>1||claimants.some(a=>sides.some(b=>hostileSides(a,b)));
+    let claimants=sides.filter(side=>canClaimObjective(side,o));
+    const hostileContest=claimants.some(a=>sides.some(b=>hostileSides(a,b)));
+    // Triad: keep the first observed non-hostile claim while its formation
+    // remains in range. On a same-tick tie, use proximity and an objective-
+    // specific rotating faction order (never selected-player priority).
+    // Hostile defenders/claimants still interrupt and reset capture.
+    if(isCoalition()&&!hostileContest&&claimants.length>1){
+      if(claimants.includes(o.pressure))claimants=[o.pressure];
+      else{
+        const ids=factionIds(),offset=objectives.indexOf(o)%ids.length;
+        const rank=id=>(ids.indexOf(id)-offset+ids.length)%ids.length;
+        const distance=id=>Math.min(...nearby.filter(u=>u.side===id).map(u=>dist(u,o)));
+        claimants.sort((a,b)=>distance(a)-distance(b)||rank(a)-rank(b));
+        claimants=claimants.slice(0,1);
+      }
+    }
+    // Original Northern Passage, Academy and Sandbox retain existing rules.
+    o.contested=claimants.length>1||hostileContest;
     if(o.contested){
       o.pressure=null;
       o.progress=0;
@@ -5478,7 +5571,14 @@ function drawObjectiveMarkers(sc){
 function aiObjective(side,m){
   let own=game.units.filter(u=>m.units.includes(u.id)&&u.type==='ground'&&alive(u)&&!u.supplyOrder);
   if(!own.length)return null;
-  let options=objectives.filter(o=>canClaimObjective(side,o)&&!o.contested).sort((a,b)=>dist(a,own[0])-dist(b,own[0]));
+  let options=objectives.filter(o=>canClaimObjective(side,o)&&!o.contested);
+  if(isCoalition()){
+    const defenders=game.units.filter(u=>sharesIntel(side,u.side)&&alive(u)&&canCaptureTerritory(u));
+    const threatened=objectives.filter(o=>o.owner===side&&(o.contested||o.pressure));
+    if(threatened.length)options=[...threatened,...options];
+    const priority=o=>dist(o,own[0])-(o.owner===side?600:0)+defenders.filter(u=>u.side!==side&&dist(u,o)<110).length*300;
+    options.sort((a,b)=>priority(a)-priority(b));
+  }else options.sort((a,b)=>dist(a,own[0])-dist(b,own[0]));
   return options.find(o=>routeFor('land',[own[0].x,own[0].y],[o.x,o.y]))||null
 }
 function objectiveOrder(o){
@@ -5519,7 +5619,7 @@ function renderObjectives(){
   result.textContent=victory.winner&&victory.reason==='capture-force-lost'?'Defeat — '+FACTIONS[SCENARIO.playerSide].name+' lost all territory-capturing formations':victory.winner?(victory.winner===perspective?'Victory — ':'Defeat — ')+FACTIONS[victory.winner].name+' secured the theater':victory.side?FACTIONS[victory.side].name+' victory progress '+Math.floor(victory.held)+' / '+VICTORY_HOLD+' sec':'';
   renderSandboxSettings();
   if(scoredMode()){
-    if(isCoalition())$('objectiveRule').textContent=COALITION_NAME+': hold 12 of 15 uncontested objectives as your coalition, including at least 3 held by your own faction and 1 held outside its starting territory, for 30 uninterrupted simulation minutes. A diplomacy change or loss of any requirement resets the timer. Hostile blocs can also win by holding 12 for 30 minutes. Losing all coalition capture formations, or your own capture formations before meeting your contribution, ends the campaign. '+sandboxProgress();
+    if(isCoalition())$('objectiveRule').textContent=COALITION_NAME+': hold 12 of 15 uncontested objectives alone or with a wartime ally, including at least 3 held by your own faction and 1 held outside its starting territory, for 30 uninterrupted simulation minutes. Defensive allies share support but count separately until both fight the third faction. First non-hostile claim has capture priority; simultaneous claims favor the nearest formation. A diplomacy change or loss of any requirement resets the timer. Rival blocs can also win by holding 12 for 30 minutes. Losing all coalition capture formations, or your own capture formations before meeting your contribution, ends the campaign. '+sandboxProgress();
     result.hidden=!sandboxVictory.report;
     result.textContent=sandboxVictory.report?sandboxProgress():'';
     $('objectiveReportBtn').hidden=!sandboxVictory.report;
@@ -6244,8 +6344,9 @@ function restoreSandboxVictory(raw,isFresh){
   const rule=validSandboxRule(raw?.rule)?raw.rule:isFresh?DEFAULT_SANDBOX_RULE:'unlimited';
   const result={lead,rule,report:rule!=='unlimited'&&validSandboxReport(raw?.report,rule,lead)?raw.report:null};
   if(isCoalition()){
-    result.holdVersion=1;
-    result.holds=raw?.holdVersion===1?Object.fromEntries(Object.entries(raw.holds||{}).filter(([key,v])=>key.split('+').every(activeFaction)&&Number.isFinite(v)&&v>=21600)):{};
+    // The old timer could include a neutral ally. Restart unfinished legacy holds.
+    result.holdVersion=2;
+    result.holds=raw?.holdVersion===2?Object.fromEntries(Object.entries(raw.holds||{}).filter(([key,v])=>key.split('+').every(activeFaction)&&Number.isFinite(v)&&v>=21600)):{};
   }
   return result;
 }
@@ -6261,7 +6362,7 @@ function makeSandboxReport(won,reason,coalition,opponents,victors=[]){
   return {
     lead:sandboxVictory.lead,rule:sandboxVictory.rule,won,reason,coalition:[...coalition],opponents:[...opponents],victors:[...victors],
     total:objectives.length,elapsed:Math.max(0,Math.floor(clock-21600)),
-    gained:objectives.filter(o=>coalition.includes(o.owner)&&!o.contested&&!o.pressure&&!coalition.includes(OBJECTIVE_DEFS.find(d=>d[0]===o.id)?.[4])).length,
+    gained:objectives.filter(o=>coalition.includes(o.owner)&&!o.contested&&!o.pressure&&!coalition.includes(activeObjectiveDefs().find(d=>d[0]===o.id)?.[4])).length,
     rows:factionIds().map(side=>{
       const own=game.units.filter(u=>u.side===side);
       return {side,control:scoreBy(side),lost:own.filter(u=>!alive(u)).length,total:own.length};
@@ -6291,13 +6392,20 @@ function finishSandbox(won,reason,coalition,opponents,victors=[]){
 const TRIAD_HOLD=1800, TRIAD_PERSONAL=3, TRIAD_GAINED=1;
 const triadKey=ids=>[...ids].sort().join('+');
 function triadPersonalGained(side){
-  return objectives.filter(o=>o.owner===side&&!o.contested&&!o.pressure&&OBJECTIVE_DEFS.find(d=>d[0]===o.id)?.[4]!==side).length;
+  return objectives.filter(o=>o.owner===side&&!o.contested&&!o.pressure&&activeObjectiveDefs().find(d=>d[0]===o.id)?.[4]!==side).length;
+}
+// Diplomatic support is separate from victory credit. A defensive ally
+// remains independent in the territorial race unless both fight the third.
+const triadJointWar=ids=>ids.length<2||ids.every(a=>factionIds().every(x=>ids.includes(x)||hostileSides(a,x)));
+function scoringCoalition(lead){
+  const ids=sandboxCoalition(lead);
+  return isCoalition()&&!triadJointWar(ids)?[lead]:ids;
 }
 const triadPersonalReady=side=>scoreBy(side)>=TRIAD_PERSONAL&&triadPersonalGained(side)>=TRIAD_GAINED;
 function triadHeld(ids,target,personal=null){
   if(!isCoalition())return coalitionControl(ids)>=target;
   const key=triadKey(ids),holds=sandboxVictory.holds||(sandboxVictory.holds={});
-  if(coalitionControl(ids)<target||(personal&&!triadPersonalReady(personal))){delete holds[key];return false;}
+  if(coalitionControl(ids)<target||!triadJointWar(ids)||(personal&&!triadPersonalReady(personal))){delete holds[key];return false;}
   if(!Number.isFinite(holds[key])||holds[key]>clock)holds[key]=clock;
   return clock-holds[key]>=TRIAD_HOLD;
 }
@@ -6310,24 +6418,24 @@ function triadHoldText(ids){
 function checkSandboxOutcome(){
   if(!scoredMode()||!game||sandboxVictory.rule==='unlimited'||sandboxVictory.report)return false;
   const {lead,rule}=sandboxVictory;
-  const own=sandboxCoalition(lead),hostile=sandboxHostiles(own),outsiders=factionIds().filter(id=>!own.includes(id));
+  const own=scoringCoalition(lead),hostile=sandboxHostiles(own),outsiders=factionIds().filter(id=>!own.includes(id));
   const opponents=rule==='standing'?outsiders:hostile;
   const hasLiving=ids=>game.units.some(u=>ids.includes(u.side)&&alive(u));
   const finish=(won,reason,victors)=>finishSandbox(won,reason,own,opponents,victors);
   // Simultaneous total loss is a defeat for the chosen scoring coalition.
   if(!hasLiving(own))return finish(false,'force-lost');
   if(sandboxTerritorial(rule)){
-    const target=sandboxTarget(rule);
+    const target=sandboxTarget(rule),challengers=isCoalition()?outsiders:hostile;
     if(isCoalition()){
       // Drop obsolete coalition keys; save timestamps only while qualifying.
-      const keys=new Set([triadKey(own),...hostile.map(side=>triadKey(sandboxCoalition(side).filter(id=>!own.includes(id))))]);
+      const keys=new Set([triadKey(own),...challengers.map(side=>triadKey(scoringCoalition(side).filter(id=>!own.includes(id))))]);
       for(const key of Object.keys(sandboxVictory.holds||{}))if(!keys.has(key))delete sandboxVictory.holds[key];
     }
     if(triadHeld(own,target,isCoalition()?lead:null))return finish(true,'territory');
-    // A hostile bloc may win territory. Exclude the scoring coalition from the
+    // In Triad any independent rival bloc may win territory; in Sandbox only hostile blocs qualify. Exclude the scoring coalition from the
     // opposition's membership even if inconsistent bilateral alliances overlap.
-    for(const side of hostile){
-      const rival=sandboxCoalition(side).filter(id=>!own.includes(id));
+    for(const side of challengers){
+      const rival=scoringCoalition(side).filter(id=>!own.includes(id));
       if(hasLiving(rival)&&triadHeld(rival,target))return finishSandbox(false,'opposing-territory',own,[...new Set([...opponents,...rival])],rival);
     }
     if(!game.units.some(u=>own.includes(u.side)&&alive(u)&&canCaptureTerritory(u)))return finish(false,'capture-force-lost');
@@ -6340,15 +6448,15 @@ function sandboxProgress(){
   const {lead,rule,report}=sandboxVictory;
   if(report)return (report.won?'Victory — ':'Defeat — ')+sandboxReason(report);
   if(rule==='unlimited')return 'Unlimited simulation · enable a victory rule to end the match.';
-  const own=sandboxCoalition(lead),title=sandboxNames(own)+' coalition';
-  if(sandboxTerritorial(rule))return title+' · '+coalitionControl(own)+' / '+sandboxTarget(rule)+' required objectives.'+(isCoalition()?' '+FACTIONS[lead].name+' control '+scoreBy(lead)+' / '+TRIAD_PERSONAL+' minimum; new objectives '+triadPersonalGained(lead)+' / '+TRIAD_GAINED+' minimum. '+triadHoldText(own)+'.':'');
+  const own=scoringCoalition(lead),title=sandboxNames(own)+(own.length>1?' coalition':'');
+  if(sandboxTerritorial(rule))return title+' · '+coalitionControl(own)+' / '+sandboxTarget(rule)+' required objectives.'+(isCoalition()?' '+FACTIONS[lead].name+' control '+scoreBy(lead)+' / '+TRIAD_PERSONAL+' minimum; new objectives '+triadPersonalGained(lead)+' / '+TRIAD_GAINED+' minimum. '+triadHoldText(own)+'.'+(sandboxCoalition(lead).length>own.length?' Defensive pact: ally objectives do not count until both are at war with the third faction.':''):'');
   const opponents=rule==='standing'?factionIds().filter(id=>!own.includes(id)):sandboxHostiles(own);
   if(!opponents.length)return title+' · no opposing factions. Waiting for opposition.';
   return title+' · '+(rule==='elimination'?'eliminate hostile formations':'eliminate all outside formations')+'. Outcome checked automatically.';
 }
 function sandboxRuleButton(){
   const b=$('sandboxVictoryBtn');
-  setTextIfChanged(b,sandboxVictory.report?'Result: '+(sandboxVictory.report.won?'Victory':'Defeat'):isCoalition()?'Victory: '+coalitionControl(sandboxCoalition(sandboxVictory.lead))+' / '+sandboxTarget(sandboxVictory.rule)+' · '+triadHoldText(sandboxCoalition(sandboxVictory.lead)):'Victory: '+SANDBOX_RULES[sandboxVictory.rule].label);
+  setTextIfChanged(b,sandboxVictory.report?'Result: '+(sandboxVictory.report.won?'Victory':'Defeat'):isCoalition()?'Victory: '+coalitionControl(scoringCoalition(sandboxVictory.lead))+' / '+sandboxTarget(sandboxVictory.rule)+' · '+triadHoldText(scoringCoalition(sandboxVictory.lead)):'Victory: '+SANDBOX_RULES[sandboxVictory.rule].label);
 }
 function renderSandboxSettings(){
   $('sandboxVictorySettings').hidden=mode!=='sandbox';
@@ -6412,6 +6520,189 @@ function showSandboxReport(){
   $('reportFooter').textContent=(isCoalition()?'Campaign':'Sandbox')+' result is recorded. Continue playing freely without changing the official outcome.';
   openResultReport(r.won);
   sandboxRuleButton();
+}
+
+// ==== 21-triad-diplomacy.js ====
+// Operation Triad only. Relationships are bilateral and independent of unit combat stats.
+const TRIAD_START=21600, TRIAD_ARMISTICE=600, TRIAD_WARNING=180, TRIAD_TRUCE=300;
+let triadDiplomacy=null;
+const triadPairs=()=>[['blue','red'],['blue','green'],['red','green']];
+const triadEnemies=side=>factionIds().filter(id=>hostileSides(side,id));
+const triadRelationLabel=(a,b)=>relationBetween(a,b)==='allied'?(triadJointWar([a,b])?'wartime alliance':'defensive pact'):relationBetween(a,b);
+const triadAlly=side=>factionIds().find(id=>relationBetween(side,id)==='allied');
+const triadAlive=side=>game.units.some(u=>u.side===side&&alive(u)&&canCaptureTerritory(u));
+const triadDuration=seconds=>fmt(Math.floor(Math.max(0,Math.ceil(seconds))/60))+':'+fmt(Math.max(0,Math.ceil(seconds))%60);
+function restoreTriadDiplomacy(raw,newLayout){
+  if(!isCoalition())return null;
+  const times=obj=>Object.fromEntries(triadPairs().map(([a,b])=>{
+    const k=relationKey(a,b),v=obj?.[k];return [k,Number.isFinite(v)&&v>=TRIAD_START&&v<clock+7200?v:0];
+  }));
+  const p=raw?.pending;
+  const pending=p&&activeFaction(p.actor)&&activeFaction(p.target)&&p.actor!==p.target&&isAIControlled(p.actor)&&['war','break'].includes(p.kind)&&Number.isFinite(p.at)&&p.at>=TRIAD_START&&p.at<=clock+TRIAD_WARNING+60?{actor:p.actor,target:p.target,kind:p.kind,at:p.at,reason:String(p.reason||'Rivalry').slice(0,160)}:null;
+  return {
+    openingUntil:newLayout?TRIAD_START+TRIAD_ARMISTICE:TRIAD_START,
+    nextReview:Number.isFinite(raw?.nextReview)?clamp(raw.nextReview,TRIAD_START,clock+60):clock,
+    pending,
+    truce:times(raw?.truce),
+    warSince:times(raw?.warSince),
+    alliedSince:times(raw?.alliedSince),
+    lastNotice:typeof raw?.lastNotice==='string'?raw.lastNotice.slice(0,220):''
+  };
+}
+function triadNotify(message){
+  triadDiplomacy.lastNotice=message;
+  log(message,'relation');
+  refreshTriadDiplomacyUI();
+}
+function refreshTriadDiplomacyUI(){
+  if(!isCoalition()||!triadDiplomacy||!game)return;
+  const d=triadDiplomacy,p=d.pending,opening=clock<d.openingUntil;
+  const labels=triadPairs().map(([a,b])=>FACTIONS[a].name+'–'+FACTIONS[b].name+': '+triadRelationLabel(a,b));
+  setTextIfChanged($('triadRelations'),labels.join(' · '));
+  const warning=p?FACTIONS[p.actor].name+' warns '+FACTIONS[p.target].name+': '+(p.kind==='war'?'possible war':'possible alliance withdrawal')+' in '+triadDuration(p.at-clock)+'. '+p.reason:'';
+  setTextIfChanged($('triadAlert'),[opening?'Opening armistice · '+triadDuration(d.openingUntil-clock)+' remaining':'',warning||d.lastNotice,!triadLayout?'Legacy map · reset this command for the new strategic layout.':''].filter(Boolean).join(' | ')||'No pending diplomatic warnings.');
+}
+function triadAllianceRefusal(requester,other){
+  const rival=factionIds().find(id=>id!==requester&&id!==other);
+  const name=FACTIONS[other].name;
+  if(hostileSides(requester,other))return name+' declined: negotiate peace before an alliance.';
+  if(triadAlly(requester)||triadAlly(other))return 'Alliance declined: each faction may have only one partner.';
+  if(!triadAlive(requester)||!triadAlive(other))return name+' declined: both partners need surviving capture formations.';
+  if(!rival||!triadAlive(rival))return name+' declined: no remaining strategic rival.';
+  const our=triadCombatPower(requester),their=triadCombatPower(other),third=triadCombatPower(rival);
+  if(scoreBy(other)>=8&&their>third*1.4)return name+' declined: it prefers independent control.';
+  // A strong potential partner can resist an alliance that would leave it
+  // dependent on a much weaker power, unless the third faction is a threat.
+  if(their>our*1.8&&third<their*.7&&!hostileSides(other,rival))return name+' declined: it sees little need for an alliance.';
+  return '';
+}
+function triadPeaceRefusal(requester,other){
+  if(!hostileSides(requester,other))return '';
+  const since=triadDiplomacy.warSince[relationKey(requester,other)]||TRIAD_START;
+  const power=triadCombatPower(other),their=triadCombatPower(requester);
+  if(clock-since<180&&triadEnemies(other).length===1&&power>their*.65)return FACTIONS[other].name+' declined: the war is too recent. Try again in a few simulation minutes.';
+  if(scoreBy(other)+2<scoreBy(requester)&&power>their*1.35&&triadEnemies(other).length===1)return FACTIONS[other].name+' declined: it seeks to regain lost territory.';
+  return '';
+}
+function triadChange(a,b,value,message){
+  const old=relationBetween(a,b),d=triadDiplomacy,key=relationKey(a,b);
+  if(old===value)return false;
+  if(!setRelation(a,b,value))return false;
+  if(value==='hostile'){d.warSince[key]=clock;d.truce[key]=0;}
+  if(value==='allied')d.alliedSince[key]=clock;
+  if(value==='neutral'&&(old==='hostile'||old==='allied'))d.truce[key]=clock+TRIAD_TRUCE;
+  if(d.pending&&relationKey(d.pending.actor,d.pending.target)===key)d.pending=null;
+  sandboxVictory.holds={};
+  // Only AI missions are replanned; retain all player orders and supply returns.
+  for(const m of [...missions].filter(m=>m.ai&&[a,b].includes(m.side))){
+    for(const u of game.units.filter(u=>m.units.includes(u.id)))detachUnit(u,!u.supplyOrder);
+  }
+  for(const u of game.units.filter(u=>[a,b].includes(u.side)&&isAIControlled(u.side))){
+    u.nextPlan=0;
+    if(!activeMission(u)&&!u.supplyOrder&&!u.convoyOrder&&!u.recoveryOrder&&u.type!=='logistics')clearRoute(u);
+  }
+  updateCapturePressure(0);updateObjectiveScore();
+  revalidateSupplyAccess();detect();renderPanel();dirty=true;
+  $('relationValue').value=relationBetween(perspective,$('relationFaction').value);
+  triadNotify(message);
+  if(!checkSandboxOutcome())storeGame();
+  return true;
+}
+function triadPlayerAction(other,value){
+  if(!activeFaction(other)||other===perspective||!relationTypes.includes(value))return 'Choose another faction and a relationship.';
+  const old=relationBetween(perspective,other),name=FACTIONS[other].name, key=relationKey(perspective,other);
+  if(old===value)return 'Relationship unchanged.';
+  if(value==='hostile'){
+    if(old==='allied')return 'End the alliance first; an armistice follows.';
+    if(clock<triadDiplomacy.openingUntil)return 'War declarations are locked during the opening armistice.';
+    const truce=triadDiplomacy.truce[key]||0;
+    if(clock<truce)return 'Ceasefire in effect for '+triadDuration(truce-clock)+'.';
+    triadChange(perspective,other,value,FACTIONS[perspective].name+' declared war on '+name+'.');
+    return 'War declared. Hostile engagement and capture are now enabled.';
+  }
+  if(value==='allied'){
+    const refusal=triadAllianceRefusal(perspective,other);
+    if(refusal)return refusal;
+    triadChange(perspective,other,value,name+' accepted '+FACTIONS[perspective].name+'’s alliance proposal.');
+    return triadJointWar([perspective,other])?'Alliance accepted. Wartime coalition: shared intelligence, supply and victory credit enabled.':'Defensive pact accepted. Shared intelligence and supply enabled; victory credit stays separate until both join the same war.';
+  }
+  if(old==='hostile'){
+    const refusal=triadPeaceRefusal(perspective,other);
+    if(refusal)return refusal;
+  }
+  triadChange(perspective,other,'neutral',old==='allied'?FACTIONS[perspective].name+' ended its alliance with '+name+'.':name+' accepted peace with '+FACTIONS[perspective].name+'.');
+  return 'Relations neutral. Five-minute ceasefire in effect.';
+}
+function triadCanDeclare(actor,target){
+  const d=triadDiplomacy;
+  if(relationBetween(actor,target)!=='neutral'||!triadAlive(actor)||!triadAlive(target))return false;
+  if(clock<(d.truce[relationKey(actor,target)]||0))return false;
+  if(triadEnemies(actor).length)return false; // do not open a second front automatically
+  // An existing conflict is not an invitation to pile on. A late, decisive
+  // territorial lead is the exception, with an explicit warning.
+  const partner=triadAlly(actor);
+  const defense=partner&&hostileSides(partner,target)&&clock-(d.warSince[relationKey(partner,target)]||clock)>=300
+    &&(scoreBy(partner)<=3||triadCombatPower(partner)<triadCombatPower(target)*.65);
+  if(triadEnemies(target).length&&!defense&&(clock-TRIAD_START<1800||scoreBy(target)<9))return false;
+  const a=triadCombatPower(actor),b=triadCombatPower(target);
+  return a>=Math.max(.5,b*.50)||scoreBy(target)>=9;
+}
+function triadWarInterest(actor,target){
+  const a=triadCombatPower(actor),b=triadCombatPower(target);
+  const oa=scoreBy(actor),ob=scoreBy(target);
+  const contested=objectives.filter(o=>o.owner==='neutral'&&o.contested).filter(o=>{
+    const present=side=>game.units.some(u=>u.side===side&&alive(u)&&canCaptureTerritory(u)&&dist(u,o)<=CAPTURE_RADIUS);
+    return present(actor)&&present(target);
+  }).length;
+  // Independent territorial interests: strongest regional competitor, contested
+  // ground and relative readiness. No score uses the selected player identity.
+  return ob*2+(ob-oa)*.5+Math.min(b,8)*.5+contested*5-Math.abs(a-b)*.7;
+}
+function triadDiplomacyStep(){
+  const d=triadDiplomacy;if(!d||sandboxVictory.report)return;
+  if(d.pending&&clock>=d.pending.at){
+    const p=d.pending;d.pending=null;
+    if(p.kind==='war'&&clock>=d.openingUntil&&triadCanDeclare(p.actor,p.target)){
+      triadChange(p.actor,p.target,'hostile',FACTIONS[p.actor].name+' declared war on '+FACTIONS[p.target].name+' after diplomatic warning.');
+    }else if(p.kind==='break'&&relationBetween(p.actor,p.target)==='allied'&&scoreBy(p.target)>=9&&!triadEnemies(p.actor).length){
+      triadChange(p.actor,p.target,'neutral',FACTIONS[p.actor].name+' withdrew from its alliance with '+FACTIONS[p.target].name+'.');
+    }else triadNotify(FACTIONS[p.actor].name+' withdrew its diplomatic warning.');
+    d.nextReview=clock+60;return;
+  }
+  if(d.pending||clock<d.nextReview)return;
+  d.nextReview=clock+60;
+  const ids=factionIds(),ai=ids.filter(isAIControlled);
+  // Defensive pacts use the same acceptance rules for all factions. The AI
+  // initiates them only when the third power poses a real threat, rather than
+  // routinely locking out the player at the opening. Never bind a player without consent.
+  for(const a of ai)for(const b of ai.filter(id=>id>a)){
+    const rival=ids.find(id=>id!==a&&id!==b);
+    const sharedWar=hostileSides(a,rival)&&hostileSides(b,rival);
+    const dominant=scoreBy(rival)>=6&&scoreBy(rival)>=Math.max(scoreBy(a),scoreBy(b))+2;
+    const threatened=[a,b].some(side=>hostileSides(side,rival)&&clock-(d.warSince[relationKey(side,rival)]||clock)>=300&&(scoreBy(side)<=3||triadCombatPower(side)<triadCombatPower(rival)*.65));
+    if((sharedWar||dominant||threatened)&&relationBetween(a,b)==='neutral'&&!triadAllianceRefusal(a,b)&&!triadAllianceRefusal(b,a)){
+      triadChange(a,b,'allied',FACTIONS[a].name+' and '+FACTIONS[b].name+(sharedWar?' formed a wartime alliance.':' formed a defensive pact; their victory credit remains separate.'));return;
+    }
+  }
+  if(clock>=d.openingUntil){
+    for(const a of ai)for(const b of ai.filter(id=>id>a)){
+      const key=relationKey(a,b);
+      if(hostileSides(a,b)&&clock-(d.warSince[key]||TRIAD_START)>=1200&&Math.min(triadCombatPower(a),triadCombatPower(b))<1.2&&triadAlive(a)&&triadAlive(b)&&!triadPeaceRefusal(a,b)&&!triadPeaceRefusal(b,a)){
+        triadChange(a,b,'neutral',FACTIONS[a].name+' and '+FACTIONS[b].name+' negotiated a ceasefire.');return;
+      }
+    }
+    for(const a of ai){
+      const b=triadAlly(a);if(!b||scoreBy(b)<9||triadEnemies(a).length||clock-(d.alliedSince[relationKey(a,b)]||TRIAD_START)<1200)continue;
+      d.pending={actor:a,target:b,kind:'break',at:clock+TRIAD_WARNING,reason:'Concern over partner’s territorial dominance.'};
+      triadNotify(FACTIONS[a].name+' is reconsidering its alliance with '+FACTIONS[b].name+'.');storeGame();return;
+    }
+  }
+  if(clock<d.openingUntil-TRIAD_WARNING)return;
+  const choices=ai.flatMap(actor=>ids.filter(target=>target!==actor&&triadCanDeclare(actor,target)).map(target=>({actor,target,score:triadWarInterest(actor,target)})));
+  choices.sort((a,b)=>b.score-a.score||a.actor.localeCompare(b.actor)||a.target.localeCompare(b.target));
+  const p=choices[0];if(!p)return;
+  d.pending={actor:p.actor,target:p.target,kind:'war',at:Math.max(clock+TRIAD_WARNING,d.openingUntil),reason:triadAlly(p.actor)&&hostileSides(triadAlly(p.actor),p.target)?'Concern for its embattled ally.':'Competition for regional objectives and influence.'};
+  triadNotify(FACTIONS[p.actor].name+' warned '+FACTIONS[p.target].name+' of possible hostilities.');storeGame();
 }
 
 // ==== 17-launch.js ====
