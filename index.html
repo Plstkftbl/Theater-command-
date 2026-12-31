@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.7.6</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.9.2</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1497,14 +1497,22 @@ footer button {
 .reportFooter{font-size:12px;color:#a9bec3;line-height:1.4;flex:none}
 @media(max-width:500px){.reportCard{padding:15px;gap:10px}.reportHeader{gap:10px}.reportEmblem{width:42px;height:42px;font-size:28px}.reportSide,.reportStats>div{padding:9px}.reportActions button{font-size:14px;padding:8px}}
 @media(max-height:500px) and (orientation:landscape){.reportCard{width:min(100%,720px);padding:10px 14px;gap:7px;max-height:calc(100dvh - 24px)}.reportHeader{padding:0 0 6px}.reportHeader h2{font-size:32px}.reportHeader p:last-child{font-size:13px}.reportEmblem{height:39px;width:39px}.reportBody{gap:6px}.reportStats{grid-template-columns:repeat(4,1fr)}.reportSide,.reportStats>div{padding:7px}.reportActions button{min-height:42px}}
+
+/* Data-driven faction legend and compact Sandbox setup. */
+.factionLegend{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.relationSettings{flex:1 0 100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:#112530}
+.relationSettings summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:650;min-height:30px;padding:5px}
+.relationSettings label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+.relationSettings select{width:100%;min-height:44px;font:inherit;color:var(--text);background:#1c3441;border:1px solid #42606a;border-radius:6px;padding:7px}
+.relationSettings small{display:block;font-size:12px;line-height:1.4;margin:8px 0 2px}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.8.7.6</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
-<div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
-<aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.9.2</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span id="factionLegend" class="factionLegend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span></span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
+<aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><details class="relationSettings"><summary>Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><small>Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small></details></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.7.6 · CAMPAIGN SCORING & DEFEAT</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · configurable AI &amp; alliances</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.9.2 · ALLIANCE INTEGRATION</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><div id="objectiveResult" class="objectiveResult" hidden></div><button id="objectiveReportBtn" class="primary" hidden>View after-action report</button><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
@@ -1513,7 +1521,7 @@ footer button {
   <div class="reportHeader"><span class="reportEmblem" id="reportEmblem" aria-hidden="true">✦</span><div><p>OPERATION NORTHERN PASSAGE</p><h2 id="reportTitle" tabindex="-1">Victory</h2><p id="reportReason"></p></div></div>
   <div class="reportBody" id="reportBody">
     <div class="reportSection"><h3>After-action report</h3><p id="reportTiming" class="reportMeta"></p></div>
-    <div class="reportTerritory"><div class="reportSide blue"><span>BLUE CONTROL</span><strong id="reportBlue">0 / 12</strong></div><div class="reportSide red"><span>RED CONTROL</span><strong id="reportRed">0 / 12</strong></div></div>
+    <div class="reportTerritory"><div class="reportSide blue"><span id="reportBlueLabel">BLUE CONTROL</span><strong id="reportBlue">0 / 12</strong></div><div class="reportSide red"><span id="reportRedLabel">RED CONTROL</span><strong id="reportRed">0 / 12</strong></div></div>
     <div class="reportBar" role="img" id="reportBar" aria-label="Objective control"><span id="reportBarBlue"></span><span id="reportBarRed"></span></div>
     <p id="reportTerritoryDetail" class="reportMeta"></p>
     <div class="reportStats"><div><span>Friendly formations lost</span><strong id="reportFriendlyLost"></strong></div><div><span>Enemy formations lost</span><strong id="reportEnemyLost"></strong></div><div><span>New objectives secured</span><strong id="reportGained"></strong></div><div><span>Command score</span><strong id="reportScore"></strong></div></div>
@@ -1565,7 +1573,10 @@ const places=[
   ['Raven Airfield',1152,260,'base'],
   ['Ironport',1100,630,'port'],
   ['Stonecross',1370,760,'base'],
-  ['Vesper Island',720,449,'city']
+  ['Vesper Island',720,449,'city'],
+  ['Greenhaven Depot',75,510,'city','green'],
+  ['Juniper Airfield',170,540,'base','green'],
+  ['Greenwater Port',275,600,'port','green']
 ];
 const templates=[
   ['B01','blue','ground','1st Infantry Group',270,270,1.0],
@@ -1587,7 +1598,12 @@ const templates=[
   ['B10','blue','ground','Lantern Signal Group',235,160,1.05,{capabilities:['ew']}],
   ['R08','red','air','Obsidian Signal Flight',1152,260,3.4,{capabilities:['ew']}],
   ['R09','red','naval','Mosaic Support Group',870,700,1.05,{capabilities:['ew']}],
-  ['R10','red','ground','Cipher Signal Group',1300,176,1.05,{capabilities:['ew']}]
+  ['R10','red','ground','Cipher Signal Group',1300,176,1.05,{capabilities:['ew']}],
+  ['G01','green','ground','Green Guard Group',75,510,1],
+  ['G02','green','air','Green Test Flight',170,540,3.5],
+  ['G03','green','ground','Juniper Armor Group',275,600,1.2],
+  ['G04','green','naval','Greenwater Patrol',350,650,1.1],
+  ['G05','green','logistics','Green Supply Convoy',75,510,1.5]
 ];
 // Index scenario definitions once; future factions can supply their own unit capabilities.
 const templateById=new Map(templates.map(t=>[t[0],t]));
@@ -1595,8 +1611,10 @@ const unitHasCapability=(u,capability)=>!!u&&!!templateById.get(u.id)?.[7]?.capa
 const icons={ground:'×',air:'⌃',naval:'≈',logistics:'▣'};
 // Game-only, arbitrary simulation units. Faction data is independent of unit classes and combat logic.
 const FACTIONS={
-blue:{name:'Blue',color:'#8dcef5',fill:'#183a53',shape:'rect',controller:'player',hostileTo:['red'],perks:{damage:1,sensor:1,speed:1},institutions:[],traits:[]},
-red:{name:'Red',color:'#f4a096',fill:'#52332f',shape:'diamond',controller:'ai',hostileTo:['blue'],perks:{damage:1,sensor:1,speed:1},institutions:[],traits:[]}
+blue:{name:'Blue',color:'#8dcef5',fill:'#183a53',landColor:'#42594c',territoryColor:'#48799e',shape:'rect',controller:'player',hostileTo:['red'],perks:{damage:1,sensor:1,speed:1},institutions:[],traits:[]},
+red:{name:'Red',color:'#f4a096',fill:'#52332f',landColor:'#5d594d',territoryColor:'#a15c55',shape:'diamond',controller:'ai',hostileTo:['blue'],strategy:{anchors:{secure:[1220,392],joint:[1220,392],cap:[1050,390],cas:[1050,390],sea:[890,650]},patrols:{air:[[810,275],[980,510],[1180,270]],sea:[[870,620],[920,760],[1040,650]]}},perks:{damage:1,sensor:1,speed:1},institutions:[],traits:[]}
+,
+green:{name:'Green',sandboxOnly:true,color:'#a6e3a1',fill:'#244635',landColor:'#47604a',territoryColor:'#5f9465',shape:'circle',controller:'ai',hostileTo:['red'],perks:{damage:1,sensor:1,speed:1},institutions:[],traits:[]}
 };
 const CLASSES={
   ground:{domain:'land',sensor:185,range:105,damage:8,interval:7,fuel:.014,signature:1},
@@ -1604,8 +1622,53 @@ const CLASSES={
   naval:{domain:'sea',sensor:250,range:145,damage:12,interval:10,fuel:.025,signature:1.1},
   logistics:{domain:'land',sensor:85,range:0,damage:0,interval:10,fuel:.01,signature:1}
 };
-const faction=u=>FACTIONS[u.side]||FACTIONS.blue, profile=u=>CLASSES[u.type]||CLASSES.ground;
-const hostile=(a,b)=>faction(a).hostileTo.includes(b.side), alive=u=>u.hp>0, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+// Scenario configuration is deliberately separate from the shared engine.
+const SCENARIO={id:'vesper-strait',playerSide:'blue',defeatSide:'red',landOwners:['blue','red'],victoryTarget:8,victoryHold:60};
+let activeMode='campaign';
+const factionIds=(m=activeMode)=>Object.keys(FACTIONS).filter(id=>!FACTIONS[id].sandboxOnly||m==='sandbox');
+const activeFaction=id=>factionIds().includes(id);
+const hasFaction=id=>typeof id==='string'&&Object.hasOwn(FACTIONS,id);
+const factionMap=make=>Object.fromEntries(factionIds().map(id=>[id,make(id)]));
+const faction=u=>FACTIONS[u.side]||FACTIONS[SCENARIO.playerSide], profile=u=>CLASSES[u.type]||CLASSES.ground;
+const relationTypes=['hostile','neutral','allied'];
+let relations={};
+// Relationships are symmetric; missing pairs are neutral unless the scenario declares hostility.
+const relationKey=(a,b)=>JSON.stringify([a,b].sort());
+function relationBetween(a,b){
+  if(!hasFaction(a)||!hasFaction(b))return 'neutral';
+  if(a===b)return 'own';
+  const key=relationKey(a,b);
+  return relations[key]||(FACTIONS[a].hostileTo?.includes(b)||FACTIONS[b].hostileTo?.includes(a)?'hostile':'neutral');
+}
+function restoreRelations(saved){
+  const out={};
+  for(const a of factionIds())for(const b of factionIds()){
+    if(a>=b)continue;
+    const key=relationKey(a,b),v=saved?.[key];
+    if(relationTypes.includes(v))out[key]=v;
+  }
+  return out;
+}
+function setRelation(a,b,value){
+  if(!hasFaction(a)||!hasFaction(b)||a===b||!relationTypes.includes(value))return false;
+  relations[relationKey(a,b)]=value;
+  return true;
+}
+const hostileSides=(a,b)=>relationBetween(a,b)==='hostile';
+const hostile=(a,b)=>hostileSides(a.side,b.side);
+const sharesIntel=(a,b)=>a===b||relationBetween(a,b)==='allied';
+const canUseFacilities=(side,owner)=>hasFaction(side)&&hasFaction(owner)&&sharesIntel(side,owner);
+const isAIControlled=side=>mode!=='academy'&&FACTIONS[side]?.controller==='ai'&&(mode!=='sandbox'||redAI);
+const aiEnabled=()=>factionIds().some(isAIControlled);
+const aiLabel=()=>{const ai=factionIds().filter(id=>FACTIONS[id].controller==='ai');return ai.length===1?FACTIONS[ai[0]].name+' AI':'Faction AI'};
+function factionAnchor(side,type){
+  const configured=FACTIONS[side]?.strategy?.anchors?.[type];
+  if(configured)return configured;
+  const wanted=['cap','cas','recon'].includes(type)?'air':type==='sea'||type==='escort'?'naval':'ground';
+  const t=templates.find(t=>t[1]===side&&t[2]===wanted)||templates.find(t=>t[1]===side);
+  return t?[t[4],t[5]]:[W/2,H/2];
+}
+const alive=u=>u.hp>0, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
 
 // ==== 02-terrain.js ====
 // Navigation uses the exact rendered coastlines. Bridges are ground corridors; water beneath stays navigable.
@@ -1861,12 +1924,14 @@ const sensorMode=u=>radarEligible(u)?(emitting(u)?'Active':'Passive'):'Local';
 const sensor=u=>ewSensorFactor(u)*profile(u).sensor*faction(u).perks.sensor*(.65+.35*u.morale/100)*(activeMission(u)?.type==='recon'?1.25:1)*(advancedSensors()&&radarEligible(u)?(emitting(u)?1.25:.55):1), range=u=>ewCapable(u)?0:profile(u).range;
 const masked=u=>domain(u)==='land'&&regions.some(r=>((u.x-r.x)/r.rx)**2+((u.y-r.y)/r.ry)**2<=1);
 const sees=(a,b)=>alive(a)&&alive(b)&&hostile(a,b)&&dist(a,b)<=sensor(a)*profile(b).signature*(advancedSensors()?((emitting(b)?1.18:1)*((masked(a)||masked(b)) ? .72 : 1)):1);
-let trackBooks={blue:{},red:{}},trackSerial={blue:0,red:0};
+let trackBooks=factionMap(()=>({})),trackSerial=factionMap(()=>0);
 const trackStage=t=>t.confidence>=10?'Confirmed':t.confidence>=4?'Classified':'Unknown';
 const trackType=u=>({ground:'Ground',air:'Air',naval:'Naval',logistics:'Logistics'}[u.type]||'Unknown');
 const book=()=>trackBooks[perspective]||{};
 const usingTracks=()=>advancedSensors()&&fog;
-const trackFor=u=>u&&!friendly(u)?book()[u.id]:null;
+const knownUnit=u=>!!u&&sharesIntel(perspective,u.side);
+const trackFor=u=>u&&hostileSides(perspective,u.side)?book()[u.id]:null;
+const trackedContact=u=>usingTracks()&&!!trackFor(u);
 const trackLabel=t=>'C'+String(t.number).padStart(2,'0');
 function trackTitle(t){
   return trackStage(t)==='Confirmed'?t.name:trackStage(t)==='Classified'?t.kind+' contact':'Unknown contact'
@@ -1879,16 +1944,16 @@ function viewable(u){
   return !!u&&(visible(u)||usingTracks()&&!!trackFor(u))
 }
 function reportName(u){
-  if(friendly(u)||!advancedSensors()&&visible(u)||!fog)return u.id;
+  if(knownUnit(u)||!advancedSensors()&&visible(u)||!fog)return u.id;
   let t=trackFor(u);
   return t?(trackStage(t)==='Confirmed'?u.id:trackLabel(t)):'Unknown contact'
 }
 function restoreTracks(saved,serial){
-  trackBooks={blue:{},red:{}};
-  trackSerial={blue:0,red:0};
+  trackBooks=factionMap(()=>({}));
+  trackSerial=factionMap(()=>0);
   for(let side of Object.keys(trackBooks)){
     let input=saved?.[side];
-    for(let u of game.units.filter(u=>u.side!==side)){
+    for(let u of game.units.filter(u=>hostileSides(side,u.side))){
       let t=input?.[u.id];
       if(!t||!Number.isFinite(t.x)||!Number.isFinite(t.y)||!Number.isFinite(t.lastSeen)||!Number.isFinite(t.number)||t.lastSeen>clock||clock-t.lastSeen>=CONTACT_TTL)continue;
       trackBooks[side][u.id]={
@@ -1907,9 +1972,11 @@ function restoreTracks(saved,serial){
   }
 }
 function advanceContacts(side){
-  let records=trackBooks[side],own=game.units.filter(u=>u.side===side&&alive(u)),changed=false;
+  let records=trackBooks[side],own=game.units.filter(u=>sharesIntel(side,u.side)&&alive(u)),changed=false;
   for(let u of game.units.filter(u=>u.side!==side)){
-    let t=records[u.id],seen=alive(u)&&own.some(a=>sees(a,u));
+    let t=records[u.id];
+    if(!hostileSides(side,u.side)){if(t){delete records[u.id];changed=true}continue}
+    let seen=alive(u)&&own.some(a=>sees(a,u));
     if(seen){
       let oldStage=t&&trackStage(t),wasLive=!!t?.live;
       if(!t){
@@ -2042,7 +2109,7 @@ function sensorLessonCheck(){
 }
 
 // ==== 04-state-and-contacts.js ====
-let perspective='blue',fog=true,redAI=true,airDifficulty='standard',journal=[],contacts=new Set(),shots=[],combatClock=0,simCarry=0;
+let perspective=SCENARIO.playerSide,fog=true,redAI=true,airDifficulty='standard',journal=[],contacts=new Set(),shots=[],combatClock=0,simCarry=0;
 const flags0={pan:false,zoom:false,select:false,order:false,run:false,arrive:false,recon:false,holdFire:false,freeFire:false,engage:false,inspect:false,log:false};
 function upgrade(u){
   return {
@@ -2073,15 +2140,17 @@ function friendly(u){
   return u.side===perspective
 }
 function visible(u){
-  return friendly(u)||(!fog&&mode==='sandbox')||contacts.has(u.id)
+  return knownUnit(u)||(!fog&&mode==='sandbox')||contacts.has(u.id)
 }
 function detect(){
   if(!game)return;
   refreshEW();
   if(advancedSensors()){
-    let changed=advanceContacts('blue');
-    let redChanged=advanceContacts('red');
-    changed=perspective==='red'?redChanged:changed;
+    let changed=false;
+    for(const side of factionIds()){
+      const updated=advanceContacts(side);
+      if(side===perspective)changed=updated;
+    }
     let next=new Set(Object.entries(book()).filter(([id,t])=>t.live).map(([id])=>id));
     changed=changed||next.size!==contacts.size||[...next].some(id=>!contacts.has(id));
     contacts=next;
@@ -2127,7 +2196,7 @@ function log(message,kind='event'){
   if(!$('battlelog').classList.contains('hidden'))renderLog()
 }
 function renderLog(){
-  let el=$('battlelog'),entries=journal.filter(e=>(e.side||'blue')===perspective);
+  let el=$('battlelog'),entries=journal.filter(e=>(e.side||SCENARIO.playerSide)===perspective);
   el.innerHTML='<div class="sectionLabel">EVENT LOG · '+entries.length+'</div>';
   if(!entries.length){
     let p=document.createElement('p');
@@ -2183,7 +2252,8 @@ function storeGame(){
       cam:{...cam},
       perspective,
       fog,
-      redAI,
+      redAI, // legacy field: master sandbox AI switch
+      relations:{...relations},
       airDifficulty,
       journal:journal.slice(0,100),
       schema:8,
@@ -2221,11 +2291,12 @@ function timeText(){
 }
 function fresh(m){
   let units=templates.map(([id,side,type,name,x,y,rate])=>({id,side,type,name,x,y,rate,tx:null,ty:null}));
+  units=units.filter(u=>factionIds(m).includes(u.side));
   if(m==='academy')units=units.filter(u=>['B01','B03','B05','R01','B07'].includes(u.id));
   return {units,clock:21600,selected:null,lesson:0,lessonFlags:{},cam:{x:W/2,y:H/2,z:1}}
 }
 function valid(v){
-  return v&&Array.isArray(v.units)&&v.units.length&&v.units.every(u=>templateById.has(u.id)&&Number.isFinite(u.x)&&Number.isFinite(u.y)&&Number.isFinite(u.rate))&&Number.isFinite(v.clock)
+  return v&&Array.isArray(v.units)&&v.units.length&&v.units.every(u=>templateById.has(u.id)&&hasFaction(u.side)&&templateById.get(u.id)[1]===u.side&&Number.isFinite(u.x)&&Number.isFinite(u.y)&&Number.isFinite(u.rate))&&Number.isFinite(v.clock)
 }
 function start(m,reset=false,lessonIndex=null,practiceRun=false){
   if(game&&mode&&!reset)storeGame();
@@ -2233,19 +2304,25 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   let s=!reset&&valid(saves[m])?saves[m]:fresh(m);
   if(m==='academy'&&Number.isInteger(lessonIndex))s={...s,lesson:lessonIndex,lessonFlags:{}};
   closeCampaignReport();
-  mode=m;
+  mode=m;activeMode=m;
+  relations=restoreRelations(m==='sandbox'?s.relations:null);
   resetMarkerLayout();
-  game={units:s.units.map(upgrade)};
+  game={units:s.units.filter(u=>activeFaction(u.side)).map(upgrade)};
   ewOverlay=!!s.ewOverlay;
   syncEWButton();
-  for(let t of templates.filter(t=>ewCapable({id:t[0]})&&(m!=='academy'||['B08','R08'].includes(t[0])&&(s.lesson>=22)))){
+  for(let t of templates.filter(t=>activeFaction(t[1])&&ewCapable({id:t[0]})&&(m!=='academy'||['B08','R08'].includes(t[0])&&(s.lesson>=22)))){
     if(!game.units.some(u=>u.id===t[0]))game.units.push(upgrade({id:t[0],side:t[1],type:t[2],name:t[3],x:t[4],y:t[5],rate:t[6],tx:null,ty:null}))
   }
-  for(let t of templates.filter(t=>t[2]==='logistics'&&(m!=='academy'||t[1]==='blue'))){
+  for(let t of templates.filter(t=>activeFaction(t[1])&&t[2]==='logistics'&&(m!=='academy'||t[1]==='blue'))){
     if(!game.units.some(u=>u.id===t[0]))game.units.push(upgrade({id:t[0],side:t[1],type:t[2],name:t[3],x:t[4],y:t[5],rate:t[6],tx:null,ty:null}))
+  }
+  // Existing Sandbox saves gain only missing new-faction formations; destroyed units stay destroyed.
+  if(m==='sandbox')for(const t of templates.filter(t=>FACTIONS[t[1]].sandboxOnly)){
+    if(!game.units.some(u=>u.id===t[0]))game.units.push(upgrade({id:t[0],side:t[1],type:t[2],name:t[3],x:t[4],y:t[5],rate:t[6],tx:null,ty:null}));
   }
   facilities=restoreFacilities(s.supply);
   objectives=restoreObjectives(s.objectives);
+  regions5=makeTerritoryPolys();
   victory=restoreVictory(s.victory);
   syncObjectiveFacilities();
   $('objectiveModal').hidden=true;
@@ -2256,7 +2333,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   $('missionModal').hidden=true;
   clock=s.clock;
   restoreTracks(s.tracks,s.trackSerial);
-  perspective=m==="sandbox"&&s.perspective==="red"?"red":"blue";
+  perspective=m==="sandbox"&&activeFaction(s.perspective)?s.perspective:SCENARIO.playerSide;
   fog=m!=="sandbox"||s.fog!==false;
   redAI=m!=="sandbox"||s.redAI!==false;
   airDifficulty=m==='academy'?'standard':validAirDifficulty(s.airDifficulty);
@@ -2291,17 +2368,19 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.7.6';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.9.2';
   $('unitlist').classList.add('hidden');
-  $('status').textContent=m==='sandbox'?'Select a force. Switch views or disable Red AI in sandbox controls.':'Select a Blue unit to issue orders.';
+  $('status').textContent=m==='sandbox'?'Select a force. Switch faction views or disable faction AI in sandbox controls.':'Select a Blue unit to issue orders.';
   $('battlelog').classList.add('hidden');
   $('sandboxControls').classList.toggle('hidden',m!=='sandbox');
   syncSandbox();
+  renderFactionLegend();
   let corrected=game.units.filter(u=>normalizeTerrain(u));
   if(corrected.some(friendly)){
     log('Terrain update: '+corrected.filter(friendly).length+' formation(s) relocated or invalid orders cancelled.','terrain');
     status('Terrain updated: invalid saved movement corrected.')
   }
+  if(m==='sandbox')revalidateSupplyAccess();
   prepareLesson();
   if(m==='academy'&&Number.isInteger(lessonIndex)&&lesson===3){
     let u=game.units.find(u=>u.id==='B01');
@@ -2379,7 +2458,7 @@ function getUnit(){
   return game?.units.find(u=>u.id===selected)
 }
 function controllable(u){
-  return u&&alive(u)&&friendly(u)&&(faction(u).controller!=='ai'||mode==='sandbox'&&!redAI)
+  return u&&alive(u)&&friendly(u)&&!isAIControlled(u.side)
 }
 function status(s){
   $('status').textContent=s
@@ -2391,12 +2470,12 @@ function renderPanel(){
     renderRoster();
     return
   }
-  if(usingTracks()&&!friendly(u)){
+  if(trackedContact(u)){
     renderTrackPanel(u,trackFor(u),p);
     return
   }
-  let moving=u.tx!==null,own=friendly(u),f=faction(u),can=controllable(u),state=own?stateLabel(u):'Detected';
-  p.innerHTML='<div class="unithead"><div class="uniticon" style="color:'+f.color+'">'+unitGlyph(u)+'</div><div><h3>'+u.name+'</h3><p>'+f.name+' force · '+u.type+' formation</p></div></div>'+unitPurposeHTML(u)+'<div class="stats"><div><small>UNIT ID</small><b>'+u.id+'</b></div><div><small>STATUS</small><b id="unitState">'+state+'</b></div><div><small>GRID</small><b id="gridPos">'+Math.round(u.x/10)+' / '+Math.round(u.y/10)+'</b></div></div>'+ (own?'<div id="readiness" class="readiness">'+meter('Strength',u.hp)+meter('Ammo',u.ammo)+meter('Fuel',u.fuel)+meter('Morale',u.morale)+'</div><div class="rangeNote">Terrain: <span id="terrainName">'+terrainName(u)+'</span> · Sensor '+Math.round(sensor(u))+' · Engagement '+range(u)+' grid units</div><div class="roe"><label for="roe">Rules of engagement</label><select id="roe" '+(!can?'disabled':'')+'><option value="hold">Hold fire</option><option value="defensive">Defensive only</option><option value="free">Weapons free</option></select></div>':'<p class="rangeNote">Tracked contact · readiness and orders unknown.</p>')+'<div class="orders"><button id="move" class="primary" '+(!can?'disabled':'')+'>'+ (ordering?'Cancel order':'Move order')+'</button><button id="hold" '+(!can||(!moving&&!activeMission(u)&&!u.supplyOrder&&!u.convoyOrder&&!u.recoveryOrder)?'disabled':'')+'>Hold</button><button id="focus">Locate</button></div>';
+  let moving=u.tx!==null,own=friendly(u),f=faction(u),can=controllable(u),state=own?stateLabel(u):knownUnit(u)?'Allied':'Detected';
+  p.innerHTML='<div class="unithead"><div class="uniticon" style="color:'+f.color+'">'+unitGlyph(u)+'</div><div><h3>'+u.name+'</h3><p>'+f.name+' force · '+u.type+' formation</p></div></div>'+unitPurposeHTML(u)+'<div class="stats"><div><small>UNIT ID</small><b>'+u.id+'</b></div><div><small>STATUS</small><b id="unitState">'+state+'</b></div><div><small>GRID</small><b id="gridPos">'+Math.round(u.x/10)+' / '+Math.round(u.y/10)+'</b></div></div>'+ (own?'<div id="readiness" class="readiness">'+meter('Strength',u.hp)+meter('Ammo',u.ammo)+meter('Fuel',u.fuel)+meter('Morale',u.morale)+'</div><div class="rangeNote">Terrain: <span id="terrainName">'+terrainName(u)+'</span> · Sensor '+Math.round(sensor(u))+' · Engagement '+range(u)+' grid units</div><div class="roe"><label for="roe">Rules of engagement</label><select id="roe" '+(!can?'disabled':'')+'><option value="hold">Hold fire</option><option value="defensive">Defensive only</option><option value="free">Weapons free</option></select></div>':(knownUnit(u)?'<p class="rangeNote">Allied formation · shared position and intelligence. No command authority.</p>':'<p class="rangeNote">Detected contact · readiness and orders unknown.</p>'))+'<div class="orders"><button id="move" class="primary" '+(!can?'disabled':'')+'>'+ (ordering?'Cancel order':'Move order')+'</button><button id="hold" '+(!can||(!moving&&!activeMission(u)&&!u.supplyOrder&&!u.convoyOrder&&!u.recoveryOrder)?'disabled':'')+'>Hold</button><button id="focus">Locate</button></div>';
   if(own){
     if(mode!=='academy'&&u.type==='air'&&!ewCapable(u))appendAirCombatReport(u,p);
     appendSensorControls(u,p);
@@ -2463,10 +2542,10 @@ function renderRoster(){
   if(!game||$('unitlist').classList.contains('hidden'))return;
   let shown=game.units.filter(viewable);
   $('unitlist').innerHTML='<div class="sectionLabel">FORCE ROSTER · '+shown.length+'</div>'+shown.map(u=>{
-    const contact=usingTracks()&&!friendly(u),t=contact?trackFor(u):null,stage=t?trackStage(t):null;
+    const contact=trackedContact(u),t=contact?trackFor(u):null,stage=t?trackStage(t):null;
     const known=!contact||stage==='Confirmed';
     const name=contact?trackTitle(t):u.name;
-    const detail=contact?trackLabel(t)+(t.live?'':' · Last known')+(known?' · '+unitRole(u).label:''):u.id+' · '+unitRole(u).label+(!alive(u)?' · Lost':'');
+    const detail=contact?trackLabel(t)+(t.live?'':' · Last known')+(known?' · '+unitRole(u).label:''):u.id+' · '+unitRole(u).label+(!friendly(u)&&knownUnit(u)?' · Allied':'')+(!alive(u)?' · Lost':'');
     const glyph=stage==='Unknown'?'?':unitGlyph(contact?contactGlyphUnit(u,t):u);
     return '<button data-unit="'+u.id+'" class="'+(u.id===selected?'selected ':'')+(!contact&&!alive(u)?'destroyed':'')+'"><b class="'+(contact?'contactGlyph':'')+'" style="'+(contact?'':'color:'+faction(u).color)+'">'+glyph+'</b><div class="rosterIdentity"><strong>'+name+'</strong><small>'+detail+'</small></div></button>'
   }).join('');
@@ -2484,16 +2563,18 @@ function renderRoster(){
   })
 }
 function syncSandbox(){
-  $('aiToggle').textContent='Red AI: '+(redAI?'On':'Off');
+  $('aiToggle').textContent=aiLabel()+': '+(redAI?'On':'Off');
   $('viewToggle').textContent='View: '+FACTIONS[perspective].name;
   $('fogToggle').textContent='Fog: '+(fog?'On':'Off');
-  syncAirDifficulty()
+  syncAirDifficulty();
+  syncRelationsUI()
 }
 $('aiToggle').onclick=()=>{
   if(mode!=='sandbox')return;
   redAI=!redAI;
-  missions=missions.filter(m=>m.side!=='red');
-  for(let u of game.units.filter(u=>u.side==='red')){
+  const aiSides=factionIds().filter(id=>FACTIONS[id].controller==='ai');
+  missions=missions.filter(m=>!aiSides.includes(m.side));
+  for(let u of game.units.filter(u=>aiSides.includes(u.side))){
     cancelSupply(u);
     clearRoute(u);
     u.manual=false
@@ -2505,7 +2586,8 @@ $('aiToggle').onclick=()=>{
 $('viewToggle').onclick=()=>{
   if(mode!=='sandbox')return;
   draft=null;
-  perspective=perspective==='blue'?'red':'blue';
+  const ids=factionIds();
+  perspective=ids[(ids.indexOf(perspective)+1)%ids.length];
   contacts=new Set();
   selected=null;
   ordering=false;
@@ -2515,6 +2597,31 @@ $('viewToggle').onclick=()=>{
   renderPanel();
   dirty=true;
   storeGame()
+};
+// A minimal Sandbox-only relationship editor for validating the simulation foundation.
+function syncRelationsUI(){
+  const other=$('relationFaction'),value=$('relationValue');
+  const ids=factionIds().filter(id=>id!==perspective),previous=other.value;
+  other.replaceChildren();
+  for(const id of ids){
+    const op=document.createElement('option');op.value=id;op.textContent=FACTIONS[id].name;other.append(op);
+  }
+  other.value=ids.includes(previous)?previous:ids[0]||'';
+  value.value=relationBetween(perspective,other.value);
+  other.disabled=value.disabled=!ids.length;
+  $('relationLabel').textContent=FACTIONS[perspective].name+' relationship with';
+}
+$('relationFaction').onchange=()=>{$('relationValue').value=relationBetween(perspective,$('relationFaction').value)};
+$('relationValue').onchange=()=>{
+  if(mode!=='sandbox')return;
+  const other=$('relationFaction').value,value=$('relationValue').value;
+  if(!setRelation(perspective,other,value))return;
+  // Reset capture pressure immediately without advancing simulation time.
+  updateCapturePressure(0);updateObjectiveScore();
+  revalidateSupplyAccess();
+  detect();renderPanel();dirty=true;
+  log(FACTIONS[perspective].name+' / '+FACTIONS[other].name+' relationship: '+value,'relation');
+  storeGame();
 };
 $('fogToggle').onclick=()=>{
   if(mode!=='sandbox')return;
@@ -2743,8 +2850,8 @@ function prepareLesson(){
       facilities=restoreFacilities();
       objectives=restoreObjectives();
       syncObjectiveFacilities();
-      trackBooks={blue:{},red:{}};
-      trackSerial={blue:0,red:0};
+      trackBooks=factionMap(()=>({}));
+      trackSerial=factionMap(()=>0);
       contacts=new Set();
       for(let u of game.units){
         cancelSupply(u);
@@ -3142,7 +3249,7 @@ function path(poly){
 }
 function land(poly,side){
   path(poly);
-  ctx.fillStyle=side==='blue'?'#42594c':side==='red'?'#5d594d':'#596153';
+  ctx.fillStyle=FACTIONS[side]?.landColor||'#596153';
   ctx.fill();
   ctx.strokeStyle='#81917e';
   ctx.lineWidth=2;
@@ -3193,8 +3300,8 @@ function paintTerrain(){
     ctx.stroke()
   }
   ctx.globalAlpha=1;
-  land(west,'blue');
-  land(east,'red');
+  land(west,SCENARIO.landOwners[0]);
+  land(east,SCENARIO.landOwners[1]);
   islands.forEach(p=>land(p));
   drawTerritory();
   ctx.strokeStyle='#9ba38a';
@@ -3251,7 +3358,7 @@ function paintTerrain(){
   ctx.restore();
 }
 function drawBackground(){
-  let key=[cam.x,cam.y,cam.z,width,height,dpr,territoryVisible,...(game?objectives.map(o=>o.owner+o.contested+!!o.pressure):[])].join('|');
+  let key=[activeMode,cam.x,cam.y,cam.z,width,height,dpr,territoryVisible,...(game?objectives.map(o=>o.owner+o.contested+!!o.pressure):[])].join('|');
   if(key!==terrainKey){
     terrainCache.width=canvas.width;
     terrainCache.height=canvas.height;
@@ -3274,7 +3381,7 @@ function resetMarkerLayout(){markerPos.clear();markerOffsets.clear();markerSettl
 function spreadMarkers(list){
   const scope=String(mode)+'|'+perspective;
   if(scope!==markerScope){resetMarkerLayout();markerScope=scope}
-  let m=list.filter(u=>friendly(u)&&alive(u)).sort((a,b)=>a.id.localeCompare(b.id)).map(u=>({u,p:screen(u.x,u.y)}));
+  let m=list.filter(u=>knownUnit(u)&&alive(u)).sort((a,b)=>a.id.localeCompare(b.id)).map(u=>({u,p:screen(u.x,u.y)}));
   for(let k=0;k<30;k++)for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){
     let a=m[i].p,b=m[j].p,dx=b[0]-a[0],dy=b[1]-a[1],ox=36-Math.abs(dx),oy=46-Math.abs(dy);
     if(ox<=0||oy<=0)continue;
@@ -3308,6 +3415,14 @@ function spreadMarkers(list){
   markerOffsets=nextOffsets;
   markerPos=nextPos
 }
+function renderFactionLegend(){
+  const el=$('factionLegend');el.replaceChildren();
+  const symbols={rect:'■',diamond:'◆',circle:'●',triangle:'▲'};
+  for(const id of factionIds()){
+    const entry=document.createElement('span'),f=FACTIONS[id];
+    entry.style.color=f.color;entry.textContent=(symbols[f.shape]||'◆')+' '+f.name.toUpperCase();el.append(entry);
+  }
+}
 function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle='#112a34';
@@ -3327,7 +3442,8 @@ function draw(){
   label('E A S T E R N  D I R E C T O R A T E',1285,85,'#d1c5ac',Math.min(12,Math.max(8,sc*15)),.75);
   label('V E S P E R  S T R A I T',770,595,'#9bc1c7',Math.min(13,Math.max(8,sc*17)),.75);
   if(cam.z>1.3||width>650)for(let b of bridges)label(b.name,(b.a[0]+b.b[0])/2,(b.a[1]+b.b[1])/2-16/sc,'#e8d8b3',10);
-  for(let [name,x,y,type]of places){
+  for(let [name,x,y,type,side]of places){
+    if(side&&!activeFaction(side))continue;
     let [sx,sy]=screen(x,y);
     ctx.strokeStyle='#dbdfcc';
     ctx.fillStyle='#bac5ae';
@@ -3350,7 +3466,7 @@ function draw(){
     }
     if(cam.z>1.15||width>650)label(name,x,y+16/sc,'#d6deca',10)
   }
-  let units=game?game.units.filter(u=>visible(u)&&(!usingTracks()||friendly(u))):fresh('campaign').units.map(upgrade).filter(u=>u.side==='blue');
+  let units=game?game.units.filter(u=>visible(u)&&(!usingTracks()||knownUnit(u))):fresh('campaign').units.map(upgrade).filter(u=>u.side===SCENARIO.playerSide);
   let focus=getUnit();
   drawMissionAreas(sc);
   drawObjectiveMarkers(sc);
@@ -3398,7 +3514,7 @@ function draw(){
       ctx.stroke()
     }
     if(!alive(u)){
-      if(friendly(u)){
+      if(knownUnit(u)){
         ctx.strokeStyle='#9ba5a5';
         ctx.lineWidth=2;
         ctx.beginPath();
@@ -3438,6 +3554,10 @@ function draw(){
     ctx.beginPath();
     if(faction(u).shape==='rect'){
       ctx.rect(x-15,y-10,30,20)
+    }else if(faction(u).shape==='circle'){
+      ctx.arc(x,y,13,0,Math.PI*2)
+    }else if(faction(u).shape==='triangle'){
+      ctx.moveTo(x,y-14);ctx.lineTo(x+16,y+11);ctx.lineTo(x-16,y+11);ctx.closePath()
     }else{
       ctx.moveTo(x,y-14);
       ctx.lineTo(x+17,y);
@@ -3459,7 +3579,7 @@ function draw(){
       ctx.fillRect(x-14,y-19,28*u.hp/100,3)
     }
   }
-  if(game&&usingTracks())for(let u of game.units.filter(v=>!friendly(v)&&trackFor(v)))drawTrack(u,trackFor(u));
+  if(game&&usingTracks())for(let u of game.units.filter(v=>trackedContact(v)))drawTrack(u,trackFor(u));
   ctx.fillStyle='#b7c8c9';
   ctx.font='10px system-ui';
   ctx.textAlign='right';
@@ -3482,7 +3602,7 @@ function aiOrder(u,x,y){
   return orderRoute(u,...p)
 }
 function aiStep(u){
-  if(mode==='academy'||faction(u).controller!=='ai'||(mode==='sandbox'&&!redAI)||!alive(u)||u.fuel<=0||activeMission(u)||u.supplyOrder||u.type==='logistics')return;
+  if(!isAIControlled(u.side)||!alive(u)||u.fuel<=0||activeMission(u)||u.supplyOrder||u.type==='logistics')return;
   let threats=game.units.filter(v=>sees(u,v)).sort((a,b)=>dist(u,a)-dist(u,b)),t=threats[0],home=templateById.get(u.id);
   if(!home)return;
   if(u.hp<28||u.ammo<8||u.morale<25){
@@ -3504,14 +3624,14 @@ function aiStep(u){
     return
   }
   if(u.tx!==null)return;
-  let patrols=domain(u)==='land'?[[home[4]-70,home[5]-50],[home[4]+35,home[5]+45]]:domain(u)==='air'?[[810,275],[980,510],[1180,270]]:[[870,620],[920,760],[1040,650]];
+  let patrols=faction(u).strategy?.patrols?.[domain(u)]||[[home[4]-70,home[5]-50],[home[4]+35,home[5]+45]];
   let point=patrols[u.patrol++%patrols.length];
   aiOrder(u,...point)
 }
 // Abstract aircraft decisions use the same game stats for either faction.
 // Mission and ROE constraints are evaluated before target preference.
 function airDifficultyApplies(u){
-  return mode!=='academy'&&faction(u).controller==='ai'&&(mode!=='sandbox'||redAI)
+  return isAIControlled(u.side)
 }
 function airCombatBlocked(u){
   if(mode==='academy'||u.type!=='air')return '';
@@ -3616,9 +3736,9 @@ function combatStep(sim){
 // ==== 11-aircraft.js ====
 // Air fuel: burns whenever airborne; forced return at bingo; loss when dry.
 const BINGO_RESERVE=15;
-const parked=u=>u.tx===null&&facilities.some(f=>f.side===u.side&&f.kind==='airfield'&&Math.hypot(u.x-f.x,u.y-f.y)<=15);
+const parked=u=>u.tx===null&&facilities.some(f=>compatible(u,f)&&f.kind==='airfield'&&Math.hypot(u.x-f.x,u.y-f.y)<=15);
 function hasFriendlyAirfield(u){
-  return facilities.some(f=>f.kind==='airfield'&&f.side===u.side)
+  return facilities.some(f=>f.kind==='airfield'&&compatible(u,f))
 }
 function bingoFuel(u){
   if(!hasFriendlyAirfield(u))return Infinity;
@@ -3727,7 +3847,7 @@ function frame(now){
     if(mode==='academy')refreshCoach();
     timeText();
     let u=getUnit();
-    if(u&&usingTracks()&&!friendly(u)){
+    if(u&&trackedContact(u)){
       let t=trackFor(u);
       if(t&&$('contactGrid')){
         setTextIfChanged($('contactGrid'),Math.round(t.x/10)+' / '+Math.round(t.y/10));
@@ -3789,7 +3909,7 @@ const MISSION_TYPES={
 };
 let missions=[],draft=null,missionSerial=0;
 function cleanMissions(raw){
-  return (Array.isArray(raw)?raw:[]).filter(m=>m&&MISSION_TYPES[m.type]&&FACTIONS[m.side]&&Number.isFinite(m.x)&&Number.isFinite(m.y)&&Array.isArray(m.units)).map(m=>({
+  return (Array.isArray(raw)?raw:[]).filter(m=>m&&MISSION_TYPES[m.type]&&hasFaction(m.side)&&Number.isFinite(m.x)&&Number.isFinite(m.y)&&Array.isArray(m.units)).map(m=>({
     ...m,
     x:clamp(m.x,0,W),
     y:clamp(m.y,0,H),
@@ -3912,11 +4032,11 @@ function syncAirDifficulty(){
   let controls=$('difficultyControls'),select=$('airDifficulty');
   controls.hidden=mode==='academy'||!mode;
   select.value=airDifficulty;
-  select.disabled=mode==='sandbox'&&!redAI;
-  $('difficultyDetail').textContent=select.disabled?'Red AI is disabled.':AIR_DIFFICULTIES[airDifficulty]+' Base aircraft stats are equal.'
+  select.disabled=mode==='sandbox'&&!aiEnabled();
+  $('difficultyDetail').textContent=select.disabled?aiLabel()+' is disabled.':AIR_DIFFICULTIES[airDifficulty]+' Base aircraft stats are equal.'
 }
 function splitLegacyAirMissions(){
-  for(let m of [...missions].filter(m=>m.ai&&m.type==='joint')){
+  for(let m of [...missions].filter(m=>m.ai&&isAIControlled(m.side)&&m.type==='joint')){
     for(let u of game.units.filter(u=>u.type==='air'&&m.units.includes(u.id))){
       detachUnit(u,!u.supplyOrder);
     }
@@ -3929,7 +4049,7 @@ function reviewDelay(type){
 }
 function changeAirDifficulty(value){
   let next=validAirDifficulty(value);
-  if(next===airDifficulty||mode==='academy'||mode==='sandbox'&&!redAI)return;
+  if(next===airDifficulty||!aiEnabled())return;
   airDifficulty=next;
   // Only AI assignments are rebuilt. An active return keeps its existing route.
   if(next!=='veteran')splitLegacyAirMissions();
@@ -3990,15 +4110,15 @@ function reconcileAirAssignments(side){
       // Merge ready separate groups without losing units still on return orders.
       attachAIUnits('joint',side,[...land,...flight],joint.x,joint.y);
     }else if(land.length&&flight.length){
-      let home=missions.find(m=>m.side===side&&m.ai&&m.type==='secure'&&aiMembers(m,'ground').length)||{x:1220,y:392};
+      let home=missions.find(m=>m.side===side&&m.ai&&m.type==='secure'&&aiMembers(m,'ground').length)||{x:factionAnchor(side,'joint')[0],y:factionAnchor(side,'joint')[1]};
       attachAIUnits('joint',side,[...land,...flight],home.x,home.y);
     }else{
-      attachAIUnits('secure',side,freeLand,1220,392);
-      attachAIUnits('cap',side,freeAir,1050,390);
+      attachAIUnits('secure',side,freeLand,...factionAnchor(side,'secure'));
+      attachAIUnits('cap',side,freeAir,...factionAnchor(side,'cap'));
     }
     return
   }
-  attachAIUnits('secure',side,freeLand,1220,392);
+  attachAIUnits('secure',side,freeLand,...factionAnchor(side,'secure'));
   // Standard always reserves an operational patrol. A lone surviving or
   // recovered aircraft defaults to CAP. Relaxed assigns all available flights to CAP.
   let strike=null;
@@ -4009,18 +4129,18 @@ function reconcileAirAssignments(side){
     let wanted=u===strike?'cas':'cap',m=activeMission(u);
     if(m&&m.type!==wanted)detachUnit(u)
   }
-  attachAIUnits('cap',side,flight.filter(u=>u!==strike),1050,390);
-  if(strike)attachAIUnits('cas',side,[strike],1050,390);
+  attachAIUnits('cap',side,flight.filter(u=>u!==strike),...factionAnchor(side,'cap'));
+  if(strike)attachAIUnits('cas',side,[strike],...factionAnchor(side,'cas'));
 }
 function planEnemyMissions(){
-  if(mode==='academy'||mode==='sandbox'&&!redAI)return;
-  for(let [side,f] of Object.entries(FACTIONS)){
-    if(f.controller!=='ai')continue;
+  if(!aiEnabled())return;
+  for(const side of factionIds()){
+    if(!isAIControlled(side))continue;
     reconcileAirAssignments(side);
     for(let m of missions.filter(m=>m.side===side&&m.ai)){
       if((m.nextReview||0)>clock)continue;
       m.nextReview=clock+reviewDelay(m.type);
-      let own=game.units.filter(u=>u.side===side&&alive(u)),known=game.units.filter(t=>own.some(u=>sees(u,t)));
+      let own=game.units.filter(u=>u.side===side&&alive(u)),observers=game.units.filter(u=>sharesIntel(side,u.side)&&alive(u)),known=game.units.filter(t=>hostileSides(side,t.side)&&observers.some(u=>sees(u,t)));
       let eligible=known.filter(t=>m.type==='cap'?t.type==='air':m.type==='sea'?t.type==='naval':['cas','joint','secure'].includes(m.type)?t.type==='ground':true);
       let t=eligible.sort((a,b)=>dist(a,m)-dist(b,m))[0];
       if(!t&&m.units.some(id=>game.units.some(u=>u.id===id&&u.type==='ground'&&alive(u)))){
@@ -4048,7 +4168,7 @@ function planEnemyMissions(){
       }
     }
     let sea=game.units.filter(u=>u.side===side&&u.type==='naval'&&aiAssignmentReady(u)&&!activeMission(u));
-    if(sea.length)addMission('sea',side,sea,890,650,true)
+    if(sea.length)addMission('sea',side,sea,...factionAnchor(side,'sea'),true)
   }
 }
 function drawMissionAreas(sc){
@@ -4235,11 +4355,14 @@ const SUPPLY_SITES=[
   {id:'BP',side:'blue',kind:'port',name:'Port Kestrel',x:354,y:508,capacity:360},
   {id:'RD',side:'red',kind:'depot',name:'Eastmere Depot',x:1300,y:176,capacity:600},
   {id:'RA',side:'red',kind:'airfield',name:'Raven Airfield',x:1152,y:260,capacity:360},
-  {id:'RP',side:'red',kind:'port',name:'Ironport',x:1100,y:630,capacity:360}
+  {id:'RP',side:'red',kind:'port',name:'Ironport',x:1100,y:630,capacity:360},
+  {id:'GD',side:'green',kind:'depot',name:'Greenhaven Depot',x:75,y:510,capacity:600},
+  {id:'GA',side:'green',kind:'airfield',name:'Juniper Airfield',x:170,y:540,capacity:360},
+  {id:'GP',side:'green',kind:'port',name:'Greenwater Port',x:275,y:600,capacity:360}
 ];
 let facilities=restoreFacilities();
 function restoreFacilities(saved){
-  return SUPPLY_SITES.map(f=>{
+  return SUPPLY_SITES.filter(f=>activeFaction(f.side)).map(f=>{
     let old=Array.isArray(saved)?saved.find(v=>v.id===f.id):null;
     return {...f,stock:clamp(old&&Number.isFinite(old.stock)?old.stock:f.capacity*.8,0,f.capacity),
       requestedAt:Number.isFinite(old?.requestedAt)?old.requestedAt:null,autoReplenish:!!old?.autoReplenish}
@@ -4249,7 +4372,7 @@ function sitePoint(f,d){
   return nearestLegal(d,f.x,f.y)
 }
 function compatible(u,f){
-  return f.side===u.side&&(u.type==='air'?f.kind==='airfield':u.type==='naval'?f.kind==='port':true)
+  return canUseFacilities(u.side,f.side)&&(u.type==='air'?f.kind==='airfield':u.type==='naval'?f.kind==='port':true)
 }
 function cancelSupply(u,clear=true){
   u.supplyOrder=null;
@@ -4259,6 +4382,20 @@ function cancelSupply(u,clear=true){
   u.holdSupply=false;
   if(clear)clearRoute(u)
 }
+function revalidateSupplyAccess(){
+  if(!game)return;
+  for(const u of game.units){
+    const o=u.supplyOrder,c=u.convoyOrder,r=u.recoveryOrder;
+    const depot=id=>facilities.some(f=>f.id===id&&f.kind==='depot'&&canUseFacilities(u.side,f.side));
+    if(o&&!facilities.some(f=>f.id===o.site&&compatible(u,f))){
+      cancelSupply(u);u.nextMission=0;supplyLog(u,'resupply cancelled · installation access lost')
+    }else if(c&&(!deliveryPoint(c.destination,u.side)||(c.depot&&!depot(c.depot))||(!c.depot&&!facilities.some(f=>f.kind==='depot'&&canUseFacilities(u.side,f.side))))){
+      cancelSupply(u);supplyLog(u,'delivery cancelled · installation access lost')
+    }else if(r&&!depot(r.depot)){
+      cancelSupply(u);supplyLog(u,'recovery cancelled · depot access lost')
+    }
+  }
+}
 function supplyStatus(u){
   if(u.type==='air'&&alive(u)&&!hasFriendlyAirfield(u))return '⚠ No friendly airfield · return unavailable';
   if(u.type==='logistics'){
@@ -4266,7 +4403,7 @@ function supplyStatus(u){
     let o=u.convoyOrder;
     if(!alive(u))return 'Convoy lost';
     if(u.recoveryOrder){
-      let depot=facilities.find(d=>d.id===u.recoveryOrder.depot&&d.side===u.side);
+      let depot=facilities.find(d=>d.id===u.recoveryOrder.depot&&canUseFacilities(u.side,d.side));
       return 'Recovery tow · '+(depot?.name||'depot unavailable')+' · '+Math.round(u.cargo||0)+' pts retained'
     }
     if(u.fuel<=0)return 'Out of fuel · stranded · Recover convoy in Supply';
@@ -4370,7 +4507,7 @@ function supplyComplete(u){
   if(u.id===selected)renderPanel()
 }
 function deliveryPoint(id,side){
-  let f=facilities.find(f=>f.id===id&&f.side===side&&f.kind!=='depot');
+  let f=facilities.find(f=>f.id===id&&canUseFacilities(side,f.side)&&f.kind!=='depot');
   if(f)return f;
   let t=game?.units.find(v=>v.id===id&&v.side===side&&v.type==='ground'&&alive(v));
   return t?{id:t.id,name:t.name,x:t.x,y:t.y,field:t}:null
@@ -4382,9 +4519,9 @@ const sideConvoys=side=>game.units.filter(u=>u.side===side&&u.type==='logistics'
 // its own depot is different: it can refuel there from real stock.
 function loadingAtDepot(c){
   let o=c.convoyOrder;
-  return o?.phase==='load'&&facilities.some(d=>d.side===c.side&&d.kind==='depot'&&(!o.depot||o.depot===d.id)&&dist(c,d)<=15)
+  return o?.phase==='load'&&facilities.some(d=>canUseFacilities(c.side,d.side)&&d.kind==='depot'&&(!o.depot||o.depot===d.id)&&dist(c,d)<=15)
 }
-const deliveryInProgress=f=>sideConvoys(f.side).find(c=>c.convoyOrder?.destination===f.id&&c.convoyOrder.phase!=='wait'&&!c.recoveryOrder&&(c.fuel>0||loadingAtDepot(c)));
+const deliveryInProgress=f=>game.units.filter(c=>c.type==='logistics'&&alive(c)&&canUseFacilities(c.side,f.side)).find(c=>c.convoyOrder?.destination===f.id&&c.convoyOrder.phase!=='wait'&&!c.recoveryOrder&&(c.fuel>0||loadingAtDepot(c)));
 const CONVOY_RETRY=30,RECOVERY_COST=40,RECOVERY_FUEL=20,RECOVERY_SPEED=.5;
 function requeueStranded(c){
   let f=facilities.find(f=>f.id===c.convoyOrder?.destination&&f.side===c.side&&f.kind!=='depot');
@@ -4398,7 +4535,7 @@ function requeueStranded(c){
 // Abstract paid depot recovery. The original convoy is towed along a legal
 // route, remains vulnerable, and keeps its existing cargo and damage.
 function recoveryDepot(c){
-  for(let f of facilities.filter(f=>f.side===c.side&&f.kind==='depot'&&f.stock>=RECOVERY_COST).sort((a,b)=>dist(c,a)-dist(c,b))){
+  for(let f of facilities.filter(f=>canUseFacilities(c.side,f.side)&&f.kind==='depot'&&f.stock>=RECOVERY_COST).sort((a,b)=>dist(c,a)-dist(c,b))){
     let p=sitePoint(f,'land'),path=p&&routeFor('land',[c.x,c.y],p);
     if(path)return {f,p,path}
   }
@@ -4421,7 +4558,7 @@ function requestConvoyRecovery(c){
   return true
 }
 function recoveryTick(c){
-  let f=facilities.find(f=>f.id===c.recoveryOrder.depot&&f.side===c.side&&f.kind==='depot');
+  let f=facilities.find(f=>f.id===c.recoveryOrder.depot&&canUseFacilities(c.side,f.side)&&f.kind==='depot');
   if(!f){
     cancelSupply(c);
     supplyLog(c,'recovery cancelled · depot lost');
@@ -4446,7 +4583,7 @@ function recoveryTick(c){
 function convoyDepot(u,dest){
   let q=sitePoint(dest,'land');
   if(!q)return null;
-  for(let depot of facilities.filter(f=>f.side===u.side&&f.kind==='depot').sort((a,b)=>dist(u,a)-dist(u,b))){
+  for(let depot of facilities.filter(f=>canUseFacilities(u.side,f.side)&&f.kind==='depot').sort((a,b)=>dist(u,a)-dist(u,b))){
     let p=sitePoint(depot,'land');
     if(p&&routeFor('land',[u.x,u.y],p)&&routeFor('land',p,q))return depot
   }
@@ -4463,10 +4600,10 @@ function orderConvoy(u,id,repeat){
   if(!depot)return false;
   let p=sitePoint(dest,'land'),loaded=u.cargo>20&&routeFor('land',[u.x,u.y],p);
   cancelSupply(u);
-  u.convoyOrder={destination:id,depot:depot.id,repeat:!!repeat&&!dest.field,phase:loaded?'deliver':'load'};
+  u.convoyOrder={destination:id,depot:depot.id,repeat:!!repeat&&!dest.field&&dest.side===u.side,phase:loaded?'deliver':'load'};
   if(!dest.field){
     dest.requestedAt=null;
-    if(repeat)dest.autoReplenish=true
+    if(repeat&&dest.side===u.side)dest.autoReplenish=true
   }
   supplyLog(u,'delivery assigned to '+dest.name+' from '+depot.name);
   return true
@@ -4486,7 +4623,7 @@ function dispatchDeliveries(side){
 function requestDelivery(f){
   if(f.side!==perspective||f.kind==='depot'||f.stock>=f.capacity-.1)return false;
   if(!sideConvoys(f.side).some(controllable))return false;
-  if(!facilities.some(d=>d.side===f.side&&d.kind==='depot'))return false;
+  if(!facilities.some(d=>canUseFacilities(f.side,d.side)&&d.kind==='depot'))return false;
   if(deliveryInProgress(f))return false;
   f.requestedAt??=clock;
   for(let c of sideConvoys(f.side))if(!c.convoyOrder&&!c.recoveryOrder)c.supplyWait=0;
@@ -4507,7 +4644,7 @@ function durationText(seconds){
 }
 function convoyETA(c,dest){
   if(!alive(c)||c.fuel<=0)return 'No ETA · convoy unavailable';
-  let o=c.convoyOrder,depot=facilities.find(f=>f.id===o?.depot&&f.side===c.side)||convoyDepot(c,dest);
+  let o=c.convoyOrder,depot=facilities.find(f=>f.id===o?.depot&&canUseFacilities(c.side,f.side))||convoyDepot(c,dest);
   let q=sitePoint(dest,'land'),p=depot&&sitePoint(depot,'land'),a=[c.x,c.y];
   if(!p||!q)return 'No reachable supply depot';
   let travel=(a,b)=>{
@@ -4531,7 +4668,7 @@ function facilityDeliveryStatus(f){
     let o=incoming.convoyOrder;
     return (o.phase==='load'?'Loading / returning for shipment':'Incoming shipment · '+Math.round(incoming.cargo)+' pts')+' · '+convoyETA(incoming,f)
   }
-  let convoys=sideConvoys(f.side),convoy=convoys.find(c=>c.fuel>0&&!c.recoveryOrder&&!c.convoyOrder&&c.tx===null)||convoys.find(c=>c.fuel>0&&!c.recoveryOrder),depot=facilities.find(d=>d.side===f.side&&d.kind==='depot');
+  let convoys=sideConvoys(f.side),convoy=convoys.find(c=>c.fuel>0&&!c.recoveryOrder&&!c.convoyOrder&&c.tx===null)||convoys.find(c=>c.fuel>0&&!c.recoveryOrder),depot=facilities.find(d=>canUseFacilities(f.side,d.side)&&d.kind==='depot');
   if(f.stock>=f.capacity-.1)return 'Stock full';
   if(!depot)return 'No friendly depot · deliveries unavailable';
   if(!convoy){
@@ -4548,7 +4685,7 @@ function convoyTick(u,dt){
   if(u.recoveryOrder){recoveryTick(u);return}
   let o=u.convoyOrder;
   if(o?.phase==='wait'){releaseRepeat(u);o=null}
-  let auto=faction(u).controller==='ai'&&mode!=='academy'&&(mode!=='sandbox'||redAI);
+  let auto=isAIControlled(u.side);
   // A loading convoy already at its depot can service itself. Any other
   // stranded convoy releases the job so the installation can be served again.
   if(u.fuel<=0&&!loadingAtDepot(u)){
@@ -4556,7 +4693,7 @@ function convoyTick(u,dt){
     if(auto&&(u.supplyWait||0)<=clock&&!requestConvoyRecovery(u))u.supplyWait=clock+CONVOY_RETRY;
     return
   }
-  let depot=facilities.find(f=>f.side===u.side&&f.kind==='depot'&&(o?.depot?f.id===o.depot:true));
+  let depot=facilities.find(f=>canUseFacilities(u.side,f.side)&&f.kind==='depot'&&(o?.depot?f.id===o.depot:true));
   if(!depot){
     if(o)cancelSupply(u);
     return
@@ -4569,7 +4706,7 @@ function convoyTick(u,dt){
     o=u.convoyOrder
   }
   if(!o)return;
-  depot=facilities.find(f=>f.id===o.depot&&f.side===u.side)||depot;
+  depot=facilities.find(f=>f.id===o.depot&&canUseFacilities(u.side,f.side))||depot;
   o.depot=depot.id;
   let dest=deliveryPoint(o.destination,u.side);
   if(!dest){
@@ -4666,17 +4803,17 @@ function supplyStep(dt){
     if(u.fuel>=99.5&&u.ammo>=99.5&&u.hp>=99.5&&u.morale>=99.5)supplyComplete(u)
   }
   // Academy keeps its scripted exercise; player requests dispatch directly.
-  if(mode!=='academy')for(let side of Object.keys(FACTIONS)){
-    if(FACTIONS[side].controller!=='ai'||mode==='sandbox'&&!redAI)dispatchDeliveries(side)
+  if(mode!=='academy')for(let side of factionIds()){
+    if(!isAIControlled(side))dispatchDeliveries(side)
   }
 }
 function drawSupplySites(){
   if(!game)return;
-  for(let f of facilities.filter(f=>f.side===perspective)){
+  for(let f of facilities.filter(f=>canUseFacilities(perspective,f.side))){
     let [x,y]=screen(f.x,f.y);
     ctx.save();
     ctx.fillStyle='#312d22';
-    ctx.strokeStyle='#eacb87';
+    ctx.strokeStyle=f.side===perspective?'#eacb87':FACTIONS[f.side].color;
     ctx.lineWidth=1.6;
     ctx.fillRect(x+8,y-13,14,14);
     ctx.strokeRect(x+8,y-13,14,14);
@@ -4759,18 +4896,18 @@ function refreshSupply(){
   help.className='shipmentStatus';
   help.textContent='Request delivery: send a convoy from a depot to refill stock. One convoy carries 180 points; other requests wait in the queue. Auto deliveries are optional.';
   list.append(head,help);
-  for(let f of facilities.filter(f=>f.side===perspective)){
+  for(let f of facilities.filter(f=>canUseFacilities(perspective,f.side))){
     let tile=document.createElement('div');
     tile.className='supplyTile';
     tile.dataset.guide='facility-'+f.id;
     let t=document.createElement('strong');
-    t.textContent=f.name+' · '+Math.round(f.stock)+' / '+f.capacity+' pts';
+    t.textContent=f.name+(f.side!==perspective?' · '+FACTIONS[f.side].name+' ally':'')+' · '+Math.round(f.stock)+' / '+f.capacity+' pts';
     let bar=document.createElement('div');
     bar.innerHTML=meter('Stock',100*f.stock/f.capacity);
     let d=document.createElement('small');
     d.textContent=f.kind==='depot'?'Source depot · regenerates 39 points per simulation minute, up to capacity':f.kind==='airfield'?'Air & ground recovery · replenished by convoy':'Naval & ground recovery · replenished by convoy';
     let shipment=document.createElement('small');shipment.className='shipmentStatus';
-    if(f.kind!=='depot')shipment.textContent=facilityDeliveryStatus(f);
+    if(f.kind!=='depot')shipment.textContent=f.side!==perspective&&!deliveryInProgress(f)?(f.stock>=f.capacity-.1?'Stock full':'No incoming shipment · owner or your convoy can deliver'):facilityDeliveryStatus(f);
     let ops=document.createElement('div');
     ops.className='orders';
     ops.append(supplyButton('Locate',()=>{
@@ -4789,7 +4926,7 @@ function refreshSupply(){
         status('Return ordered. Resume time.')
       }else $('supplyError').textContent='Not reachable with current terrain or fuel.'
     }));
-    if(f.kind!=='depot'&&(FACTIONS[f.side].controller!=='ai'||mode==='sandbox'&&!redAI)){
+    if(f.kind!=='depot'&&f.side===perspective&&!isAIControlled(f.side)){
       let incoming=deliveryInProgress(f),queued=f.requestedAt!==null;
       let request=supplyButton(incoming?'Shipment in progress':queued?'Cancel queued request':'Request delivery',()=>{
         if(queued){f.requestedAt=null;storeGame();refreshSupply();return}
@@ -4812,6 +4949,7 @@ function refreshSupply(){
       }
     }
     tile.append(t,d,bar);
+    if(f.side!==perspective){let note=document.createElement('small');note.textContent='Shared stock · return here or assign your own convoy manually. Owner manages automatic deliveries.';tile.append(note)}
     if(f.kind!=='depot')tile.append(shipment);
     tile.append(ops);list.append(tile)
   }
@@ -4831,16 +4969,18 @@ function refreshSupply(){
       let sel=document.createElement('select');
       sel.setAttribute('aria-label','Delivery destination');
       sel.dataset.guide='delivery-'+c.id;
-      for(let f of [...facilities.filter(f=>f.side===c.side&&f.kind!=='depot'),...game.units.filter(v=>v.side===c.side&&v.type==='ground'&&alive(v))]){
+      for(let f of [...facilities.filter(f=>canUseFacilities(c.side,f.side)&&f.kind!=='depot'),...game.units.filter(v=>v.side===c.side&&v.type==='ground'&&alive(v))]){
         let op=document.createElement('option');
         op.value=f.id;
-        op.textContent=f.name;
+        op.textContent=f.name+(f.side!==c.side?' · '+FACTIONS[f.side].name+' ally':'');
         sel.append(op)
       }
       if(c.convoyOrder)sel.value=c.convoyOrder.destination;
       let repeat=document.createElement('label'),check=document.createElement('input');
       check.type='checkbox';
       check.checked=!!c.convoyOrder?.repeat;
+      const syncRepeat=()=>{check.disabled=!facilities.some(f=>f.id===sel.value&&f.side===c.side);if(check.disabled)check.checked=false};
+      sel.onchange=syncRepeat;syncRepeat();
       repeat.append(check,document.createTextNode(' Automatically replenish this installation when stock falls below 65%'));
       let ops=document.createElement('div');
       ops.className='orders';
@@ -4884,7 +5024,7 @@ function refreshSupply(){
       }));
       if(c.convoyOrder)ops.append(supplyButton('Cancel delivery',()=>{
         let f=facilities.find(f=>f.id===c.convoyOrder.destination);
-        if(f){f.requestedAt=null;f.autoReplenish=false}
+        if(f&&f.side===c.side){f.requestedAt=null;f.autoReplenish=false}
         cancelSupply(c);
         storeGame();
         refreshSupply();
@@ -4930,10 +5070,13 @@ const OBJECTIVE_DEFS=[
   ['STONE','Stonecross',1370,760,'red','City',null],
   ['VESPER','Vesper Island',720,449,'neutral','City',null],
   ['WBRIDGE','West Vesper Bridge',583.5,382.5,'neutral','Bridge',null],
-  ['EBRIDGE','East Vesper Bridge',894,436,'neutral','Bridge',null]
+  ['EBRIDGE','East Vesper Bridge',894,436,'neutral','Bridge',null],
+  ['GREENHAVEN','Greenhaven Depot',75,510,'green','Depot','GD'],
+  ['JUNIPER','Juniper Airfield',170,540,'green','Airfield','GA'],
+  ['GREENWATER','Greenwater Port',275,600,'green','Port','GP']
 ];
-const territoryColors={blue:'#48799e',red:'#a15c55',neutral:'#777e75',contested:'#c6a35b'};
-const CAPTURE_RADIUS=56,CAPTURE_TIME=24,VICTORY_TARGET=8,VICTORY_HOLD=60;
+const territoryColors={neutral:'#777e75',contested:'#c6a35b'};
+const CAPTURE_RADIUS=56,CAPTURE_TIME=24,VICTORY_TARGET=SCENARIO.victoryTarget,VICTORY_HOLD=SCENARIO.victoryHold;
 let objectives=restoreObjectives(),victory=restoreVictory(),regions5=makeTerritoryPolys(),territoryVisible=true;
 function platformKind(u){
   return u.type==='ground'&&/armor/i.test(u.name)?'armor':u.type
@@ -5036,8 +5179,9 @@ function drawUnitGlyph(u,x,y,c){
     ctx.restore()
   }
 }
+function activeObjectiveDefs(){return OBJECTIVE_DEFS.filter(d=>d[4]==='neutral'||activeFaction(d[4]))}
 function restoreObjectives(saved){
-  return OBJECTIVE_DEFS.map(([id,name,x,y,initial,kind,facility])=>{
+  return activeObjectiveDefs().map(([id,name,x,y,initial,kind,facility])=>{
     let o=Array.isArray(saved)?saved.find(z=>z.id===id):null;
     return {
       id,
@@ -5046,17 +5190,17 @@ function restoreObjectives(saved){
       y,
       kind,
       facility,
-      owner:o&&(o.owner==='neutral'||FACTIONS[o.owner])?o.owner:initial,
-      pressure:o&&FACTIONS[o.pressure]?o.pressure:null,
+      owner:o&&(o.owner==='neutral'||activeFaction(o.owner))?o.owner:initial,
+      pressure:o&&activeFaction(o.pressure)?o.pressure:null,
       progress:clamp(Number(o?.progress)||0,0,CAPTURE_TIME),
       contested:!!o?.contested
     }
   })
 }
 function restoreVictory(v){
-  const winner=v&&FACTIONS[v.winner]?v.winner:null;
-  const reason=winner?(winner==='red'&&v.reason==='capture-force-lost'?'capture-force-lost':'territory'):null;
-  return {winner,reason,side:v&&FACTIONS[v.side]?v.side:null,held:clamp(Number(v?.held)||0,0,VICTORY_HOLD),report:validCampaignReport(v?.report,winner)?{...v.report}:null}
+  const winner=v&&activeFaction(v.winner)?v.winner:null;
+  const reason=winner?(winner!==SCENARIO.playerSide&&v.reason==='capture-force-lost'?'capture-force-lost':'territory'):null;
+  return {winner,reason,side:v&&activeFaction(v.side)?v.side:null,held:clamp(Number(v?.held)||0,0,VICTORY_HOLD),report:validCampaignReport(v?.report,winner)?{...v.report}:null}
 }
 function syncObjectiveFacilities(){
   for(let o of objectives){
@@ -5069,7 +5213,7 @@ function scoreBy(side){
 }
 function updateObjectiveScore(){
   let el=$('objectiveTop');
-  el.textContent='CONTROL · BLUE '+scoreBy('blue')+' / RED '+scoreBy('red')+(mode==='campaign'&&victory.winner?' · '+(victory.winner==='blue'?'VICTORY':'DEFEAT'):'')
+  el.textContent='CONTROL · '+factionIds().map(id=>FACTIONS[id].name.toUpperCase()+' '+scoreBy(id)).join(' / ')+(mode==='campaign'&&victory.winner?' · '+(victory.winner===SCENARIO.playerSide?'VICTORY':'DEFEAT'):'')
 }
 function transferObjective(o,side){
   let old=o.owner;
@@ -5082,18 +5226,7 @@ function transferObjective(o,side){
     f.side=side;
     f.requestedAt=null;
     f.autoReplenish=false;
-    for(let u of game.units){
-      if(u.supplyOrder?.site===f.id&&u.side!==side){
-        cancelSupply(u);
-        u.nextMission=0
-      }
-      if(u.convoyOrder?.destination===f.id&&u.side!==side)cancelSupply(u);
-      if(f.kind==='depot'&&u.side===old&&u.convoyOrder&&(!u.convoyOrder.depot||u.convoyOrder.depot===f.id))cancelSupply(u);
-      if(f.kind==='depot'&&u.side===old&&u.recoveryOrder?.depot===f.id){
-        cancelSupply(u);
-        supplyLog(u,'recovery cancelled · depot lost')
-      }
-    }
+    revalidateSupplyAccess();
   }
   log(o.name+' captured by '+FACTIONS[side].name,'objective');
   if(mode==='academy'&&o.id==='WESTWATCH'&&side==='blue'&&lesson>=16)lessonFlags.objectiveCapture=true;
@@ -5113,9 +5246,9 @@ function finishCampaign(winner,reason){
   victory.winner=winner;victory.reason=reason;
   if(reason==='territory'){victory.side=winner;victory.held=VICTORY_HOLD}
   else {victory.side=null;victory.held=0}
-  const message=reason==='capture-force-lost'?'Blue lost all territory-capturing formations':FACTIONS[winner].name+' secured the theater';
+  const message=reason==='capture-force-lost'?FACTIONS[SCENARIO.playerSide].name+' lost all territory-capturing formations':FACTIONS[winner].name+' secured the theater';
   log(message,'objective');
-  status((winner==='blue'?'Victory! ':'Defeat. ')+message+'.');
+  status((winner===SCENARIO.playerSide?'Victory! ':'Defeat. ')+message+'.');
   victory.report=makeCampaignReport();
   showCampaignReport();
   storeGame();
@@ -5123,20 +5256,24 @@ function finishCampaign(winner,reason){
 }
 function checkCaptureForceDefeat(){
   // Reduced strength, no fuel, or resupply does not mean a formation has been lost.
-  return mode==='campaign'&&!victory.winner&&game&&!game.units.some(u=>u.side==='blue'&&alive(u)&&canCaptureTerritory(u))&&finishCampaign('red','capture-force-lost')
+  return mode==='campaign'&&!victory.winner&&game&&!game.units.some(u=>u.side===SCENARIO.playerSide&&alive(u)&&canCaptureTerritory(u))&&finishCampaign(SCENARIO.defeatSide,'capture-force-lost')
 }
-function objectiveStep(dt){
-  if(mode==='academy'&&lesson<15||!game)return;
+const canClaimObjective=(side,o)=>o.owner==='neutral'||hostileSides(side,o.owner);
+function updateCapturePressure(dt){
   for(let o of objectives){
     let nearby=game.units.filter(u=>canCaptureTerritory(u)&&alive(u)&&u.hp>=15&&dist(u,o)<=CAPTURE_RADIUS);
     let sides=[...new Set(nearby.map(u=>u.side))];
-    o.contested=sides.length>1;
+    const claimants=sides.filter(side=>canClaimObjective(side,o));
+    // Opposed claimants or an opposing defender prevent capture. Cooperating
+    // factions do not acquire each other's objectives; an ambiguous neutral
+    // claim waits until exactly one claimant is present.
+    o.contested=claimants.length>1||claimants.some(a=>sides.some(b=>hostileSides(a,b)));
     if(o.contested){
       o.pressure=null;
       o.progress=0;
       continue
     }
-    let who=sides[0];
+    let who=claimants[0];
     if(!who||who===o.owner){
       o.pressure=null;
       o.progress=0;
@@ -5149,13 +5286,17 @@ function objectiveStep(dt){
     o.progress+=dt;
     if(o.progress>=CAPTURE_TIME)transferObjective(o,who)
   }
+}
+function objectiveStep(dt){
+  if(mode==='academy'&&lesson<15||!game)return;
+  updateCapturePressure(dt);
   if(mode==='academy'&&lesson>=17){
     let o=objectives.find(o=>o.id==='WESTWATCH'),g=game.units.find(u=>u.id==='B01');
     lessonFlags.holdSeconds=o.owner==='blue'&&!o.contested&&alive(g)&&dist(g,o)<=CAPTURE_RADIUS?(lessonFlags.holdSeconds||0)+dt:0;
     if(lessonFlags.holdSeconds>=30)lessonFlags.objectiveHold=true
   }
   if(mode==='campaign'&&!victory.winner&&!checkCaptureForceDefeat()){
-    let leader=Object.keys(FACTIONS).find(side=>scoreBy(side)>=VICTORY_TARGET);
+    let leader=factionIds().find(side=>scoreBy(side)>=VICTORY_TARGET);
     if(!leader){
       victory.side=null;
       victory.held=0
@@ -5175,9 +5316,9 @@ function objectiveStep(dt){
 }
 // Each point owns a public Voronoi control area, clipped to actual land coastlines.
 function makeTerritoryPolys(){
-  return OBJECTIVE_DEFS.map(([id,,x,y])=>{
+  return activeObjectiveDefs().map(([id,,x,y])=>{
     let poly=[[0,0],[W,0],[W,H],[0,H]];
-    for(let [j,,a,b] of OBJECTIVE_DEFS){
+    for(let [j,,a,b] of activeObjectiveDefs()){
       if(j===id||!poly.length)continue;
       let nx=a-x,ny=b-y,mx=(a+x)/2,my=(b+y)/2,fn=p=>(p[0]-mx)*nx+(p[1]-my)*ny,out=[];
       for(let i=0;i<poly.length;i++){
@@ -5194,7 +5335,7 @@ function makeTerritoryPolys(){
   })
 }
 function objectiveColor(o){
-  return o.contested||o.pressure?territoryColors.contested:territoryColors[o.owner]||territoryColors.neutral
+  return o.contested||o.pressure?territoryColors.contested:FACTIONS[o.owner]?.territoryColor||FACTIONS[o.owner]?.color||territoryColors.neutral
 }
 function drawTerritory(){
   if(!territoryVisible||!regions5)return;
@@ -5245,7 +5386,7 @@ function drawObjectiveMarkers(sc){
 function aiObjective(side,m){
   let own=game.units.filter(u=>m.units.includes(u.id)&&u.type==='ground'&&alive(u)&&!u.supplyOrder);
   if(!own.length)return null;
-  let options=objectives.filter(o=>o.owner!==side&&!o.contested).sort((a,b)=>dist(a,own[0])-dist(b,own[0]));
+  let options=objectives.filter(o=>canClaimObjective(side,o)&&!o.contested).sort((a,b)=>dist(a,own[0])-dist(b,own[0]));
   return options.find(o=>routeFor('land',[own[0].x,own[0].y],[o.x,o.y]))||null
 }
 function objectiveOrder(o){
@@ -5270,7 +5411,7 @@ function renderObjectives(){
   list.replaceChildren();
   let score=$('objectiveScore');
   score.replaceChildren();
-  for(let side of Object.keys(FACTIONS)){
+  for(let side of factionIds()){
     let el=document.createElement('span');
     el.style.color=FACTIONS[side].color;
     el.textContent=FACTIONS[side].name+' '+scoreBy(side)+' / '+objectives.length;
@@ -5283,7 +5424,7 @@ function renderObjectives(){
   let result=$('objectiveResult');
   result.hidden=!victory.winner&&!victory.side;
   $('objectiveReportBtn').hidden=mode!=='campaign'||!victory.winner;
-  result.textContent=victory.winner&&victory.reason==='capture-force-lost'?'Defeat — Blue lost all territory-capturing formations':victory.winner?(victory.winner===perspective?'Victory — ':'Defeat — ')+FACTIONS[victory.winner].name+' secured the theater':victory.side?FACTIONS[victory.side].name+' victory progress '+Math.floor(victory.held)+' / '+VICTORY_HOLD+' sec':'';
+  result.textContent=victory.winner&&victory.reason==='capture-force-lost'?'Defeat — '+FACTIONS[SCENARIO.playerSide].name+' lost all territory-capturing formations':victory.winner?(victory.winner===perspective?'Victory — ':'Defeat — ')+FACTIONS[victory.winner].name+' secured the theater':victory.side?FACTIONS[victory.side].name+' victory progress '+Math.floor(victory.held)+' / '+VICTORY_HOLD+' sec':'';
   let u=getUnit();
   for(let o of objectives){
     let row=document.createElement('div');
@@ -5366,7 +5507,7 @@ function ewLessonConcept(i=lesson){
   ][i-22]||'';
 }
 
-let ewOverlay=false,ewSources=[],ewSignals={blue:[],red:[]},ewGhosts={blue:[],red:[]};
+let ewOverlay=false,ewSources=[],ewSignals=factionMap(()=>[]),ewGhosts=factionMap(()=>[]);
 const EW_RADIUS=175;
 function ewReady(u){
   return ewEnabled()&&ewCapable(u)&&alive(u)&&u.fuel>0&&u.hp>=20&&!u.supplyOrder
@@ -5379,13 +5520,13 @@ function effectiveEW(u){
 }
 function ewPressure(u,key){
   if(!ewEnabled())return false;
-  return ewSources.some(e=>e.side!==u.side&&e.effect===key&&dist(e,u)<=EW_RADIUS)
+  return ewSources.some(e=>hostileSides(e.side,u.side)&&e.effect===key&&dist(e,u)<=EW_RADIUS)
 }
 function ewSensorFactor(u){
   return (ewPressure(u,'jam')?.65:1)*(ewEnabled()&&u.ewShield?.9:1)
 }
 function ewShareFactor(side,target,own){
-  if(!ewSources.some(e=>e.side!==side&&e.effect==='disrupt'))return 1;
+  if(!ewSources.some(e=>hostileSides(e.side,side)&&e.effect==='disrupt'))return 1;
   return own.some(a=>sees(a,target)&&!ewPressure(a,'disrupt'))?1:.4
 }
 function ewDamageFactor(target){
@@ -5393,17 +5534,17 @@ function ewDamageFactor(target){
 }
 function refreshEW(){
   ewSources=[];
-  ewSignals={blue:[],red:[]};
-  ewGhosts={blue:[],red:[]};
+  ewSignals=factionMap(()=>[]);
+  ewGhosts=factionMap(()=>[]);
   if(!game||!ewEnabled())return;
   for(const u of game.units){
     let effect=effectiveEW(u);
     if(effect!=='off')ewSources.push({id:u.id,side:u.side,x:u.x,y:u.y,effect})
   }
-  for(const side of ['blue','red']){
+  for(const side of factionIds()){
     let own=game.units.filter(u=>u.side===side&&alive(u)),listeners=ewSources.filter(e=>e.side===side&&e.effect==='listen');
     for(const u of game.units){
-      if(u.side===side||!alive(u))continue;
+      if(!hostileSides(side,u.side)||!alive(u))continue;
       let e=ewSources.find(e=>e.id===u.id);
       if((emitting(u)||e&&e.effect!=='listen')&&listeners.some(l=>dist(l,u)<400)){
    // Rounded, anonymous visual-only marker. Never used for targeting or AI movement.
@@ -5514,12 +5655,12 @@ function appendEWControls(u,p){
   if(ewCapable(u)&&p.children.length)p.insertBefore(el,p.children[p.children[1]?.className?.includes('unitPurpose')?2:1]||null);else p.append(el)
 }
 function ewAI(){
-  if(!ewEnabled()||mode==='academy'||mode==='sandbox'&&!redAI)return;
+  if(!ewEnabled()||!aiEnabled())return;
   for(let u of game.units){
-    if(!ewCapable(u)||faction(u).controller!=='ai'||!ewReady(u))continue;
+    if(!ewCapable(u)||!isAIControlled(u.side)||!ewReady(u))continue;
     if((u.nextEW||0)>clock)continue;
     u.nextEW=clock+20;
-    u.ewMode=['jam','listen','decoy','disrupt'][Math.floor(clock/40+Number(u.id.slice(1)))%4];
+    u.ewMode=['jam','listen','decoy','disrupt'][Math.floor(clock/40+(Number(u.id.slice(1))||templates.findIndex(t=>t[0]===u.id)+1))%4];
     u.ewShield=u.type!=='ground';
     if(u.ewMode==='listen')u.radar='passive';else u.radar='active'
   }
@@ -5576,8 +5717,8 @@ function prepareEWLesson(){
   if(lessonFlags.ewDrill===lesson)return;
   for(let t of templates.filter(t=>['B08','R08'].includes(t[0])))if(!game.units.some(u=>u.id===t[0]))game.units.push(upgrade({id:t[0],side:t[1],type:t[2],name:t[3],x:t[4],y:t[5],rate:t[6],tx:null,ty:null}));
   missions=[];
-  trackBooks={blue:{},red:{}};
-  trackSerial={blue:0,red:0};
+  trackBooks=factionMap(()=>({}));
+  trackSerial=factionMap(()=>0);
   contacts=new Set();
   facilities=restoreFacilities();
   objectives=restoreObjectives();
@@ -5864,18 +6005,20 @@ for(const n of coachModals){
 
 // ==== 19-campaign-report.js ====
 // Campaign outcome is latched exactly once. Free play never changes the official report.
+// The historic blue/red metric keys represent player/opposition scores.
 // Older saves contain the winner but not historical statistics; reconstruct only what is known.
 function validCampaignReport(r,winner){
-  return !!r&&['blue','red'].includes(winner)&&r.winner===winner&&
+  return !!r&&hasFaction(winner)&&r.winner===winner&&
     ['blue','red','total','friendlyLost','friendlyTotal','enemyLost','enemyTotal','gained','elapsed'].every(k=>Number.isFinite(r[k])&&r[k]>=0)&&
     r.total>0&&r.blue+r.red<=r.total&&r.gained<=r.blue&&
     r.friendlyLost<=r.friendlyTotal&&r.enemyLost<=r.enemyTotal&&
     ['relaxed','standard','veteran'].includes(r.difficulty);
 }
 function makeCampaignReport(legacy=false){
-  const own=game.units.filter(u=>u.side==='blue'),enemy=game.units.filter(u=>u.side==='red');
-  const gained=objectives.filter(o=>o.owner==='blue'&&!o.contested&&!o.pressure&&OBJECTIVE_DEFS.find(d=>d[0]===o.id)?.[4]!=='blue').length;
-  return {winner:victory.winner,reason:victory.reason||'territory',blue:scoreBy('blue'),red:scoreBy('red'),total:objectives.length,
+  const player=SCENARIO.playerSide,opponents=factionIds().filter(side=>hostileSides(player,side));
+  const own=game.units.filter(u=>u.side===player),enemy=game.units.filter(u=>opponents.includes(u.side));
+  const gained=objectives.filter(o=>o.owner===player&&!o.contested&&!o.pressure&&OBJECTIVE_DEFS.find(d=>d[0]===o.id)?.[4]!==player).length;
+  return {winner:victory.winner,reason:victory.reason||'territory',blue:scoreBy(player),red:opponents.reduce((sum,side)=>sum+scoreBy(side),0),total:objectives.length,
     friendlyLost:own.filter(u=>!alive(u)).length,friendlyTotal:own.length,
     enemyLost:enemy.filter(u=>!alive(u)).length,enemyTotal:enemy.length,
     gained,elapsed:Math.max(0,Math.floor(clock-21600)),difficulty:airDifficulty,legacy};
@@ -5886,13 +6029,13 @@ function reportDuration(seconds){
 }
 function reportScore(r){
   const raw=Math.round(60*r.blue/r.total+40*(r.friendlyTotal?(r.friendlyTotal-r.friendlyLost)/r.friendlyTotal:0));
-  return r.winner==='blue'?Math.max(50,raw):Math.min(49,raw)
+  return r.winner===SCENARIO.playerSide?Math.max(50,raw):Math.min(49,raw)
 }
 let reportReturnFocus=null;
 function showCampaignReport(){
   if(mode!=='campaign'||!victory.winner)return;
   if(!victory.report)victory.report=makeCampaignReport(true);
-  const r=victory.report,won=r.winner==='blue',shield=$('campaignReport');
+  const r=victory.report,won=r.winner===SCENARIO.playerSide,shield=$('campaignReport');
   reportReturnFocus=document.activeElement;
   draft=null;ordering=false;orderError='';
   for(const id of ['missionModal','supplyModal','objectiveModal'])$(id).hidden=true;
@@ -5901,13 +6044,17 @@ function showCampaignReport(){
   $('reportTitle').textContent=won?'VICTORY':'DEFEAT';
   shield.classList.toggle('defeat',!won);
   $('reportEmblem').textContent=won?'✦':'×';
-  $('reportReason').textContent=!won&&victory.reason==='capture-force-lost'?'Blue lost every infantry and armor formation. No surviving Blue formation can capture territory.':(won?'Blue':'Red')+' secured at least '+VICTORY_TARGET+' objectives for '+VICTORY_HOLD+' uninterrupted simulation seconds.';
+  $('reportReason').textContent=!won&&victory.reason==='capture-force-lost'?FACTIONS[SCENARIO.playerSide].name+' lost every infantry and armor formation. No surviving '+FACTIONS[SCENARIO.playerSide].name+' formation can capture territory.':FACTIONS[r.winner].name+' secured at least '+VICTORY_TARGET+' objectives for '+VICTORY_HOLD+' uninterrupted simulation seconds.';
   $('reportTiming').textContent=reportDuration(r.elapsed)+' simulated · '+r.difficulty[0].toUpperCase()+r.difficulty.slice(1)+' enemy air AI';
+  const playerName=FACTIONS[SCENARIO.playerSide].name,opponents=factionIds().filter(id=>hostileSides(SCENARIO.playerSide,id));
+  const opponentName=opponents.length===1?FACTIONS[opponents[0]].name:'Opposition';
+  $('reportBlueLabel').textContent=playerName.toUpperCase()+' CONTROL';
+  $('reportRedLabel').textContent=opponentName.toUpperCase()+' CONTROL';
   $('reportBlue').textContent=r.blue+' / '+r.total;
   $('reportRed').textContent=r.red+' / '+r.total;
   $('reportBarBlue').style.width=100*r.blue/r.total+'%';
   $('reportBarRed').style.width=100*r.red/r.total+'%';
-  $('reportBar').setAttribute('aria-label','Blue '+r.blue+', Red '+r.red+', neutral or contested '+(r.total-r.blue-r.red));
+  $('reportBar').setAttribute('aria-label',playerName+' '+r.blue+', '+opponentName+' '+r.red+', neutral or contested '+(r.total-r.blue-r.red));
   $('reportTerritoryDetail').textContent=(r.total-r.blue-r.red)+' neutral or contested objectives';
   $('reportFriendlyLost').textContent=r.friendlyLost+' / '+r.friendlyTotal;
   $('reportEnemyLost').textContent=r.enemyLost+' / '+r.enemyTotal;
@@ -5932,7 +6079,7 @@ function closeCampaignReport(){
 $('reportContinue').onclick=()=>{
   closeCampaignReport();
   setSpeed(0);
-  status('Campaign '+(victory.winner==='blue'?'won':'lost')+' · free play. Resume time when ready.');
+  status('Campaign '+(victory.winner===SCENARIO.playerSide?'won':'lost')+' · free play. Resume time when ready.');
   renderPanel();storeGame();
   $('objectiveBtn').focus?.()
 };
