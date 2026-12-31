@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.7.4</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.8.7.6</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1466,18 +1466,63 @@ footer button {
 .airCombatReport strong{font-size:14px;color:var(--accent)}
 .airCombatReport p{margin:0;white-space:pre-line;font-size:13px;line-height:1.4;color:var(--text)}
 .airCombatReport p:last-child{color:var(--muted)}
+
+/* V0.8.7.5 — a blocking, responsive, unmistakable campaign outcome. */
+.reportShield{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#071219f2}
+.reportShield[hidden]{display:none}
+.reportCard{--result:#b9e4bc;width:min(100%,540px);max-height:min(94dvh,calc(100dvh - 28px));display:flex;flex-direction:column;gap:14px;overflow:hidden;padding:20px;border:1px solid #648a78;border-radius:14px;box-shadow:0 18px 70px #0009;background:linear-gradient(145deg,#223e36 0%,#122530 40%);color:var(--text)}
+.reportShield.defeat .reportCard{--result:#fac0b7;border-color:#a76e69;background:linear-gradient(145deg,#472d32 0%,#122530 40%)}
+.reportHeader{display:flex;align-items:center;gap:14px;flex:none;padding:4px 0 13px;border-bottom:1px solid #49616a}
+.reportEmblem{display:grid;place-items:center;width:49px;height:49px;flex:none;border:1px solid var(--result);border-radius:9px;color:var(--result);font-size:34px}
+.reportHeader p:first-child{color:var(--muted);font-size:12px;letter-spacing:1.1px;font-weight:700}
+.reportHeader h2{font-size:clamp(34px,9vw,54px);line-height:1.06;letter-spacing:1px;color:var(--result);margin:3px 0 5px;outline:none}
+.reportHeader p:last-child{font-size:14px;line-height:1.4;color:#cfdfdf}
+.reportBody{min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;gap:10px;align-content:start;padding:0 2px 2px}
+.reportSection h3{font-size:19px;margin-bottom:4px}
+.reportMeta{font-size:13px;line-height:1.4;color:#b9cbd0}
+.reportTerritory{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reportSide{border:1px solid #42606a;border-radius:7px;padding:10px;background:#0e212c;display:grid;gap:6px}
+.reportSide span{font-size:12px;font-weight:700;letter-spacing:.7px}
+.reportSide strong{font-size:25px;font-variant-numeric:tabular-nums;line-height:1.1}
+.reportBar{height:10px;border-radius:4px;background:#536267;display:flex;overflow:hidden}
+#reportBarBlue{background:#84c8ed}#reportBarRed{background:#f4a097}
+.reportStats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reportStats>div{border:1px solid #344d58;border-radius:6px;padding:10px;background:#10232d;display:grid;gap:5px}
+.reportStats span{font-size:13px;color:#b7c9cc;line-height:1.25}
+.reportStats strong{font-size:21px;font-variant-numeric:tabular-nums;line-height:1.2}
+.reportLegacy{border-left:3px solid #d6b977;padding:8px;color:#ead6a3;background:#372f27;font-size:13px;line-height:1.45}
+.reportLegacy[hidden],#objectiveReportBtn[hidden]{display:none}
+.reportActions{display:flex;gap:8px;flex:none}
+.reportActions button{flex:1;min-width:0;white-space:normal;line-height:1.2;min-height:48px}
+.reportFooter{font-size:12px;color:#a9bec3;line-height:1.4;flex:none}
+@media(max-width:500px){.reportCard{padding:15px;gap:10px}.reportHeader{gap:10px}.reportEmblem{width:42px;height:42px;font-size:28px}.reportSide,.reportStats>div{padding:9px}.reportActions button{font-size:14px;padding:8px}}
+@media(max-height:500px) and (orientation:landscape){.reportCard{width:min(100%,720px);padding:10px 14px;gap:7px;max-height:calc(100dvh - 24px)}.reportHeader{padding:0 0 6px}.reportHeader h2{font-size:32px}.reportHeader p:last-child{font-size:13px}.reportEmblem{height:39px;width:39px}.reportBody{gap:6px}.reportStats{grid-template-columns:repeat(4,1fr)}.reportSide,.reportStats>div{padding:7px}.reportActions button{min-height:42px}}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.8.7.4</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.8.7.6</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
 <aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.7.4 · AI & COMMAND RELIABILITY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage</small></span></button><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Both factions · optional enemy AI</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.8.7.6 · CAMPAIGN SCORING & DEFEAT</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
-<div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><div id="objectiveResult" class="objectiveResult" hidden></div><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
+<div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><div id="objectiveResult" class="objectiveResult" hidden></div><button id="objectiveReportBtn" class="primary" hidden>View after-action report</button><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
 <div id="resetModal" class="resetShield" hidden><section class="resetCard" role="dialog" aria-modal="true" aria-labelledby="resetTitle" aria-describedby="resetMessage"><h2 id="resetTitle">Reset progress?</h2><p id="resetMessage"></p><div class="resetActions"><button id="resetCancel" type="button">Cancel</button><button id="resetConfirm" type="button" class="danger">Reset</button></div></section></div>
+<div id="campaignReport" class="reportShield" hidden><section class="reportCard" role="dialog" aria-modal="true" aria-labelledby="reportTitle" aria-describedby="reportReason">
+  <div class="reportHeader"><span class="reportEmblem" id="reportEmblem" aria-hidden="true">✦</span><div><p>OPERATION NORTHERN PASSAGE</p><h2 id="reportTitle" tabindex="-1">Victory</h2><p id="reportReason"></p></div></div>
+  <div class="reportBody" id="reportBody">
+    <div class="reportSection"><h3>After-action report</h3><p id="reportTiming" class="reportMeta"></p></div>
+    <div class="reportTerritory"><div class="reportSide blue"><span>BLUE CONTROL</span><strong id="reportBlue">0 / 12</strong></div><div class="reportSide red"><span>RED CONTROL</span><strong id="reportRed">0 / 12</strong></div></div>
+    <div class="reportBar" role="img" id="reportBar" aria-label="Objective control"><span id="reportBarBlue"></span><span id="reportBarRed"></span></div>
+    <p id="reportTerritoryDetail" class="reportMeta"></p>
+    <div class="reportStats"><div><span>Friendly formations lost</span><strong id="reportFriendlyLost"></strong></div><div><span>Enemy formations lost</span><strong id="reportEnemyLost"></strong></div><div><span>New objectives secured</span><strong id="reportGained"></strong></div><div><span>Command score</span><strong id="reportScore"></strong></div></div>
+    <p class="reportMeta">Score: 60% objective control + 40% friendly formations surviving. Victory scores 50–100; defeat scores 0–49.</p>
+    <p id="reportLegacy" class="reportLegacy" hidden></p>
+  </div>
+  <div class="reportActions"><button id="reportMenu" class="primary">Return to main menu</button><button id="reportContinue">Continue playing</button></div>
+  <p class="reportFooter">Campaign result is recorded. Continue playing to explore the theater without changing the official outcome.</p>
+</section></div>
 <script>
 // ==== 00-bootstrap.js ====
 'use strict';
@@ -2187,6 +2232,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   practice=m==='academy'&&practiceRun;
   let s=!reset&&valid(saves[m])?saves[m]:fresh(m);
   if(m==='academy'&&Number.isInteger(lessonIndex))s={...s,lesson:lessonIndex,lessonFlags:{}};
+  closeCampaignReport();
   mode=m;
   resetMarkerLayout();
   game={units:s.units.map(upgrade)};
@@ -2245,7 +2291,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.7.4';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.8.7.6';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch views or disable Red AI in sandbox controls.':'Select a Blue unit to issue orders.';
   $('battlelog').classList.add('hidden');
@@ -2287,11 +2333,20 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false){
   updateObjectiveScore();
   timeText();
   dirty=true;
+  if(m==='campaign'&&victory.winner){
+    // Previous releases recorded the winner but not final metrics.
+    if(!victory.report)victory.report=makeCampaignReport(true);
+    showCampaignReport();
+  }else if(m==='campaign'){
+    // Recognize an already-unwinnable in-progress save immediately, without changing older completed results.
+    checkCaptureForceDefeat();
+  }
   storeGame()
 }
 
 // ==== 06-command-panel.js ====
 function setSpeed(s){
+  if(s&&!$('campaignReport').hidden)s=0;
   speed=s;
   document.querySelectorAll('[data-speed]').forEach(b=>b.classList.toggle('active',+b.dataset.speed===s));
   if(s&&mode==='academy'){
@@ -3596,7 +3651,7 @@ function airStep(u,sim){
 
 // ==== 12-engine.js ====
 function tick(dt){
-  if(!game||!speed||!$('menu').hidden)return;
+  if(!game||!speed||!$('menu').hidden||!$('campaignReport').hidden)return;
   simCarry+=dt*speed;
   let remain=Math.min(simCarry,30);
   simCarry-=remain;
@@ -3609,6 +3664,10 @@ function tick(dt){
       ewAI();
       detect();
       objectiveStep(combatClock);
+      // Stop the whole simulation on the terminal tick, including leftover fast-forward time.
+      if(mode==='campaign'&&victory.winner&&!$('campaignReport').hidden){
+        combatClock=0;simCarry=0;dirty=true;return
+      }
       supplyStep(combatClock);
       planEnemyMissions();
       for(let u of game.units){
@@ -3616,6 +3675,8 @@ function tick(dt){
         aiStep(u);
       }
       if(mode!=='academy'||lesson===7||lesson===8)combatStep(combatClock);
+      // The last capture-capable unit may have fallen in this combat exchange.
+      if(checkCaptureForceDefeat()){combatClock=0;simCarry=0;dirty=true;return}
       combatClock=0
     }
     for(let u of game.units)airStep(u,sim);
@@ -4993,7 +5054,9 @@ function restoreObjectives(saved){
   })
 }
 function restoreVictory(v){
-  return {winner:v&&FACTIONS[v.winner]?v.winner:null,side:v&&FACTIONS[v.side]?v.side:null,held:clamp(Number(v?.held)||0,0,VICTORY_HOLD)}
+  const winner=v&&FACTIONS[v.winner]?v.winner:null;
+  const reason=winner?(winner==='red'&&v.reason==='capture-force-lost'?'capture-force-lost':'territory'):null;
+  return {winner,reason,side:v&&FACTIONS[v.side]?v.side:null,held:clamp(Number(v?.held)||0,0,VICTORY_HOLD),report:validCampaignReport(v?.report,winner)?{...v.report}:null}
 }
 function syncObjectiveFacilities(){
   for(let o of objectives){
@@ -5006,7 +5069,7 @@ function scoreBy(side){
 }
 function updateObjectiveScore(){
   let el=$('objectiveTop');
-  el.textContent='CONTROL · BLUE '+scoreBy('blue')+' / RED '+scoreBy('red')+(victory.winner?' · RESULT':'')
+  el.textContent='CONTROL · BLUE '+scoreBy('blue')+' / RED '+scoreBy('red')+(mode==='campaign'&&victory.winner?' · '+(victory.winner==='blue'?'VICTORY':'DEFEAT'):'')
 }
 function transferObjective(o,side){
   let old=o.owner;
@@ -5044,6 +5107,24 @@ function captureEligibility(u){
   if(!alive(u)||u.hp<15)return 'Cannot capture territory · strength below 15%';
   return 'Can capture territory · 24 uncontested simulation seconds. Use Objectives → Capture / move.';
 }
+// Both terminal conditions use the same once-only outcome, report and save path.
+function finishCampaign(winner,reason){
+  if(mode!=='campaign'||!game||victory.winner)return false;
+  victory.winner=winner;victory.reason=reason;
+  if(reason==='territory'){victory.side=winner;victory.held=VICTORY_HOLD}
+  else {victory.side=null;victory.held=0}
+  const message=reason==='capture-force-lost'?'Blue lost all territory-capturing formations':FACTIONS[winner].name+' secured the theater';
+  log(message,'objective');
+  status((winner==='blue'?'Victory! ':'Defeat. ')+message+'.');
+  victory.report=makeCampaignReport();
+  showCampaignReport();
+  storeGame();
+  return true
+}
+function checkCaptureForceDefeat(){
+  // Reduced strength, no fuel, or resupply does not mean a formation has been lost.
+  return mode==='campaign'&&!victory.winner&&game&&!game.units.some(u=>u.side==='blue'&&alive(u)&&canCaptureTerritory(u))&&finishCampaign('red','capture-force-lost')
+}
 function objectiveStep(dt){
   if(mode==='academy'&&lesson<15||!game)return;
   for(let o of objectives){
@@ -5073,7 +5154,7 @@ function objectiveStep(dt){
     lessonFlags.holdSeconds=o.owner==='blue'&&!o.contested&&alive(g)&&dist(g,o)<=CAPTURE_RADIUS?(lessonFlags.holdSeconds||0)+dt:0;
     if(lessonFlags.holdSeconds>=30)lessonFlags.objectiveHold=true
   }
-  if(mode==='campaign'&&!victory.winner){
+  if(mode==='campaign'&&!victory.winner&&!checkCaptureForceDefeat()){
     let leader=Object.keys(FACTIONS).find(side=>scoreBy(side)>=VICTORY_TARGET);
     if(!leader){
       victory.side=null;
@@ -5085,13 +5166,7 @@ function objectiveStep(dt){
       }
       victory.held+=dt;
       if(victory.held>=VICTORY_HOLD){
-        victory.winner=leader;
-        victory.held=VICTORY_HOLD;
-        log(FACTIONS[leader].name+' secured the theater','objective');
-        status(leader==='blue'?'Victory! Theater secured.':'Defeat. Red secured the theater.');
-        setSpeed(0);
-        storeGame();
-        openObjectives()
+        finishCampaign(leader,'territory')
       }
     }
   }
@@ -5204,10 +5279,11 @@ function renderObjectives(){
   let legend=document.createElement('span');
   legend.textContent='Neutral / contested '+objectives.filter(o=>o.owner==='neutral'||o.contested||o.pressure).length;
   score.append(legend);
-  $('objectiveRule').textContent=mode==='campaign'?'Campaign victory: control '+VICTORY_TARGET+' objectives uncontested for '+VICTORY_HOLD+' simulation seconds. Infantry and armor capture; electronic warfare, ships, aircraft and convoys cannot.':'Infantry and armor capture after '+CAPTURE_TIME+' uninterrupted simulation seconds. Electronic warfare, aircraft, ships and convoys cannot capture territory.';
+  $('objectiveRule').textContent=mode==='campaign'?'Campaign victory: control '+VICTORY_TARGET+' objectives uncontested for '+VICTORY_HOLD+' simulation seconds. Red wins by the same objective rule, or if Blue loses every infantry and armor formation. Electronic warfare, ships, aircraft and convoys cannot capture.':'Infantry and armor capture after '+CAPTURE_TIME+' uninterrupted simulation seconds. Electronic warfare, aircraft, ships and convoys cannot capture territory.';
   let result=$('objectiveResult');
   result.hidden=!victory.winner&&!victory.side;
-  result.textContent=victory.winner?(victory.winner===perspective?'Victory — ':'Defeat — ')+FACTIONS[victory.winner].name+' secured the theater':victory.side?FACTIONS[victory.side].name+' victory progress '+Math.floor(victory.held)+' / '+VICTORY_HOLD+' sec':'';
+  $('objectiveReportBtn').hidden=mode!=='campaign'||!victory.winner;
+  result.textContent=victory.winner&&victory.reason==='capture-force-lost'?'Defeat — Blue lost all territory-capturing formations':victory.winner?(victory.winner===perspective?'Victory — ':'Defeat — ')+FACTIONS[victory.winner].name+' secured the theater':victory.side?FACTIONS[victory.side].name+' victory progress '+Math.floor(victory.held)+' / '+VICTORY_HOLD+' sec':'';
   let u=getUnit();
   for(let o of objectives){
     let row=document.createElement('div');
@@ -5785,6 +5861,94 @@ for(const n of coachModals){
   $(n+'GuideHint').onclick=toggleCoachHint;
   $(n+'GuideLocate').onclick=locateCoach;
 }
+
+// ==== 19-campaign-report.js ====
+// Campaign outcome is latched exactly once. Free play never changes the official report.
+// Older saves contain the winner but not historical statistics; reconstruct only what is known.
+function validCampaignReport(r,winner){
+  return !!r&&['blue','red'].includes(winner)&&r.winner===winner&&
+    ['blue','red','total','friendlyLost','friendlyTotal','enemyLost','enemyTotal','gained','elapsed'].every(k=>Number.isFinite(r[k])&&r[k]>=0)&&
+    r.total>0&&r.blue+r.red<=r.total&&r.gained<=r.blue&&
+    r.friendlyLost<=r.friendlyTotal&&r.enemyLost<=r.enemyTotal&&
+    ['relaxed','standard','veteran'].includes(r.difficulty);
+}
+function makeCampaignReport(legacy=false){
+  const own=game.units.filter(u=>u.side==='blue'),enemy=game.units.filter(u=>u.side==='red');
+  const gained=objectives.filter(o=>o.owner==='blue'&&!o.contested&&!o.pressure&&OBJECTIVE_DEFS.find(d=>d[0]===o.id)?.[4]!=='blue').length;
+  return {winner:victory.winner,reason:victory.reason||'territory',blue:scoreBy('blue'),red:scoreBy('red'),total:objectives.length,
+    friendlyLost:own.filter(u=>!alive(u)).length,friendlyTotal:own.length,
+    enemyLost:enemy.filter(u=>!alive(u)).length,enemyTotal:enemy.length,
+    gained,elapsed:Math.max(0,Math.floor(clock-21600)),difficulty:airDifficulty,legacy};
+}
+function reportDuration(seconds){
+  const n=Math.floor(seconds),h=Math.floor(n/3600),m=Math.floor(n/60)%60,s=n%60;
+  return (h?h+'h ':'')+m+'m '+s+'s';
+}
+function reportScore(r){
+  const raw=Math.round(60*r.blue/r.total+40*(r.friendlyTotal?(r.friendlyTotal-r.friendlyLost)/r.friendlyTotal:0));
+  return r.winner==='blue'?Math.max(50,raw):Math.min(49,raw)
+}
+let reportReturnFocus=null;
+function showCampaignReport(){
+  if(mode!=='campaign'||!victory.winner)return;
+  if(!victory.report)victory.report=makeCampaignReport(true);
+  const r=victory.report,won=r.winner==='blue',shield=$('campaignReport');
+  reportReturnFocus=document.activeElement;
+  draft=null;ordering=false;orderError='';
+  for(const id of ['missionModal','supplyModal','objectiveModal'])$(id).hidden=true;
+  setSpeed(0);simCarry=0;combatClock=0;
+  $('menu').hidden=true;
+  $('reportTitle').textContent=won?'VICTORY':'DEFEAT';
+  shield.classList.toggle('defeat',!won);
+  $('reportEmblem').textContent=won?'✦':'×';
+  $('reportReason').textContent=!won&&victory.reason==='capture-force-lost'?'Blue lost every infantry and armor formation. No surviving Blue formation can capture territory.':(won?'Blue':'Red')+' secured at least '+VICTORY_TARGET+' objectives for '+VICTORY_HOLD+' uninterrupted simulation seconds.';
+  $('reportTiming').textContent=reportDuration(r.elapsed)+' simulated · '+r.difficulty[0].toUpperCase()+r.difficulty.slice(1)+' enemy air AI';
+  $('reportBlue').textContent=r.blue+' / '+r.total;
+  $('reportRed').textContent=r.red+' / '+r.total;
+  $('reportBarBlue').style.width=100*r.blue/r.total+'%';
+  $('reportBarRed').style.width=100*r.red/r.total+'%';
+  $('reportBar').setAttribute('aria-label','Blue '+r.blue+', Red '+r.red+', neutral or contested '+(r.total-r.blue-r.red));
+  $('reportTerritoryDetail').textContent=(r.total-r.blue-r.red)+' neutral or contested objectives';
+  $('reportFriendlyLost').textContent=r.friendlyLost+' / '+r.friendlyTotal;
+  $('reportEnemyLost').textContent=r.enemyLost+' / '+r.enemyTotal;
+  $('reportGained').textContent=String(r.gained);
+  $('reportScore').textContent=reportScore(r)+' / 100';
+  $('reportLegacy').hidden=!r.legacy;
+  $('reportLegacy').textContent='Recovered from an earlier save. The original outcome is confirmed; statistics and duration reflect the saved state, because the original end-of-campaign snapshot was not recorded.';
+  shield.hidden=false;
+  $('app').inert=true;$('menu').inert=true;
+  $('reportBody').scrollTop=0;
+  $('reportTitle').focus?.();
+  updateObjectiveScore();timeText();dirty=true;
+}
+function closeCampaignReport(){
+  const shield=$('campaignReport');
+  if(!shield.hidden){
+    shield.hidden=true;$('app').inert=false;$('menu').inert=false;
+    if(reportReturnFocus?.isConnected)reportReturnFocus.focus?.();
+    reportReturnFocus=null;
+  }
+}
+$('reportContinue').onclick=()=>{
+  closeCampaignReport();
+  setSpeed(0);
+  status('Campaign '+(victory.winner==='blue'?'won':'lost')+' · free play. Resume time when ready.');
+  renderPanel();storeGame();
+  $('objectiveBtn').focus?.()
+};
+$('reportMenu').onclick=()=>{
+  closeCampaignReport();openMenu();$('resume').focus?.()
+};
+$('objectiveReportBtn').onclick=showCampaignReport;
+$('campaignReport').addEventListener('keydown',e=>{
+  // No accidental dismissal: choose one of the two explicit actions.
+  if(e.key==='Escape'){e.preventDefault();return}
+  if(e.key==='Tab'){
+    const first=$('reportMenu'),last=$('reportContinue');
+    if(e.shiftKey&&document.activeElement!==last){e.preventDefault();last.focus?.()}
+    else if(!e.shiftKey&&document.activeElement!==first){e.preventDefault();first.focus?.()}
+  }
+});
 
 // ==== 17-launch.js ====
 window.addEventListener('pagehide',storeGame);
