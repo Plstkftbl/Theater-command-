@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.9.8.4</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.9.8.6</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1543,14 +1543,36 @@ footer button {
 @media(max-width:700px) and (orientation:portrait){
   #app:not([data-mode="academy"]) .side{flex:0 0 42%;max-height:42%;min-height:0}
 }
+
+.bdaBody{display:grid;gap:7px;min-width:0}
+.bdaHeading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.bdaHeading b{font-size:19px;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bdaBar{height:12px;position:relative;background:#293b45;border-radius:4px;overflow:hidden}
+.bdaBar i,.bdaBar em{position:absolute;display:block;top:0;height:100%}
+.bdaBar i{left:0;background:#91c4aa}
+.bdaBar em{background:repeating-linear-gradient(135deg,#b3a164 0 3px,#6c6341 3px 6px);border-left:1px solid #e7d49a;border-right:1px solid #e7d49a}
+.bdaMeta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:5px 8px;font-size:13px;line-height:1.35}
+.bdaMeta span{color:var(--muted)}
+.bdaMeta b{text-align:right;font-weight:600;overflow-wrap:anywhere;color:var(--text)}
+
+/* Compact BDA reference scale and previous observation. */
+.bdaBar s{position:absolute;top:0;width:1px;height:100%;background:#fff9;z-index:1}
+.bdaPrev{font-size:12px;color:var(--muted);line-height:1.35}
+.bdaScale{position:relative;height:13px;margin-top:-4px;font-size:11px;color:var(--muted)}
+.bdaScale span{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.bdaKey{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12px;color:var(--muted)}
+.bdaKey span{white-space:nowrap}
+.bdaKey i,.bdaKey em{display:inline-block;width:10px;height:10px;margin-right:4px;background:#91c4aa}
+.bdaKey em{background:repeating-linear-gradient(135deg,#b3a164 0 3px,#6c6341 3px 6px)}
+@media(max-width:700px) and (orientation:portrait){.bdaBody{gap:5px}.bdaMeta{gap:3px 6px}}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.9.8.4</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.9.8.6</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span id="factionLegend" class="factionLegend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span></span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
 <aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><div id="triadDiplomacySummary" hidden aria-live="polite"><div id="triadRelations"></div><div id="triadAlert"></div></div><details class="relationSettings"><summary id="relationSummary">Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><button id="relationApply" type="button" hidden>Apply diplomatic action</button><small id="relationHelp">Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small><small id="relationNotice" aria-live="polite"></small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.9.8.4 · SIMULATION & INTELLIGENCE REFINEMENTS</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.9.8.6 · BATTLE DAMAGE ASSESSMENT</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><section id="sandboxVictorySettings" class="sandboxVictorySettings" hidden><h3>Sandbox victory rules</h3><label for="sandboxLead">Scoring faction</label><select id="sandboxLead"></select><label for="sandboxRule">Victory condition</label><select id="sandboxRule"><option value="conquest">Total conquest</option><option value="domination">Domination (75%)</option><option value="elimination">Elimination</option><option value="standing">Last faction standing</option><option value="unlimited">Unlimited</option></select><p id="sandboxRuleDesc"></p><p class="reportMeta">Your scoring faction and its direct allies form the coalition. Switching views does not change it. Active rules end immediately when met, including on an existing map. Lose if your coalition loses every formation; territorial rules also lose if no capture units survive or a hostile bloc meets the target.</p><button id="sandboxApply" class="primary">Apply victory rules</button><p id="sandboxProgress" class="sandboxProgress" aria-live="polite"></p></section><div id="objectiveResult" class="objectiveResult" hidden></div><button id="objectiveReportBtn" class="primary" hidden>View after-action report</button><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
@@ -1994,20 +2016,73 @@ const trackStage=t=>t.confidence>=10?'Confirmed':t.confidence>=4?'Classified':'U
 // Coarse observed estimates, never exact enemy strength or readiness.
 const ASSESSMENT_CONDITIONS=['No major damage observed','Light damage estimated','Moderate damage estimated','Heavy damage estimated','Critical damage estimated'];
 const ASSESSMENT_EFFECT=['Likely effective','Likely effective','Reduced effectiveness likely','Severely reduced effectiveness likely','Combat ineffective likely'];
+// Damage-based bands, not exact strength, ammo, fuel or morale readings.
+const ASSESSMENT_BANDS=[[90,100],[70,89],[45,69],[20,44],[1,19]];
+const ASSESSMENT_TRENDS=['Deteriorating','Improving','Stable','Insufficient history'];
 function observeAssessment(t,u,observers,force=false){
-  if(trackStage(t)!=='Confirmed')return;
-  if(!force&&t.assessment&&clock-t.assessment.time<5)return;
+  if(trackStage(t)!=='Confirmed'||!t.live||observers<1)return;
+  const old=t.assessment;
+  if(!force&&old&&clock-old.time<5)return;
   const condition=u.hp>=90?0:u.hp>=70?1:u.hp>=45?2:u.hp>=20?3:4;
-  t.assessment={condition,confidence:observers>=2?'High':'Moderate',time:clock};
+  let trend='Insufficient history',trendTime=clock;
+  if(old){
+    if(condition!==old.condition){
+      trend=condition>old.condition?'Deteriorating':'Improving';
+    }else if(old.trend&&old.trend!=='Insufficient history'&&clock-old.trendTime<25){
+      trend=old.trend;trendTime=old.trendTime;
+    }else if(clock-old.time>=5||old.trend==='Stable'){
+      trend='Stable';
+    }
+  }
+  // Keep the last distinct observed category and its actual observation time.
+  // No hidden state is sampled when the contact is lost.
+  const changed=!!old&&old.condition!==condition;
+  const prev=changed?old.condition:old?.prev;
+  const prevTime=changed?old.time:old?.prevTime;
+  t.assessment={condition,confidence:observers>=2?'High':'Moderate',time:clock,trend,trendTime,
+    ...(prev===undefined?{}:{prev,...(Number.isFinite(prevTime)?{prevTime}:{})})};
 }
 function restoreAssessment(a){
-  return a&&Number.isInteger(a.condition)&&a.condition>=0&&a.condition<ASSESSMENT_CONDITIONS.length&&['Moderate','High'].includes(a.confidence)&&Number.isFinite(a.time)&&a.time<=clock?{condition:a.condition,confidence:a.confidence,time:a.time}:undefined
+  if(!a||!Number.isInteger(a.condition)||a.condition<0||a.condition>=ASSESSMENT_CONDITIONS.length||!['Moderate','High'].includes(a.confidence)||!Number.isFinite(a.time)||a.time>clock)return undefined;
+  const validTrend=ASSESSMENT_TRENDS.includes(a.trend)&&Number.isFinite(a.trendTime)&&a.trendTime<=a.time;
+  const validPrev=Number.isInteger(a.prev)&&!!ASSESSMENT_BANDS[a.prev]&&a.prev!==a.condition;
+  const validPrevTime=validPrev&&Number.isFinite(a.prevTime)&&a.prevTime<=a.time;
+  return {condition:a.condition,confidence:a.confidence,time:a.time,trend:validTrend?a.trend:'Insufficient history',trendTime:validTrend?a.trendTime:a.time,
+    ...(validPrev?{prev:a.prev,...(validPrevTime?{prevTime:a.prevTime}:{})}:{})};
 }
-function assessmentText(t){
+function assessmentEstimate(t){
   const a=t.assessment;
-  if(!a)return 'Condition unknown · sustained observation needed.';
+  if(trackStage(t)!=='Confirmed'||!a)return null;
   const age=Math.max(0,Math.floor(clock-a.time));
-  return ASSESSMENT_CONDITIONS[a.condition]+' · '+ASSESSMENT_EFFECT[a.condition]+' · '+(t.live?a.confidence+' confidence':'Last known · stale estimate')+' · '+(age<60?age+' sim sec':Math.floor(age/60)+' sim min')+' ago';
+  // Only stored observations are used. Time and loss of contact widen uncertainty.
+  const stale=!t.live||age>=15;
+  const confidence=stale?(age>=30?'Low':'Moderate'):a.confidence;
+  const spread=(a.confidence==='High'?0:10)+(stale?10+5*Math.floor(age/15):0);
+  const [lo,hi]=ASSESSMENT_BANDS[a.condition];
+  const reason=!t.live?'contact lost':stale?'old report':a.confidence==='High'?'2+ observers':'1 observer';
+  const previous=ASSESSMENT_BANDS[a.prev]?.join('–');
+  const previousAge=Number.isFinite(a.prevTime)?Math.max(0,Math.floor(clock-a.prevTime)):null;
+  return {reason,previous,previousAge,low:Math.max(t.live?1:0,lo-spread),high:Math.min(100,hi+spread),confidence,age,stale,
+    condition:ASSESSMENT_CONDITIONS[a.condition],effect:ASSESSMENT_EFFECT[a.condition],trend:a.trend||'Insufficient history'};
+}
+function assessmentAge(age){
+  return age===0?'Just assessed':(age<60?age+' sim sec':Math.floor(age/60)+' sim min')+' ago';
+}
+function assessmentHTML(t){
+  const a=assessmentEstimate(t);
+  if(!a)return '<p>Condition unknown · sustained observation needed.</p>';
+  const range=a.low+'–'+a.high+'%';
+  const trend=a.trend==='Deteriorating'?'↓ Deteriorating':a.trend==='Improving'?'↑ Improving':a.trend==='Stable'?'— No category change':'Insufficient history';
+  return '<div class="bdaHeading"><span>Est. combat effectiveness</span><b>'+range+'</b></div>'+
+    (a.previous?'<div class="bdaPrev">Previous observed category: '+a.previous+'% · '+(a.previousAge===null?'age unknown':assessmentAge(a.previousAge))+'</div>':'')+
+    '<div class="bdaBar" role="img" aria-label="Estimated effectiveness '+range+'; shaded band denotes uncertainty"><i style="width:'+a.low+'%"></i><em style="left:'+a.low+'%;width:'+(a.high-a.low)+'%"></em>'+[20,45,70,90].map(n=>'<s style="left:'+n+'%"></s>').join('')+'</div>'+
+    '<div class="bdaScale" aria-hidden="true">'+[20,45,70,90].map(n=>'<span style="left:'+n+'%">'+n+'</span>').join('')+'</div>'+
+    '<div class="bdaKey"><span><i></i>Lower estimate</span><span><em></em>Uncertainty range</span></div>'+
+    '<p>'+a.condition+' · '+a.effect+'</p>'+
+    '<div class="bdaMeta"><span>Confidence</span><b>'+a.confidence+' · '+a.reason+'</b>'+
+    '<span>Last assessed</span><b>'+assessmentAge(a.age)+'</b>'+
+    '<span>'+(a.stale?'Last observed trend':'Observed trend')+'</span><b>'+trend+'</b></div>'+
+    (a.stale?'<small>Last known estimate · current condition unverified.</small>':'');
 }
 const trackType=u=>({ground:'Ground',air:'Air',naval:'Naval',logistics:'Logistics'}[u.type]||'Unknown');
 const book=()=>trackBooks[perspective]||{};
@@ -2150,7 +2225,7 @@ function drawTrack(u,t){
 }
 function renderTrackPanel(u,t,p){
   let stage=trackStage(t);
-  p.innerHTML='<div class="unithead"><div class="uniticon contactGlyph">'+(stage==='Unknown'?'?':unitGlyph(contactGlyphUnit(u,t)))+'</div><div><h3>'+trackTitle(t)+'</h3><p>'+trackLabel(t)+' · '+stage+'</p></div></div>'+(stage==='Confirmed'?unitPurposeHTML(u):'')+'<div class="stats"><div><small>TRACK</small><b>'+trackLabel(t)+'</b></div><div><small>STATUS</small><b>'+(t.live?'Live':'Last known')+'</b></div><div><small>GRID</small><b id="contactGrid">'+Math.round(t.x/10)+' / '+Math.round(t.y/10)+'</b></div></div><div class="contactDetail">'+(t.live?'Shared sensor contact. Classification improves while observed.':'Last-known position only; current location is unknown. This marker expires after '+CONTACT_TTL+' simulation seconds.')+' <span id="contactAge" class="contactAge">'+(t.live?'':'Age '+Math.floor(clock-t.lastSeen)+'s')+'</span></div><div class="airCombatReport"><strong>Battle damage assessment</strong><p id="battleAssessment">'+assessmentText(t)+'</p><small>Estimated from observed condition, not exact readiness.</small></div><button id="trackFocus">Locate contact</button>';
+  p.innerHTML='<div class="unithead"><div class="uniticon contactGlyph">'+(stage==='Unknown'?'?':unitGlyph(contactGlyphUnit(u,t)))+'</div><div><h3>'+trackTitle(t)+'</h3><p>'+trackLabel(t)+' · '+stage+'</p></div></div>'+(stage==='Confirmed'?unitPurposeHTML(u):'')+'<div class="stats"><div><small>TRACK</small><b>'+trackLabel(t)+'</b></div><div><small>STATUS</small><b>'+(t.live?'Live':'Last known')+'</b></div><div><small>GRID</small><b id="contactGrid">'+Math.round(t.x/10)+' / '+Math.round(t.y/10)+'</b></div></div><div class="contactDetail">'+(t.live?'Shared sensor contact. Classification improves while observed.':'Last-known position only; current location is unknown. This marker expires after '+CONTACT_TTL+' simulation seconds.')+' <span id="contactAge" class="contactAge">'+(t.live?'':'Age '+Math.floor(clock-t.lastSeen)+'s')+'</span></div><div class="airCombatReport"><strong>Battle damage assessment</strong><div id="battleAssessment" class="bdaBody">'+assessmentHTML(t)+'</div><small>Damage-based estimate. Shaded band shows uncertainty; exact readiness remains unknown.</small></div><button id="trackFocus">Locate contact</button>';
   $('trackFocus').onclick=()=>{
     cam.x=t.x;
     cam.y=t.y;
@@ -2476,7 +2551,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.9.8.4';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.9.8.6';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch faction views or disable faction AI in sandbox controls.':'Select a '+FACTIONS[perspective].name+' unit to issue orders.';
   $('battlelog').classList.add('hidden');
@@ -4026,7 +4101,7 @@ function frame(now){
       if(t&&$('contactGrid')){
         setTextIfChanged($('contactGrid'),Math.round(t.x/10)+' / '+Math.round(t.y/10));
         if($('contactAge'))$('contactAge').textContent=t.live?'':'Age '+Math.floor(clock-t.lastSeen)+'s';
-        setTextIfChanged($('battleAssessment'),assessmentText(t))
+        setHTMLIfChanged($('battleAssessment'),assessmentHTML(t))
       }
     }else if(u&&$('gridPos')){
       setTextIfChanged($('gridPos'),Math.round(u.x/10)+' / '+Math.round(u.y/10));
