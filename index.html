@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.9.9.3</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.10</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1577,14 +1577,25 @@ footer button {
   .zoom{grid-template-columns:repeat(2,44px)}
   .miniHelp{max-width:calc(100% - 125px)}
 }
+
+/* V0.10 roster selector and optional class reference */
+.rosterPicker{display:grid;gap:6px;padding:10px;margin-top:14px;border:1px solid #42606a;border-radius:8px;background:#132931}
+.rosterPicker label{font-size:13px;font-weight:700;color:#c5dfcf}
+.rosterPicker select{font:inherit;color:var(--text);background:#1c3441;border:1px solid #42606a;border-radius:6px;min-height:44px;max-width:100%;padding:8px}
+.rosterPicker small,.forceEntry small{font-size:12px;line-height:1.35}
+.rosterPicker summary{font-size:13px;font-weight:650;cursor:pointer;padding:8px 0;color:var(--accent)}
+#forceReference{display:grid;gap:6px;max-height:230px;overflow:auto}
+.forceEntry{display:grid;gap:4px;padding:8px;background:#1b3541;border-radius:5px}
+.forceEntry b{font-size:14px}.forceEntry p{font-size:13px;line-height:1.35;color:var(--text)}
+.unitPurpose small{display:block;margin-top:5px;font-size:12px;line-height:1.35}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.9.9.3</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.10</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span id="factionLegend" class="factionLegend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span></span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="rangeToggle" aria-label="Toggle selected unit range overlays" aria-pressed="true" title="Toggle range rings">Rng ✓</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
 <aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><div id="triadDiplomacySummary" hidden aria-live="polite"><div id="triadRelations"></div><div id="triadAlert"></div></div><details class="relationSettings"><summary id="relationSummary">Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><button id="relationApply" type="button" hidden>Apply diplomatic action</button><small id="relationHelp">Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small><small id="relationNotice" aria-live="polite"></small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.9.9.3 · RANGE CLARITY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><section class="rosterPicker"><label for="forceRosterSelect">Force roster</label><select id="forceRosterSelect"><option value="expanded">Expanded · new specialized units</option><option value="classic">Classic · original forces and saves</option></select><small id="rosterNotice"></small><details><summary>Formation reference</summary><div id="forceReference"></div></details></section><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Academy uses Classic formations to teach the core controls. Open Formation reference in the main menu to learn the Expanded classes.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.10 · FORCE COMPOSITION</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><label id="missionRadiusLabel" for="missionRadius">Mission area radius</label><select id="missionRadius"><option value="100">Compact · 100 grid units</option><option value="180" selected>Standard · 180 grid units</option><option value="260">Wide · 260 grid units</option></select><div id="missionEscortOptions" hidden><label for="missionEscortTarget">Ship to protect</label><select id="missionEscortTarget"></select></div><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><section id="sandboxVictorySettings" class="sandboxVictorySettings" hidden><h3>Sandbox victory rules</h3><label for="sandboxLead">Scoring faction</label><select id="sandboxLead"></select><label for="sandboxRule">Victory condition</label><select id="sandboxRule"><option value="conquest">Total conquest</option><option value="domination">Domination (75%)</option><option value="elimination">Elimination</option><option value="standing">Last faction standing</option><option value="unlimited">Unlimited</option></select><p id="sandboxRuleDesc"></p><p class="reportMeta">Your scoring faction and its direct allies form the coalition. Switching views does not change it. Active rules end immediately when met, including on an existing map. Lose if your coalition loses every formation; territorial rules also lose if no capture units survive or a hostile bloc meets the target.</p><button id="sandboxApply" class="primary">Apply victory rules</button><p id="sandboxProgress" class="sandboxProgress" aria-live="polite"></p></section><div id="objectiveResult" class="objectiveResult" hidden></div><button id="objectiveReportBtn" class="primary" hidden>View after-action report</button><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
@@ -1676,7 +1687,21 @@ const templates=[
   ['G03','green','ground','Juniper Armor Group',275,600,1.2],
   ['G04','green','naval','Greenwater Patrol',350,650,1.1],
   ['G05','green','logistics','Green Supply Convoy',75,510,1.5],
-  ['G06','green','ground','Greenhaven Reserve Group',95,495,1.1,{triadOnly:true}]
+  ['G06','green','ground','Greenhaven Reserve Group',95,495,1.1,{triadOnly:true}],
+  ['B11','blue','ground','Cedar Artillery Group',250,230,.85,{expandedOnly:true,role:'artillery'}],
+  ['B12','blue','ground','Alder Defense Group',380,250,.95,{expandedOnly:true,role:'airDefense'}],
+  ['B13','blue','air','Horizon Recon Flight',425,232,3.8,{expandedOnly:true,role:'recon'}],
+  ['B14','blue','naval','Breakwater Destroyer',540,610,1.05,{expandedOnly:true,role:'destroyer'}],
+  ['R11','red','ground','Granite Artillery Group',1280,300,.85,{expandedOnly:true,role:'artillery'}],
+  ['R12','red','ground','Raven Defense Group',1160,280,.95,{expandedOnly:true,role:'airDefense'}],
+  ['R13','red','air','Surveyor Recon Flight',1152,260,3.8,{expandedOnly:true,role:'recon'}],
+  ['R14','red','naval','Headland Destroyer',900,708,1.05,{expandedOnly:true,role:'destroyer'}],
+  ['G07','green','ground','Fern Artillery Group',105,520,.85,{expandedOnly:true,role:'artillery'}],
+  ['G08','green','ground','Juniper Defense Group',145,535,.95,{expandedOnly:true,role:'airDefense'}],
+  ['G09','green','air','Canopy Recon Flight',170,540,3.8,{expandedOnly:true,role:'recon'}],
+  ['G10','green','naval','Estuary Destroyer',400,710,1.05,{expandedOnly:true,role:'destroyer'}],
+  ['G11','green','air','Grove Strike Flight',170,540,3.5,{expandedOnly:true,role:'strike'}],
+  ['G12','green','naval','Reed Frigate',410,650,1.1,{expandedOnly:true,role:'frigate'}]
 ];
 // Index scenario definitions once; future factions can supply their own unit capabilities.
 const templateById=new Map(templates.map(t=>[t[0],t]));
@@ -1695,19 +1720,42 @@ const CLASSES={
   naval:{domain:'sea',sensor:250,range:145,damage:12,interval:10,fuel:.025,signature:1.1},
   logistics:{domain:'land',sensor:85,range:0,damage:0,interval:10,fuel:.01,signature:1}
 };
+// Expanded roster: deliberately invented, unitless game statistics. Classic
+// sessions retain the original profiles and every saved formation/order.
+const ROLE_DEFS={
+  infantry:{label:'Infantry',tag:'INF',type:'ground',capture:true,missions:['secure','joint'],description:'General-purpose ground formation. Captures and holds objectives.',stats:{}},
+  armor:{label:'Armor',tag:'ARM',type:'ground',capture:true,missions:['secure','joint'],description:'Higher game damage but consumes more fuel. Captures objectives.',stats:{damage:10,fuel:.019}},
+  artillery:{label:'Artillery',tag:'ART',type:'ground',capture:false,missions:['secure','joint'],targets:['ground','logistics'],description:'Specialized ground-only combat support. Cannot capture objectives.',stats:{sensor:150,range:125,damage:11,interval:12,fuel:.018,ammoCost:6}},
+  airDefense:{label:'Air defense',tag:'AD',type:'ground',capture:false,missions:['secure','joint'],targets:['air'],description:'Air-only combat support. Cannot capture objectives.',stats:{sensor:220,range:110,damage:9,interval:9,fuel:.017}},
+  fighter:{label:'Fighter',tag:'FTR',type:'air',missions:['cap','joint'],targets:['air'],description:'Air-only combat aircraft. Assigned to air superiority or joint support.',stats:{damage:10,interval:8}},
+  strike:{label:'Strike aircraft',tag:'STR',type:'air',missions:['cas','joint'],targets:['ground','logistics','naval'],description:'Engages surface contacts; cannot attack aircraft. Higher game supply use.',stats:{range:155,damage:12,interval:10,fuel:.08,ammoCost:5}},
+  recon:{label:'Recon aircraft',tag:'REC',type:'air',missions:['recon'],targets:[],description:'Dedicated unarmed reconnaissance. Improved sensor radius; no offensive weapons.',stats:{sensor:380,range:0,damage:0,fuel:.06}},
+  patrol:{label:'Patrol vessel',tag:'PTL',type:'naval',missions:['sea','escort','joint'],targets:['naval','ground','logistics'],description:'Light surface formation with lower fuel consumption.',stats:{range:130,damage:10,fuel:.02}},
+  frigate:{label:'Frigate',tag:'FRG',type:'naval',missions:['sea','escort','joint'],description:'General-purpose naval formation for patrol, escort and joint support.',stats:{}},
+  destroyer:{label:'Destroyer',tag:'DST',type:'naval',missions:['sea','escort','joint'],description:'Heavier game damage and higher supply consumption.',stats:{sensor:275,range:155,damage:14,interval:12,fuel:.033,ammoCost:6}}
+};
+const ROLE_BY_ID={B01:'infantry',B02:'armor',B03:'fighter',B04:'strike',B05:'frigate',B06:'patrol',R01:'infantry',R02:'armor',R03:'fighter',R04:'strike',R05:'frigate',R06:'patrol',G01:'infantry',G02:'fighter',G03:'armor',G04:'patrol',G06:'infantry'};
+const ROLE_PROFILES=Object.fromEntries(Object.entries(ROLE_DEFS).map(([id,r])=>[id,{...CLASSES[r.type],...r.stats}]));
+let forceRoster='classic';
+const roleKey=u=>forceRoster==='expanded'&&u?(templateById.get(u.id)?.[7]?.role||ROLE_BY_ID[u.id]||null):null;
+const roleDef=u=>ROLE_DEFS[roleKey(u)]||null;
+const roleTag=u=>roleDef(u)?.tag||'';
+const canHitType=(u,t)=>{const targets=roleDef(u)?.targets;return !targets||targets.includes(t.type)};
+const ammoCost=u=>profile(u).ammoCost||4;
+const armed=u=>!!u&&u.type!=='logistics'&&!unitHasCapability(u,'ew')&&profile(u).damage>0&&profile(u).range>0;
 // Scenario configuration is deliberately separate from the shared engine.
 const SCENARIO={id:'vesper-strait',playerSide:'blue',defeatSide:'red',landOwners:['blue','red'],victoryTarget:8,victoryHold:60};
 let activeMode='campaign', coalitionSide='blue', triadLayout=false;
 const isCoalition=(m=activeMode)=>m==='coalition';
 const scoredMode=(m=activeMode)=>m==='sandbox'||isCoalition(m);
-const saveSlot=(m,side=coalitionSide)=>isCoalition(m)?'coalition:'+side:m;
+const saveSlot=(m,side=coalitionSide,roster=forceRoster)=>(roster==='expanded'&&m!=='academy'?'expanded:':'')+(isCoalition(m)?'coalition:'+side:m);
 const COALITION_NAME='Operation Triad';
 const factionIds=(m=activeMode)=>Object.keys(FACTIONS).filter(id=>!FACTIONS[id].sandboxOnly||scoredMode(m));
 const activeFaction=id=>factionIds().includes(id);
-const activeTemplate=(t,m=activeMode)=>factionIds(m).includes(t[1])&&(!t[7]?.triadOnly||isCoalition(m));
+const activeTemplate=(t,m=activeMode)=>factionIds(m).includes(t[1])&&(!t[7]?.triadOnly||isCoalition(m))&&(!t[7]?.expandedOnly||forceRoster==='expanded'&&m!=='academy');
 const hasFaction=id=>typeof id==='string'&&Object.hasOwn(FACTIONS,id);
 const factionMap=make=>Object.fromEntries(factionIds().map(id=>[id,make(id)]));
-const faction=u=>FACTIONS[u.side]||FACTIONS[SCENARIO.playerSide], profile=u=>CLASSES[u.type]||CLASSES.ground;
+const faction=u=>FACTIONS[u.side]||FACTIONS[SCENARIO.playerSide], profile=u=>ROLE_PROFILES[roleKey(u)]||CLASSES[u.type]||CLASSES.ground;
 const relationTypes=['hostile','neutral','allied'];
 let relations={};
 // Relationships are symmetric; missing pairs are neutral unless the scenario declares hostility.
@@ -2227,7 +2275,7 @@ function drawTrack(u,t){
   ctx.fillStyle=c;
   ctx.font='600 10px system-ui';
   ctx.textAlign='center';
-  ctx.fillText(trackLabel(t)+(t.live?'':' · '+Math.floor(clock-t.lastSeen)+'s'),x,y+25);
+  ctx.fillText(trackLabel(t)+(stage==='Confirmed'&&roleTag(u)?' · '+roleTag(u):'')+(t.live?'':' · '+Math.floor(clock-t.lastSeen)+'s'),x,y+25);
   ctx.restore()
 }
 function renderTrackPanel(u,t,p){
@@ -2300,7 +2348,7 @@ function upgrade(u){
     supplyOrder:u.supplyOrder||null,
     convoyOrder:u.convoyOrder||null,
     recoveryOrder:u.type==='logistics'&&typeof u.recoveryOrder?.depot==='string'?{depot:u.recoveryOrder.depot}:null,
-    roe:u.type==='logistics'||ewCapable(u)?'hold':(['hold','defensive','free'].includes(u.roe)?u.roe:'free')
+    roe:!armed(u)?'hold':(['hold','defensive','free'].includes(u.roe)?u.roe:'free')
   };
 }
 function friendly(u){
@@ -2424,6 +2472,7 @@ function storeGame(){
       airDifficulty,
       journal:journal.slice(0,100),
       schema:8,
+      ...(forceRoster==='expanded'?{forceRoster:'expanded'}:{}),
       ...(isCoalition()?{triadLayout:triadLayout?1:0,triadDiplomacy:JSON.parse(JSON.stringify(triadDiplomacy))}:{}),
       ewOverlay,
       tracks:trackBooks,
@@ -2467,9 +2516,10 @@ function fresh(m){
 function valid(v){
   return v&&Array.isArray(v.units)&&v.units.length&&v.units.every(u=>templateById.has(u.id)&&hasFaction(u.side)&&templateById.get(u.id)[1]===u.side&&Number.isFinite(u.x)&&Number.isFinite(u.y)&&Number.isFinite(u.rate))&&Number.isFinite(v.clock)
 }
-function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coalitionSide){
+function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coalitionSide,chosenRoster=forceRoster){
   if(game&&mode&&!reset)storeGame();
   practice=m==='academy'&&practiceRun;
+  forceRoster=m!=='academy'&&chosenRoster==='expanded'?'expanded':'classic';
   if(isCoalition(m))coalitionSide=['blue','red','green'].includes(chosenSide)?chosenSide:'blue';
   const slot=saveSlot(m);
   let s=!reset&&valid(saves[slot])?saves[slot]:fresh(m);
@@ -2558,7 +2608,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.9.9.3';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+(forceRoster==='expanded'?' · EXP':'')+' · V0.10';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch faction views or disable faction AI in sandbox controls.':'Select a '+FACTIONS[perspective].name+' unit to issue orders.';
   $('battlelog').classList.add('hidden');
@@ -2673,7 +2723,7 @@ function renderPanel(){
   let moving=u.tx!==null,own=friendly(u),f=faction(u),can=controllable(u),state=own?stateLabel(u):knownUnit(u)?'Allied':'Detected';
   p.innerHTML='<div class="unithead"><div class="uniticon" style="color:'+f.color+'">'+unitGlyph(u)+'</div><div><h3>'+u.name+'</h3><p>'+f.name+' force · '+u.type+' formation</p></div></div><div class="rangeDetail" id="rangeDetail">'+rangeDetailHTML(u)+'</div>'+unitPurposeHTML(u)+'<div class="stats"><div><small>UNIT ID</small><b>'+u.id+'</b></div><div><small>STATUS</small><b id="unitState">'+state+'</b></div><div><small>GRID</small><b id="gridPos">'+Math.round(u.x/10)+' / '+Math.round(u.y/10)+'</b></div></div>'+ (own?'<div id="readiness" class="readiness">'+meter('Strength',u.hp)+meter('Ammo',u.ammo)+meter('Fuel',u.fuel)+meter('Morale',u.morale)+'</div><div class="rangeNote">Terrain: <span id="terrainName">'+terrainName(u)+'</span></div><div class="roe"><label for="roe">Rules of engagement</label><select id="roe" '+(!can?'disabled':'')+'><option value="hold">Hold fire</option><option value="defensive">Defensive only</option><option value="free">Weapons free</option></select></div>':(knownUnit(u)?'<p class="rangeNote">Allied formation · shared position and intelligence. No command authority.</p>':'<p class="rangeNote">Detected contact · readiness and orders unknown.</p>'))+'<div class="orders"><button id="move" class="primary" '+(!can?'disabled':'')+'>'+ (ordering?'Cancel order':'Move order')+'</button><button id="hold" '+(!can||(!moving&&!activeMission(u)&&!u.supplyOrder&&!u.convoyOrder&&!u.recoveryOrder)?'disabled':'')+'>Hold</button><button id="focus">Locate</button></div>';
   if(own){
-    if(mode!=='academy'&&u.type==='air'&&!ewCapable(u))appendAirCombatReport(u,p);
+    if(mode!=='academy'&&u.type==='air'&&armed(u))appendAirCombatReport(u,p);
     appendSensorControls(u,p);
     appendEWControls(u,p);
     appendSupplyControls(u,p);
@@ -2689,7 +2739,7 @@ function renderPanel(){
       p.append(el)
     }
     $('roe').value=u.roe;
-    if(u.type==='logistics'||ewCapable(u))$('roe').disabled=true;
+    if(!armed(u))$('roe').disabled=true;
     $('roe').onchange=()=>{
       u.roe=$('roe').value;
       if(mode==='academy'&&lesson>=6&&u.id==='B03'){
@@ -2797,7 +2847,7 @@ $('viewToggle').onclick=()=>{
 };
 // Triad uses explicit diplomatic proposals; Sandbox retains direct relationship editing.
 function triadCombatPower(side){
-  return game.units.filter(u=>u.side===side&&alive(u)&&u.type!=='logistics'&&!ewCapable(u)).reduce((sum,u)=>sum+(u.hp/100)*(.5+.5*u.morale/100)*(.5+.5*u.ammo/100),0);
+  return game.units.filter(u=>u.side===side&&alive(u)&&armed(u)).reduce((sum,u)=>sum+(u.hp/100)*(.5+.5*u.morale/100)*(.5+.5*u.ammo/100),0);
 }
 function syncRelationsUI(){
   const other=$('relationFaction'),value=$('relationValue');
@@ -3304,21 +3354,31 @@ $('restart').onclick=()=>{
     confirmAcademyReset()
   }else if(mode){
     const currentMode=mode;
-    const title=currentMode==='campaign'?'Campaign':isCoalition(currentMode)?COALITION_NAME+' · '+FACTIONS[coalitionSide].name:'Sandbox';
+    const title=(currentMode==='campaign'?'Campaign':isCoalition(currentMode)?COALITION_NAME+' · '+FACTIONS[coalitionSide].name:'Sandbox')+' ('+forceRoster+')';
     requestReset('Reset '+title+'?', 'This will replace the saved '+title+' session with a new one. Your other modes are unchanged.', 'Reset '+title, ()=>start(currentMode,true))
   }
 };
-document.querySelectorAll('[data-mode]').forEach(b=>{
-  let m=b.dataset.mode;
-  if(valid(saves[m]))b.querySelector('small').textContent+=' · Resume saved';
-  b.onclick=()=>start(m)
-});
-function refreshCampaignChoices(){
-  for(const id of ['blue','red','green']){
-    $('triad-'+id).textContent=FACTIONS[id].name+' · '+(valid(saves[saveSlot('coalition',id)])?'Resume saved campaign':'Start campaign');
-  }
+let menuRoster=Object.keys(saves).some(k=>!k.startsWith('expanded:')&&k!=='academy'&&valid(saves[k]))?'classic':'expanded';
+const rosterPicker=$('forceRosterSelect');
+rosterPicker.value=menuRoster;
+rosterPicker.onchange=()=>{menuRoster=rosterPicker.value==='classic'?'classic':'expanded';refreshCampaignChoices()};
+const modeButtons=[...document.querySelectorAll('[data-mode]')];
+for(const b of modeButtons){
+  const m=b.dataset.mode,small=b.querySelector('small');
+  b.dataset.originalDescription=small.textContent;
+  b.onclick=()=>start(m,false,null,false,coalitionSide,menuRoster);
 }
-for(const id of ['blue','red','green'])$('triad-'+id).onclick=()=>start('coalition',false,null,false,id);
+function refreshCampaignChoices(){
+  for(const b of modeButtons){
+    const m=b.dataset.mode,slot=saveSlot(m,coalitionSide,menuRoster);
+    b.querySelector('small').textContent=b.dataset.originalDescription+(valid(saves[slot])?' · Resume saved':'');
+  }
+  for(const id of ['blue','red','green']){
+    $('triad-'+id).textContent=FACTIONS[id].name+' · '+(valid(saves[saveSlot('coalition',id,menuRoster)])?'Resume saved campaign':'Start campaign');
+  }
+  $('rosterNotice').textContent=menuRoster==='expanded'?'Expanded: specialized formations and separate saves.':'Classic: original formations, rules and existing saves.';
+}
+for(const id of ['blue','red','green'])$('triad-'+id).onclick=()=>start('coalition',false,null,false,id,menuRoster);
 refreshCampaignChoices();
 $('rosterBtn').onclick=()=>{
   $('unitlist').classList.toggle('hidden');
@@ -3652,7 +3712,7 @@ function rangeDetailHTML(u){
   if(v.unknown)return '<b>Weapon range unknown</b><small>Confirm the contact to identify its nominal range.</small>';
   const weapon=v.weapon? v.weapon+' grid units':'None';
   if(v.estimated)return '<b>Est. weapon range: '+weapon+'</b><small>'+(!v.live?'Last identified class · position is stale; no live range ring.':'Nominal class estimate at the reported position · actual ability to fire is unknown.')+'</small>';
-  return '<b>Weapon range: '+weapon+'</b><span>Sensor radius: '+Math.round(v.sensor)+' grid units</span><small>Maximum range; detection, ROE, mission and readiness still apply. Sensor reach depends on the target.</small>';
+  return '<b>Weapon range: '+weapon+'</b><span>Sensor radius: '+Math.round(v.sensor)+' grid units</span>'+(roleDef(u)&&armed(u)?'<span class="classStats">Base game damage '+profile(u).damage+' · Ammo '+ammoCost(u)+' pts / exchange</span>':'')+'<small>Maximum range; detection, ROE, mission and readiness still apply. Sensor reach depends on the target.</small>';
 }
 function drawSelection(x,y){
   ctx.save();ctx.strokeStyle='#f7f4df';ctx.lineWidth=1.8;ctx.setLineDash([]);
@@ -3822,7 +3882,7 @@ function draw(){
     ctx.font='600 10px system-ui';
     ctx.textAlign='center';
     ctx.fillStyle=color;
-    ctx.fillText(u.id,x,y+24);
+    ctx.fillText(u.id+(roleTag(u)?' · '+roleTag(u):''),x,y+24);
     if(friendly(u)){
       ctx.fillStyle='#0a171d';
       ctx.fillRect(x-14,y-19,28,3);
@@ -3854,7 +3914,7 @@ function aiOrder(u,x,y){
 }
 function aiStep(u){
   if(!isAIControlled(u.side)||!alive(u)||u.fuel<=0||activeMission(u)||u.supplyOrder||u.type==='logistics')return;
-  let threats=game.units.filter(v=>sees(u,v)).sort((a,b)=>dist(u,a)-dist(u,b)),t=threats[0],home=templateById.get(u.id);
+  let threats=game.units.filter(v=>canHitType(u,v)&&sees(u,v)).sort((a,b)=>dist(u,a)-dist(u,b)),t=threats[0],home=templateById.get(u.id);
   if(!home)return;
   if(u.hp<28||u.ammo<8||u.morale<25){
     u.roe='defensive';
@@ -3892,7 +3952,7 @@ function airCombatBlocked(u){
   return ''
 }
 function targetCandidates(u){
-  return game.units.filter(t=>sees(u,t)&&missionAllows(u,t)&&dist(u,t)<=range(u)&&(u.roe!=='defensive'||(enhancedMission(activeMission(u))?recentAttacker(u,t):u.lastAttacker===t.id)))
+  return game.units.filter(t=>sees(u,t)&&canHitType(u,t)&&missionAllows(u,t)&&dist(u,t)<=range(u)&&(u.roe!=='defensive'||(enhancedMission(activeMission(u))?recentAttacker(u,t):u.lastAttacker===t.id)))
 }
 function airTargetPriority(u,t){
   if(mode==='academy'||u.type!=='air'||airDifficultyApplies(u)&&airDifficulty==='relaxed')return 0;
@@ -3914,7 +3974,7 @@ function airCombatSummary(u){
   let blocked=airCombatBlocked(u);
   if(blocked)return blocked;
   if(u.roe==='hold')return 'Hold fire · weapons inactive';
-  if(u.ammo<4)return 'Not enough ammunition to engage';
+  if(u.ammo<ammoCost(u))return 'Not enough ammunition to engage';
   if(u.roe==='defensive'&&u.threat<=0)return 'Defensive only · awaiting hostile fire';
   let m=activeMission(u);
   if(noncombatMission(m)&&(enhancedMission(m)||!m.paused))return 'Non-combat mission · weapons inactive';
@@ -3948,11 +4008,11 @@ function combatStep(sim){
   }
   let hits=[];
   for(let u of game.units){
-    if(!alive(u)||u.type==='logistics'||ewCapable(u)||airCombatBlocked(u)||u.ammo<4||u.cooldown>0||u.roe==='hold'||u.roe==='defensive'&&u.threat<=0)continue;
+    if(!alive(u)||!armed(u)||airCombatBlocked(u)||u.ammo<ammoCost(u)||u.cooldown>0||u.roe==='hold'||u.roe==='defensive'&&u.threat<=0)continue;
     let target=chooseCombatTarget(u);
     if(!target)continue;
     u.engaging=true;
-    u.ammo=clamp(u.ammo-4);
+    u.ammo=clamp(u.ammo-ammoCost(u));
     u.cooldown=profile(u).interval;
     let factors=damageFactors(u,target),damage=factors.damage;
     if(mode!=='academy'&&u.type==='air')u.airLastFire={...factors,time:clock};
@@ -4223,6 +4283,14 @@ const MISSION_TYPES={
     patrol:false
   }
 };
+function missionCompatible(u,type){
+  const def=MISSION_TYPES[type];
+  if(!def||!u||!def.types.includes(u.type)||type==='ew'&&!ewCapable(u))return false;
+  if(forceRoster!=='expanded')return true;
+  if(ewCapable(u))return type==='ew';
+  const role=roleDef(u);
+  return type!=='ew'&&(!role||role.missions.includes(type));
+}
 let missions=[],draft=null,missionSerial=0;
 // All radii are fictional map-grid units, not real-world distances.
 const MISSION_RADII=[100,180,260], DEFAULT_MISSION_RADIUS=180;
@@ -4233,7 +4301,7 @@ const recentAttacker=(u,t)=>u.threat>0&&(u.lastAttacker===t.id||(u.missionAttack
 const missionTargetType=(m,t)=>m.type==='cap'?t.type==='air':m.type==='cas'?t.type==='ground':m.type==='sea'||m.type==='escort'?t.type==='naval':true;
 // Patrol response and automatic self-defense are deliberately separate.
 function patrolContact(u,t,m){
-  if(!alive(t)||!hostile(u,t)||!missionTargetType(m,t)||dist(u,m)>missionRadius(m)||dist(t,m)>missionRadius(m))return false;
+  if(!alive(t)||!hostile(u,t)||!canHitType(u,t)||!missionTargetType(m,t)||dist(u,m)>missionRadius(m)||dist(t,m)>missionRadius(m))return false;
   if(sees(u,t))return true;
   const track=trackBooks[u.side]?.[t.id];
   if(advancedSensors()&&(!track?.live||trackStage(track)==='Unknown'))return false;
@@ -4270,7 +4338,7 @@ function cleanMissions(raw){
     ...m,
     x:clamp(m.x,0,W),
     y:clamp(m.y,0,H),
-    units:m.units.filter(id=>game.units.some(u=>u.id===id&&u.side===m.side&&MISSION_TYPES[m.type].types.includes(u.type)&&(m.type!=='ew'||ewCapable(u)))),
+    units:m.units.filter(id=>game.units.some(u=>u.id===id&&u.side===m.side&&missionCompatible(u,m.type))),
     paused:!!m.paused,
     ...(!m.ai?{radius:missionRadius(m),escortTarget:m.type==='escort'&&typeof m.escortTarget==='string'&&!m.units.includes(m.escortTarget)?m.escortTarget:null}:{})
   })).filter(m=>m.units.length)
@@ -4290,6 +4358,8 @@ function detachUnit(u,clear=true){
   }
 }
 function addMission(type,side,units,x,y,ai=false,options={}){
+  units=units.filter(u=>u.side===side&&missionCompatible(u,type));
+  if(!units.length)return null;
   let m={id:'M'+Math.floor(clock)+'-'+(++missionSerial)+'-'+Math.random().toString(36).slice(2,6),type,side,units:units.map(u=>u.id),x,y,paused:false,ai,...(!ai?{radius:missionRadius(options),escortTarget:options.escortTarget||null}:{})};
   for(let u of units){
     cancelSupply(u);
@@ -4360,7 +4430,7 @@ function missionStep(u){
     if(['cap','cas','sea'].includes(m.type)){
       if((u.nextResponse||0)<=clock){
         u.nextResponse=clock+12;
-        const target=u.roe!=='hold'&&u.ammo>=4&&(!ewCapable(u))&&game.units.filter(t=>patrolContact(u,t,m)&&(u.roe!=='defensive'||recentAttacker(u,t))).sort((a,b)=>dist(u,a)-dist(u,b))[0];
+        const target=u.roe!=='hold'&&u.ammo>=ammoCost(u)&&armed(u)&&game.units.filter(t=>patrolContact(u,t,m)&&(u.roe!=='defensive'||recentAttacker(u,t))).sort((a,b)=>dist(u,a)-dist(u,b))[0];
         if(target){
           if(dist(u,target)<=range(u)&&sees(u,target)){clearRoute(u);u.missionResponding=true;u.mstate='Responding to contact';return}
           const p=nearestLegal(domain(u),target.x,target.y);
@@ -4443,7 +4513,7 @@ function syncAirDifficulty(){
   controls.hidden=mode==='academy'||!mode;
   select.value=airDifficulty;
   select.disabled=mode==='sandbox'&&!aiEnabled();
-  $('difficultyDetail').textContent=select.disabled?aiLabel()+' is disabled.':AIR_DIFFICULTIES[airDifficulty]+' Base aircraft stats are equal.'
+  $('difficultyDetail').textContent=select.disabled?aiLabel()+' is disabled.':AIR_DIFFICULTIES[airDifficulty]+' Matching aircraft classes have equal base stats across factions.'
 }
 function splitLegacyAirMissions(){
   for(let m of [...missions].filter(m=>m.ai&&isAIControlled(m.side)&&m.type==='joint')){
@@ -4473,12 +4543,13 @@ function changeAirDifficulty(value){
 }
 $('airDifficulty').onchange=()=>changeAirDifficulty($('airDifficulty').value);
 function aiAssignmentReady(u){
-  return alive(u)&&u.hp>=28&&u.ammo>=8&&u.fuel>15&&!u.supplyOrder&&u.type!=='logistics'&&!ewCapable(u)
+  return alive(u)&&u.hp>=28&&u.ammo>=Math.max(8,ammoCost(u))&&u.fuel>15&&!u.supplyOrder&&armed(u)
 }
 function aiMembers(m,type){
   return game.units.filter(u=>u.side===m.side&&m.units.includes(u.id)&&alive(u)&&(!type||u.type===type))
 }
 function attachAIUnits(type,side,units,x,y){
+  units=units.filter(u=>missionCompatible(u,type));
   if(!units.length)return null;
   let m=missions.find(m=>m.ai&&m.side===side&&m.type===type&&aiMembers(m).length);
   let free=units.filter(u=>activeMission(u)!==m||!m);
@@ -4500,7 +4571,26 @@ function attachAIUnits(type,side,units,x,y){
   }
   return m
 }
+function reconcileExpandedAssignments(side){
+  // Keep user/return orders and use only compatible roles for AI groups.
+  for(const m of [...missions].filter(m=>m.ai&&m.side===side))for(const u of game.units.filter(u=>m.units.includes(u.id)&&!missionCompatible(u,m.type)))detachUnit(u,!u.supplyOrder);
+  missions=missions.filter(m=>!m.ai||m.side!==side||aiMembers(m).length);
+  const ready=game.units.filter(u=>u.side===side&&aiAssignmentReady(u)&&!activeMission(u));
+  const ground=ready.filter(u=>u.type==='ground'),air=ready.filter(u=>u.type==='air'),sea=ready.filter(u=>u.type==='naval');
+  const canJoint=airDifficulty==='veteran'&&ground.length&&air.length;
+  if(canJoint)attachAIUnits('joint',side,[...ground,...air],...factionAnchor(side,'joint'));
+  else{
+    attachAIUnits('secure',side,ground,...factionAnchor(side,'secure'));
+    attachAIUnits('cap',side,air.filter(u=>missionCompatible(u,'cap')),...factionAnchor(side,'cap'));
+    attachAIUnits('cas',side,air.filter(u=>missionCompatible(u,'cas')),...factionAnchor(side,'cas'));
+  }
+  attachAIUnits('sea',side,sea,...factionAnchor(side,'sea'));
+  const scouts=game.units.filter(u=>u.side===side&&alive(u)&&roleKey(u)==='recon'&&!activeMission(u)&&!u.supplyOrder&&u.fuel>15);
+  attachAIUnits('recon',side,scouts,...factionAnchor(side,'recon'));
+}
 function reconcileAirAssignments(side){
+  if(forceRoster==='expanded'){reconcileExpandedAssignments(side);return}
+
   // Recovering aircraft keep their orders and can be reassigned when ready.
   // Dead-only AI groups cannot block a needed replacement patrol.
   missions=missions.filter(m=>!m.ai||m.side!==side||!['cap','cas','joint','secure'].includes(m.type)||aiMembers(m).length);
@@ -4547,7 +4637,7 @@ function planEnemyMissions(){
   for(const side of factionIds()){
     if(!isAIControlled(side))continue;
     reconcileAirAssignments(side);
-    for(let m of missions.filter(m=>m.side===side&&m.ai)){
+    for(let m of missions.filter(m=>m.side===side&&m.ai&&m.type!=='recon')){
       if((m.nextReview||0)>clock)continue;
       m.nextReview=clock+reviewDelay(m.type);
       let own=game.units.filter(u=>u.side===side&&alive(u)),observers=game.units.filter(u=>sharesIntel(side,u.side)&&alive(u)),known=game.units.filter(t=>hostileSides(side,t.side)&&observers.some(u=>sees(u,t)));
@@ -4624,7 +4714,7 @@ function missionTypeUI(preserveTarget=false){
   $('missionRadiusLabel').textContent=escort?'Protection circle':'Mission area radius';
   $('missionDesc').textContent=t.desc+(noncombatMission({type})?' Weapons remain inactive even while paused.':' Recent attackers can be engaged in self-defense even outside the area or during a mission pause, subject to normal weapon and detection rules. Hold fire still prevents firing.')+(['cap','cas','sea'].includes(type)?' Patrols can respond to live classified shared contacts; firing still requires local detection.':'');
   $('missionUnits').replaceChildren();
-  let list=game.units.filter(u=>controllable(u)&&t.types.includes(u.type)&&(type!=='ew'||ewCapable(u))&&(!escort||u.id!==target.value));
+  let list=game.units.filter(u=>controllable(u)&&missionCompatible(u,type)&&(!escort||u.id!==target.value));
   for(let u of list){
     let lab=document.createElement('label'),cb=document.createElement('input');
     cb.type='checkbox';
@@ -4635,7 +4725,7 @@ function missionTypeUI(preserveTarget=false){
     $('missionUnits').append(lab)
   }
   $('missionPick').disabled=!list.length;
-  $('missionError').textContent=list.length?'':'No eligible formations in this view.'
+  $('missionError').textContent=list.length?'':'No eligible formations in this view. Check the formation’s compatible missions.'
 }
 function renderMissions(){
   let list=$('missionList');
@@ -4731,7 +4821,7 @@ $('missionPick').onclick=()=>{
   const radius=missionRadius({radius:Number($('missionRadius').value)});
   if(type==='escort'){
     const lead=game.units.find(u=>u.id===$('missionEscortTarget').value&&u.side===perspective&&alive(u)&&u.type==='naval');
-    const units=game.units.filter(u=>ids.includes(u.id)&&controllable(u)&&u.type==='naval');
+    const units=game.units.filter(u=>ids.includes(u.id)&&controllable(u)&&missionCompatible(u,'escort'));
     if(!lead||!units.length||escortWouldCycle(units.map(u=>u.id),lead.id)){
       $('missionError').textContent='Choose a separate friendly ship and at least one escort. Circular escort assignments are not allowed.';return
     }
@@ -4747,7 +4837,7 @@ $('missionPick').onclick=()=>{
 function commitMission(x,y){
   let d=draft;
   if(!d)return;
-  let units=game.units.filter(u=>d.ids.includes(u.id)&&controllable(u));
+  let units=game.units.filter(u=>d.ids.includes(u.id)&&controllable(u)&&missionCompatible(u,d.type));
   if(!units.length){
     draft=null;
     return
@@ -5517,6 +5607,7 @@ const territoryColors={neutral:'#777e75',contested:'#c6a35b'};
 const CAPTURE_RADIUS=56,CAPTURE_TIME=24,VICTORY_TARGET=SCENARIO.victoryTarget,VICTORY_HOLD=SCENARIO.victoryHold;
 let objectives=restoreObjectives(),victory=restoreVictory(),regions5=makeTerritoryPolys(),territoryVisible=true;
 function platformKind(u){
+  if(['artillery','airDefense'].includes(roleKey(u)))return roleKey(u);
   return u.type==='ground'&&/armor/i.test(u.name)?'armor':u.type
 }
 function unitKind(u){
@@ -5533,15 +5624,18 @@ const UNIT_ROLES={
   'ew-ground':{label:'Ground EW support',description:'Land-based electronic warfare support for jamming, listening, decoys and disruption. Not infantry or armor; cannot fight or capture territory.'}
 };
 function unitRole(u){
+  const custom=roleDef(u);if(custom)return custom;
   const kind=unitKind(u);
   return UNIT_ROLES[kind==='ew'?'ew-'+u.type:kind]||UNIT_ROLES.ground
 }
 function unitPurposeHTML(u){
   const r=unitRole(u);
-  return '<div class="unitPurpose'+(ewCapable(u)?' ewPurpose':'')+'"><strong>'+r.label+'</strong><p>'+r.description+'</p></div>'
+  return '<div class="unitPurpose'+(ewCapable(u)?' ewPurpose':'')+'"><strong>'+r.label+'</strong><p>'+r.description+'</p>'+(roleDef(u)?'<small>Compatible missions: '+r.missions.map(k=>MISSION_TYPES[k].name).join(' · ')+'</small>':'')+'</div>'
 }
 const glyphPaths={
   ground:'<path d="M5 5L25 19M25 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+  artillery:'<circle cx="15" cy="12" r="5" fill="currentColor"/>',
+  airDefense:'<path d="M4 18A11 11 0 0 1 26 18M15 7V18" stroke="currentColor" stroke-width="2.2" fill="none"/>',
   armor:'<ellipse cx="15" cy="12" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/>',
   air:'<path d="M15 1L18 9L28 15L28 18L18 15L17 20L21 23L15 21L9 23L13 20L12 15L2 18L2 15L12 9Z" fill="currentColor"/>',
   naval:'<path d="M2 14H28L23 20H7Z" fill="currentColor"/><path d="M11 14V8H20V14M15 8V3" stroke="currentColor" stroke-width="2" fill="none"/>',
@@ -5576,6 +5670,8 @@ function drawUnitGlyph(u,x,y,c){
     ctx.lineTo(5,19);
     ctx.stroke()
   }
+  else if(k==='artillery'){ctx.beginPath();ctx.arc(15,12,5,0,Math.PI*2);ctx.fill()}
+  else if(k==='airDefense'){ctx.beginPath();ctx.arc(15,18,11,Math.PI,Math.PI*2);ctx.moveTo(15,7);ctx.lineTo(15,18);ctx.stroke()}
   else if(k==='armor'){
     ctx.beginPath();
     ctx.ellipse(15,12,12,6.5,0,0,Math.PI*2);
@@ -5680,10 +5776,10 @@ function transferObjective(o,side){
   dirty=true;
   updateObjectiveScore()
 }
-const canCaptureTerritory=u=>!!u&&u.type==='ground'&&!ewCapable(u);
+const canCaptureTerritory=u=>!!u&&u.type==='ground'&&!ewCapable(u)&&roleDef(u)?.capture!==false;
 function captureEligibility(u){
   if(!u)return 'Select a friendly infantry or armored formation to capture.';
-  if(!canCaptureTerritory(u))return 'Cannot capture territory · '+(ewCapable(u)?'Electronic warfare support':u.type==='logistics'?'Logistics support':u.type==='air'?'Aircraft':'Naval formation');
+  if(!canCaptureTerritory(u))return 'Cannot capture territory · '+(ewCapable(u)?'Electronic warfare support':u.type==='logistics'?'Logistics support':u.type==='air'?'Aircraft':u.type==='ground'?'Specialized support formation':'Naval formation');
   if(!alive(u)||u.hp<15)return 'Cannot capture territory · strength below 15%';
   return 'Can capture territory · 24 uncontested simulation seconds. Use Objectives → Capture / move.';
 }
@@ -5845,7 +5941,7 @@ function drawObjectiveMarkers(sc){
   }
 }
 function aiObjective(side,m){
-  let own=game.units.filter(u=>m.units.includes(u.id)&&u.type==='ground'&&alive(u)&&!u.supplyOrder);
+  let own=game.units.filter(u=>m.units.includes(u.id)&&(forceRoster==='expanded'?canCaptureTerritory(u):u.type==='ground')&&alive(u)&&!u.supplyOrder);
   if(!own.length)return null;
   let options=objectives.filter(o=>canClaimObjective(side,o)&&!o.contested);
   if(isCoalition()){
@@ -5888,7 +5984,7 @@ function renderObjectives(){
   let legend=document.createElement('span');
   legend.textContent='Neutral / contested '+objectives.filter(o=>o.owner==='neutral'||o.contested||o.pressure).length;
   score.append(legend);
-  $('objectiveRule').textContent=mode==='campaign'?'Campaign victory: control '+VICTORY_TARGET+' objectives uncontested for '+VICTORY_HOLD+' simulation seconds. Red wins by the same objective rule, or if Blue loses every infantry and armor formation. Electronic warfare, ships, aircraft and convoys cannot capture.':'Infantry and armor capture after '+CAPTURE_TIME+' uninterrupted simulation seconds. Electronic warfare, aircraft, ships and convoys cannot capture territory.';
+  $('objectiveRule').textContent=mode==='campaign'?'Campaign victory: control '+VICTORY_TARGET+' objectives uncontested for '+VICTORY_HOLD+' simulation seconds. Red wins by the same objective rule, or if Blue loses every infantry and armor formation. Specialized support, electronic warfare, ships, aircraft and convoys cannot capture.':'Infantry and armor capture after '+CAPTURE_TIME+' uninterrupted simulation seconds. Specialized support, electronic warfare, aircraft, ships and convoys cannot capture territory.';
   let result=$('objectiveResult');
   result.hidden=!victory.winner&&!victory.side;
   $('objectiveReportBtn').hidden=mode!=='campaign'||!victory.winner;
@@ -6982,6 +7078,8 @@ function triadDiplomacyStep(){
 }
 
 // ==== 17-launch.js ====
+// Optional class reference complements the unchanged 28 Academy exercises.
+$('forceReference').innerHTML=Object.values(ROLE_DEFS).map(r=>'<div class="forceEntry"><b>'+r.label+' · '+r.tag+'</b><p>'+r.description+'</p><small>Mission compatibility: '+r.missions.map(k=>MISSION_TYPES[k].name).join(' · ')+'</small></div>').join('')+'<small>EW and supply formations retain their existing support roles. All values are fictional game abstractions.</small>';
 window.addEventListener('pagehide',storeGame);
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){
