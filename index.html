@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.9.8.6</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.9.9.2</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1566,14 +1566,14 @@ footer button {
 .bdaKey em{background:repeating-linear-gradient(135deg,#b3a164 0 3px,#6c6341 3px 6px)}
 @media(max-width:700px) and (orientation:portrait){.bdaBody{gap:5px}.bdaMeta{gap:3px 6px}}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.9.8.6</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.9.9.2</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span id="factionLegend" class="factionLegend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span></span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
 <aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><div id="triadDiplomacySummary" hidden aria-live="polite"><div id="triadRelations"></div><div id="triadAlert"></div></div><details class="relationSettings"><summary id="relationSummary">Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><button id="relationApply" type="button" hidden>Apply diplomatic action</button><small id="relationHelp">Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small><small id="relationNotice" aria-live="polite"></small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.9.8.6 · BATTLE DAMAGE ASSESSMENT</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
-<div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Restart as often as needed.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.9.9.2 · MISSION RELIABILITY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><label id="missionRadiusLabel" for="missionRadius">Mission area radius</label><select id="missionRadius"><option value="100">Compact · 100 grid units</option><option value="180" selected>Standard · 180 grid units</option><option value="260">Wide · 260 grid units</option></select><div id="missionEscortOptions" hidden><label for="missionEscortTarget">Ship to protect</label><select id="missionEscortTarget"></select></div><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><section id="sandboxVictorySettings" class="sandboxVictorySettings" hidden><h3>Sandbox victory rules</h3><label for="sandboxLead">Scoring faction</label><select id="sandboxLead"></select><label for="sandboxRule">Victory condition</label><select id="sandboxRule"><option value="conquest">Total conquest</option><option value="domination">Domination (75%)</option><option value="elimination">Elimination</option><option value="standing">Last faction standing</option><option value="unlimited">Unlimited</option></select><p id="sandboxRuleDesc"></p><p class="reportMeta">Your scoring faction and its direct allies form the coalition. Switching views does not change it. Active rules end immediately when met, including on an existing map. Lose if your coalition loses every formation; territorial rules also lose if no capture units survive or a hostile bloc meets the target.</p><button id="sandboxApply" class="primary">Apply victory rules</button><p id="sandboxProgress" class="sandboxProgress" aria-live="polite"></p></section><div id="objectiveResult" class="objectiveResult" hidden></div><button id="objectiveReportBtn" class="primary" hidden>View after-action report</button><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
 <div id="resetModal" class="resetShield" hidden><section class="resetCard" role="dialog" aria-modal="true" aria-labelledby="resetTitle" aria-describedby="resetMessage"><h2 id="resetTitle">Reset progress?</h2><p id="resetMessage"></p><div class="resetActions"><button id="resetCancel" type="button">Cancel</button><button id="resetConfirm" type="button" class="danger">Reset</button></div></section></div>
@@ -2008,7 +2008,7 @@ const advancedSensors=()=>mode!=='academy'||lesson>=SENSOR_FIRST;
 const sensorTraining=()=>mode==='academy'&&lesson>=SENSOR_FIRST&&lesson<=SENSOR_LAST;
 const emitting=u=>radarEligible(u)&&u.radar!=='passive';
 const sensorMode=u=>radarEligible(u)?(emitting(u)?'Active':'Passive'):'Local';
-const sensor=u=>ewSensorFactor(u)*profile(u).sensor*faction(u).perks.sensor*(.65+.35*u.morale/100)*(activeMission(u)?.type==='recon'?1.25:1)*(advancedSensors()&&radarEligible(u)?(emitting(u)?1.25:.55):1), range=u=>ewCapable(u)?0:profile(u).range;
+const sensor=u=>ewSensorFactor(u)*profile(u).sensor*faction(u).perks.sensor*(.65+.35*u.morale/100)*(activeMission(u)?.type==='recon'&&(!enhancedMission(activeMission(u))||!activeMission(u).paused)?1.25:1)*(advancedSensors()&&radarEligible(u)?(emitting(u)?1.25:.55):1), range=u=>ewCapable(u)?0:profile(u).range;
 const masked=u=>domain(u)==='land'&&regions.some(r=>((u.x-r.x)/r.rx)**2+((u.y-r.y)/r.ry)**2<=1);
 const sees=(a,b)=>alive(a)&&alive(b)&&hostile(a,b)&&dist(a,b)<=sensor(a)*profile(b).signature*(advancedSensors()?((emitting(b)?1.18:1)*((masked(a)||masked(b)) ? .72 : 1)):1);
 let trackBooks=factionMap(()=>({})),trackSerial=factionMap(()=>0);
@@ -2350,8 +2350,8 @@ function detect(){
   }
   if(changed)renderRoster()
 }
-function log(message,kind='event'){
-  journal.unshift({time:Math.floor(clock),message,kind,side:perspective});
+function log(message,kind='event',side=perspective){
+  journal.unshift({time:Math.floor(clock),message,kind,side});
   if(journal.length>100)journal.length=100;
   if(!$('battlelog').classList.contains('hidden'))renderLog()
 }
@@ -2551,7 +2551,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.9.8.6';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+' · V0.9.9.2';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch faction views or disable faction AI in sandbox controls.':'Select a '+FACTIONS[perspective].name+' unit to issue orders.';
   $('battlelog').classList.add('hidden');
@@ -2678,7 +2678,7 @@ function renderPanel(){
       let el=document.createElement('div');
       el.className='missionBadge';
       el.id='unitMission';
-      el.textContent=MISSION_TYPES[m.type].name+' · '+(m.paused?'Paused':u.mstate||'Assigned');
+      el.textContent=missionStatus(m,u);
       p.append(el)
     }
     $('roe').value=u.roe;
@@ -2919,9 +2919,9 @@ const lessons=[
     ()=>lessonFlags.engage
   ],
   ['Readiness and combat log','Select a friendly formation to inspect readiness, then open Log to review the engagement.',()=>lessonFlags.inspect&&lessonFlags.log],
-  ['Air missions','Open Missions, choose Air reconnaissance, select Falcon Flight, then tap an area on the map. Resume time until it reaches its station.',()=>lessonFlags.airMission],
-  ['Sea missions','Open Missions, select Maritime patrol and Kestrel Task Group. Choose a water area and resume until it reaches its station.',()=>lessonFlags.seaMission],
-  ['Joint task group','Assign a Joint support mission with the ground and air formations. Select a land area and resume until both are on station.',()=>lessonFlags.jointMission],
+  ['Air missions','Open Missions, choose Air reconnaissance, select Falcon Flight, then tap an area on the map. Resume time until it reaches its station. Unlike a move order, reconnaissance cycles through patrol stations, improves detection and keeps weapons inactive, even if the mission is paused.',()=>lessonFlags.airMission],
+  ['Sea missions','Open Missions, select Maritime patrol and Kestrel Task Group. Choose a water area and resume until it reaches its station. Maritime patrol stays assigned, responds to live naval contacts in the circle and resumes patrol afterward. Recent attackers can be engaged in self-defense; Hold fire still prevents firing.',()=>lessonFlags.seaMission],
+  ['Joint task group','Assign a Joint support mission with the ground and air formations. Select a land area and resume until both are on station. Joint support keeps formations assigned to a shared area and grants the existing coordination bonus.',()=>lessonFlags.jointMission],
   ['Installation inventory','Open Supply to inspect friendly depots, airfields and ports. Each contains finite abstract supply points.',()=>lessonFlags.supplyInspect],
   [
     'Recover a formation',
@@ -3832,7 +3832,7 @@ function airCombatBlocked(u){
   return ''
 }
 function targetCandidates(u){
-  return game.units.filter(t=>sees(u,t)&&missionAllows(u,t)&&dist(u,t)<=range(u)&&(u.roe!=='defensive'||u.lastAttacker===t.id))
+  return game.units.filter(t=>sees(u,t)&&missionAllows(u,t)&&dist(u,t)<=range(u)&&(u.roe!=='defensive'||(enhancedMission(activeMission(u))?recentAttacker(u,t):u.lastAttacker===t.id)))
 }
 function airTargetPriority(u,t){
   if(mode==='academy'||u.type!=='air'||airDifficultyApplies(u)&&airDifficulty==='relaxed')return 0;
@@ -3857,11 +3857,11 @@ function airCombatSummary(u){
   if(u.ammo<4)return 'Not enough ammunition to engage';
   if(u.roe==='defensive'&&u.threat<=0)return 'Defensive only · awaiting hostile fire';
   let m=activeMission(u);
-  if(m&&!m.paused&&['recon','ew'].includes(m.type))return 'Non-combat mission · weapons inactive';
+  if(noncombatMission(m)&&(enhancedMission(m)||!m.paused))return 'Non-combat mission · weapons inactive';
   let t=chooseCombatTarget(u);
   if(u.cooldown>0)return 'Engagement cooldown · '+Math.ceil(u.cooldown)+' sim sec';
-  if(!t)return 'No eligible detected contact in engagement range';
-  return 'Engagement ready · '+(u.roe==='defensive'?'return fire':m&&!m.paused&&['cas','cap'].includes(m.type)?MISSION_TYPES[m.type].name:airDifficultyApplies(u)&&airDifficulty==='relaxed'?'nearest eligible contact':'air contacts first')
+  if(!t)return m?.paused&&enhancedMission(m)?'Mission paused · awaiting eligible return fire':'No eligible detected contact in engagement range';
+  return 'Engagement ready · '+(u.roe==='defensive'||enhancedMission(m)&&recentAttacker(u,t)?'return fire':m&&!m.paused&&['cas','cap'].includes(m.type)?MISSION_TYPES[m.type].name:airDifficultyApplies(u)&&airDifficulty==='relaxed'?'nearest eligible contact':'air contacts first')
 }
 function airCombatHistory(u){
   let out=u.airLastFire,inc=u.airLastHit,items=[];
@@ -3880,6 +3880,10 @@ function combatStep(sim){
   for(let u of game.units){
     u.cooldown=Math.max(0,u.cooldown-sim);
     u.threat=Math.max(0,u.threat-sim);
+    if(u.missionAttackers){
+      for(const id of Object.keys(u.missionAttackers))if(u.missionAttackers[id]<=clock)delete u.missionAttackers[id];
+      if(!u.threat||!Object.keys(u.missionAttackers).length)delete u.missionAttackers;
+    }
     u.engaging=false
   }
   let hits=[];
@@ -3907,6 +3911,7 @@ function combatStep(sim){
     target.morale=clamp(target.morale-damage*.6);
     target.threat=18;
     target.lastAttacker=u.id;
+    if(enhancedMission(activeMission(target)))target.missionAttackers={...target.missionAttackers,[u.id]:clock+18};
     if(friendly(u)||friendly(target)){
       let attacker=reportName(u);
       let defender=reportName(target);
@@ -4112,7 +4117,7 @@ function frame(now){
         if($('terrainName'))setTextIfChanged($('terrainName'),terrainName(u));
         if($('unitMission')){
           let m=activeMission(u);
-          $('unitMission').textContent=m?MISSION_TYPES[m.type].name+' · '+(m.paused?'Paused':u.mstate||'Assigned'):'No mission';
+          $('unitMission').textContent=m?missionStatus(m,u):'No mission';
         }
         if($('supplyStatus')){
           let el=$('supplyStatus');
@@ -4138,16 +4143,16 @@ function frame(now){
 // ==== 13-missions.js ====
 // V0.5: persistent fictional mission groups, shared objective areas and abstract support.
 const MISSION_TYPES={
-  cap:{name:'Air superiority',types:['air'],desc:'Air groups patrol a selected area and engage air contacts subject to ROE.',patrol:true},
-  recon:{name:'Air reconnaissance',types:['air'],desc:'Scout the area with improved detection. No engagements while assigned.',patrol:true},
-  cas:{name:'Ground support',types:['air'],desc:'Air groups orbit a support area and engage ground contacts when ROE permits.',patrol:true},
-  sea:{name:'Maritime patrol',types:['naval'],desc:'Ships patrol a water area and engage naval contacts under their ROE.',patrol:true},
-  escort:{name:'Naval escort',types:['naval'],desc:'Ships move with the selected group toward its common waypoint and hold near it.',patrol:false},
-  secure:{name:'Ground security',types:['ground'],desc:'Ground formations route to and hold a legal land position.',patrol:false},
+  cap:{name:'Air superiority',types:['air'],desc:'Patrol the assigned circle, respond to detected air contacts inside it, then resume patrol. Normal engagements are limited to air contacts.',patrol:true},
+  recon:{name:'Air reconnaissance',types:['air'],desc:'Continuously scout the assigned circle with the existing 25% detection bonus. No engagements while assigned.',patrol:true},
+  cas:{name:'Ground support',types:['air'],desc:'Patrol the assigned circle and respond to detected ground contacts inside it. Return to patrol afterward; normal engagements are limited to ground contacts.',patrol:true},
+  sea:{name:'Maritime patrol',types:['naval'],desc:'Patrol legal water stations and respond to detected naval contacts inside the assigned circle. Return to patrol afterward.',patrol:true},
+  escort:{name:'Naval escort',types:['naval'],desc:'Choose a friendly ship to follow. Escort ships automatically follow its movement and engage eligible naval contacts within its moving protection circle.',patrol:false},
+  secure:{name:'Ground security',types:['ground'],desc:'Ground formations occupy and hold legal stations. Engage eligible contacts inside the assigned circle without leaving their station to chase them.',patrol:false},
   joint:{
     name:'Joint support',
     types:['ground','air','naval'],
-    desc:'Assign multiple domains to a shared objective. Ground and ships use legal nearby stations; coordinated groups receive a small abstract game bonus.',
+    desc:'Multiple domains hold legal stations in a common circle. Eligible contacts inside the circle can be engaged; coordinated groups retain the existing support bonus.',
     patrol:false
   },
   ew:{
@@ -4158,13 +4163,55 @@ const MISSION_TYPES={
   }
 };
 let missions=[],draft=null,missionSerial=0;
+// All radii are fictional map-grid units, not real-world distances.
+const MISSION_RADII=[100,180,260], DEFAULT_MISSION_RADIUS=180;
+const missionRadius=m=>MISSION_RADII.includes(m.radius)?m.radius:DEFAULT_MISSION_RADIUS;
+const enhancedMission=m=>!!m&&!m.ai;
+const noncombatMission=m=>!!m&&['recon','ew'].includes(m.type);
+const recentAttacker=(u,t)=>u.threat>0&&(u.lastAttacker===t.id||(u.missionAttackers?.[t.id]||0)>clock);
+const missionTargetType=(m,t)=>m.type==='cap'?t.type==='air':m.type==='cas'?t.type==='ground':m.type==='sea'||m.type==='escort'?t.type==='naval':true;
+// Patrol response and automatic self-defense are deliberately separate.
+function patrolContact(u,t,m){
+  if(!alive(t)||!hostile(u,t)||!missionTargetType(m,t)||dist(u,m)>missionRadius(m)||dist(t,m)>missionRadius(m))return false;
+  if(sees(u,t))return true;
+  const track=trackBooks[u.side]?.[t.id];
+  if(advancedSensors()&&(!track?.live||trackStage(track)==='Unknown'))return false;
+  return game.units.some(a=>sharesIntel(u.side,a.side)&&sees(a,t));
+}
+function noteEscortLoss(m){
+  if(m.escortTarget&&!escortLead(m)&&!m.lostAlert){
+    m.lostAlert=true;
+    log('Escort target lost: '+m.escortTarget+' · surviving escorts hold when available.','mission',m.side);
+  }
+}
+function escortLead(m){
+  return m.type==='escort'&&m.escortTarget?game.units.find(u=>u.id===m.escortTarget&&u.side===m.side&&u.type==='naval'&&alive(u)&&!m.units.includes(u.id)):null
+}
+function missionCenter(m){return escortLead(m)||m}
+function missionStatus(m,u){
+  if(!m)return 'No mission';
+  const lead=escortLead(m);
+  return MISSION_TYPES[m.type].name+(m.escortTarget?' · '+(lead?lead.name:'Escort target lost'):'')+' · '+(u.supplyOrder?'Recovering · will resume':m.paused?(noncombatMission(m)?'Paused · non-combat':'Paused · self-defense only'):u.engaging?'Engaging':u.mstate||'Assigned');
+}
+function escortWouldCycle(ids,target){
+  const seen=new Set(ids);
+  while(target){
+    if(seen.has(target))return true;
+    seen.add(target);
+    const u=game.units.find(v=>v.id===target);
+    target=u&&activeMission(u)?.escortTarget;
+  }
+  return false
+}
+
 function cleanMissions(raw){
   return (Array.isArray(raw)?raw:[]).filter(m=>m&&MISSION_TYPES[m.type]&&hasFaction(m.side)&&Number.isFinite(m.x)&&Number.isFinite(m.y)&&Array.isArray(m.units)).map(m=>({
     ...m,
     x:clamp(m.x,0,W),
     y:clamp(m.y,0,H),
     units:m.units.filter(id=>game.units.some(u=>u.id===id&&u.side===m.side&&MISSION_TYPES[m.type].types.includes(u.type)&&(m.type!=='ew'||ewCapable(u)))),
-    paused:!!m.paused
+    paused:!!m.paused,
+    ...(!m.ai?{radius:missionRadius(m),escortTarget:m.type==='escort'&&typeof m.escortTarget==='string'&&!m.units.includes(m.escortTarget)?m.escortTarget:null}:{})
   })).filter(m=>m.units.length)
 }
 function activeMission(u){
@@ -4176,18 +4223,20 @@ function detachUnit(u,clear=true){
     m.units=m.units.filter(id=>id!==u.id);
     missions=missions.filter(m=>m.units.length);
     if(clear)clearRoute(u);
+    delete u.missionResponding;
     u.mstate='';
     u.nextMission=0
   }
 }
-function addMission(type,side,units,x,y,ai=false){
-  let m={id:'M'+Math.floor(clock)+'-'+(++missionSerial)+'-'+Math.random().toString(36).slice(2,6),type,side,units:units.map(u=>u.id),x,y,paused:false,ai};
+function addMission(type,side,units,x,y,ai=false,options={}){
+  let m={id:'M'+Math.floor(clock)+'-'+(++missionSerial)+'-'+Math.random().toString(36).slice(2,6),type,side,units:units.map(u=>u.id),x,y,paused:false,ai,...(!ai?{radius:missionRadius(options),escortTarget:options.escortTarget||null}:{})};
   for(let u of units){
     cancelSupply(u);
     detachUnit(u);
     u.manual=false;
     clearRoute(u);
     u.nextMission=0;
+    if(!ai){delete u.missionResponding;u.nextResponse=0}
     u.mstate='Assigned';
     u.patrolIndex=0
   }
@@ -4196,6 +4245,14 @@ function addMission(type,side,units,x,y,ai=false){
 }
 function station(u,m){
   let d=domain(u),i=m.units.indexOf(u.id);
+  if(enhancedMission(m)&&(m.type!=='escort'||m.escortTarget)){
+    let center=missionCenter(m),angle=i*2.4+(u.patrolIndex||0)*Math.PI/2;
+    let radius=missionRadius(m),rad=m.escortTarget?Math.min(40,22+i*10):MISSION_TYPES[m.type].patrol?radius*65/180:Math.min(35,i*12);
+    let p=nearestLegal(d,center.x+Math.cos(angle)*rad,center.y+Math.sin(angle)*rad);
+    if(p&&Math.hypot(p[0]-center.x,p[1]-center.y)<=radius)return p;
+    p=nearestLegal(d,center.x,center.y);
+    return p&&Math.hypot(p[0]-center.x,p[1]-center.y)<=radius?p:null
+  }
   if(m.type==='escort'&&i>0){
     let lead=game.units.find(v=>v.id===m.units[0]&&alive(v));
     if(lead&&dist(lead,{x:m.x,y:m.y})>60)return nearestLegal(d,lead.x-20*i,lead.y+20*i)
@@ -4205,7 +4262,9 @@ function station(u,m){
 }
 function missionStep(u){
   let m=activeMission(u);
-  if(!m||!alive(u)||u.supplyOrder)return;
+  if(!m||!alive(u))return;
+  if(enhancedMission(m))noteEscortLoss(m);
+  if(u.supplyOrder)return;
   if(m.paused){
     u.mstate='Paused';
     return
@@ -4219,13 +4278,46 @@ function missionStep(u){
     clearRoute(u);
     return
   }
+  if(enhancedMission(m)){
+    if(m.escortTarget){
+      const lead=escortLead(m);
+      if(!lead){clearRoute(u);u.mstate='Escort target lost · holding';return}
+      // Save the last known friendly anchor for display after loss.
+      m.x=lead.x;m.y=lead.y;
+      if((u.nextMission||0)>clock)return;
+      const p=station(u,m);
+      u.nextMission=clock+3;
+      if(!p){clearRoute(u);u.mstate='No legal escort station';return}
+      if(Math.hypot(u.x-p[0],u.y-p[1])<=(u.tx===null?18:10)){clearRoute(u);u.mstate='Escorting';return}
+      if(u.tx===null||Math.hypot(u.gx-p[0],u.gy-p[1])>8){
+        if(!orderRoute(u,...p)){clearRoute(u);u.mstate='Escort route unavailable';return}
+      }
+      u.mstate='Following '+lead.name;return
+    }
+    // Patrol response is confined to the assigned game circle and current
+    // live sightings. Never use stale contacts or override recovery/ROE.
+    if(['cap','cas','sea'].includes(m.type)){
+      if((u.nextResponse||0)<=clock){
+        u.nextResponse=clock+12;
+        const target=u.roe!=='hold'&&u.ammo>=4&&(!ewCapable(u))&&game.units.filter(t=>patrolContact(u,t,m)&&(u.roe!=='defensive'||recentAttacker(u,t))).sort((a,b)=>dist(u,a)-dist(u,b))[0];
+        if(target){
+          if(dist(u,target)<=range(u)&&sees(u,target)){clearRoute(u);u.missionResponding=true;u.mstate='Responding to contact';return}
+          const p=nearestLegal(domain(u),target.x,target.y);
+          if(p&&Math.hypot(p[0]-m.x,p[1]-m.y)<=missionRadius(m)&&(u.tx!==null&&Math.hypot(u.gx-p[0],u.gy-p[1])<=30||orderRoute(u,...p))){
+            u.missionResponding=true;u.mstate='Responding to contact';return
+          }
+        }
+        if(u.missionResponding){clearRoute(u);delete u.missionResponding;u.nextMission=0;u.mstate='Returning to patrol'}
+      }else if(u.missionResponding)return
+    }
+  }
   if(u.tx!==null){
     if(m.type==='escort'&&m.units.indexOf(u.id)>0&&(u.nextMission||0)<=clock){
       let p=station(u,m);
       u.nextMission=clock+12;
       if(p&&Math.hypot(p[0]-u.gx,p[1]-u.gy)>45)orderRoute(u,...p)
     }
-    u.mstate='En route';
+    if(!enhancedMission(m)||!['Patrolling','Returning to patrol'].includes(u.mstate))u.mstate='En route';
     return
   }
   if((u.nextMission||0)>clock)return;
@@ -4251,7 +4343,7 @@ function missionStep(u){
     return
   }
   if(orderRoute(u,...p)){
-    u.mstate='En route';
+    u.mstate=enhancedMission(m)&&MISSION_TYPES[m.type].patrol?(u.mstate==='Returning to patrol'?'Returning to patrol':'Patrolling'):'En route';
     u.nextMission=clock+(m.type==='escort'?12:2)
   }else{
     u.mstate='Route unavailable';
@@ -4268,9 +4360,16 @@ function jointBonus(u){
 }
 function missionAllows(u,t){
   let m=activeMission(u);
-  if(!m||m.paused)return true;
-  if(m.type==='recon'||m.type==='ew')return false;
-  return m.type==='cap'?t.type==='air':m.type==='cas'?t.type==='ground':m.type==='sea'||m.type==='escort'?t.type==='naval':true
+  if(!m)return true;
+  if(enhancedMission(m)){
+    if(noncombatMission(m))return false;
+    if(recentAttacker(u,t))return true; // other combat gates still apply
+    if(m.paused||m.escortTarget&&!escortLead(m))return false;
+    const center=missionCenter(m),r=missionRadius(m);
+    if(dist(t,center)>r||dist(u,center)>r)return false;
+  }else if(m.paused)return true; // preserve legacy AI behavior
+  if(noncombatMission(m))return false;
+  return missionTargetType(m,t);
 }
 const AIR_DIFFICULTIES={
   relaxed:'Nearest eligible contacts; slower air mission reassignment.',
@@ -4425,33 +4524,46 @@ function planEnemyMissions(){
 function drawMissionAreas(sc){
   if(!game)return;
   for(let m of missions.filter(m=>m.side===perspective)){
-    let [x,y]=screen(m.x,m.y);
+    let center=missionCenter(m),rad=enhancedMission(m)?missionRadius(m):75;
+    let [x,y]=screen(center.x,center.y);
     ctx.save();
     ctx.strokeStyle=m.paused?'#748188':'#a9d9b0';
     ctx.fillStyle='#9bc7a51a';
     ctx.lineWidth=1.5;
     ctx.setLineDash([4,5]);
     ctx.beginPath();
-    ctx.arc(x,y,Math.max(12,75*sc),0,Math.PI*2);
+    ctx.arc(x,y,Math.max(12,rad*sc),0,Math.PI*2);
     ctx.fill();
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle='#c8ead0';
     ctx.font='600 11px system-ui';
     ctx.textAlign='center';
-    ctx.fillText(MISSION_TYPES[m.type].name,x,y-75*sc-5);
+    ctx.fillText(MISSION_TYPES[m.type].name+(m.escortTarget?' · '+(escortLead(m)?.id||'lost') :''),x,y-rad*sc-5);
     ctx.restore()
   }
 }
-function missionTypeUI(){
+function missionTypeUI(preserveTarget=false){
   let option=$('missionType').querySelector('option[value=ew]');
   option.hidden=!ewEnabled();
   option.disabled=!ewEnabled();
   if(!ewEnabled()&&$('missionType').value==='ew')$('missionType').value='cap';
-  let t=MISSION_TYPES[$('missionType').value];
-  $('missionDesc').textContent=t.desc;
+  let type=$('missionType').value,t=MISSION_TYPES[type];
+  const escort=type==='escort',target=$('missionEscortTarget'),previous=target.value;
+  $('missionEscortOptions').hidden=!escort;
+  if(escort&&!preserveTarget){
+    target.replaceChildren();
+    for(const u of game.units.filter(u=>u.side===perspective&&alive(u)&&u.type==='naval')){
+      let op=document.createElement('option');op.value=u.id;op.textContent=u.name+' · '+u.id;target.append(op)
+    }
+    if(game.units.some(u=>u.id===previous&&u.side===perspective&&alive(u)&&u.type==='naval'))target.value=previous;
+    else {let lead=game.units.find(u=>u.side===perspective&&alive(u)&&u.type==='naval'&&u.id!==selected);if(lead)target.value=lead.id}
+  }
+  $('missionPick').textContent=escort?'Assign escort':'Choose area on map';
+  $('missionRadiusLabel').textContent=escort?'Protection circle':'Mission area radius';
+  $('missionDesc').textContent=t.desc+(noncombatMission({type})?' Weapons remain inactive even while paused.':' Recent attackers can be engaged in self-defense even outside the area or during a mission pause, subject to normal weapon and detection rules. Hold fire still prevents firing.')+(['cap','cas','sea'].includes(type)?' Patrols can respond to live classified shared contacts; firing still requires local detection.':'');
   $('missionUnits').replaceChildren();
-  let list=game.units.filter(u=>controllable(u)&&t.types.includes(u.type)&&($('missionType').value!=='ew'||ewCapable(u)));
+  let list=game.units.filter(u=>controllable(u)&&t.types.includes(u.type)&&(type!=='ew'||ewCapable(u))&&(!escort||u.id!==target.value));
   for(let u of list){
     let lab=document.createElement('label'),cb=document.createElement('input');
     cb.type='checkbox';
@@ -4477,11 +4589,11 @@ function renderMissions(){
     let row=document.createElement('div');
     row.className='missionEntry';
     let title=document.createElement('strong');
-    title.textContent=MISSION_TYPES[m.type].name+' · '+(m.paused?'Paused':'Active');
+    title.textContent=MISSION_TYPES[m.type].name+' · '+(m.paused?'Paused':'Active')+' · '+missionRadius(m)+' grid radius'+(m.escortTarget?' · '+(escortLead(m)?.name||'Target lost'):m.type==='escort'?' · Legacy group escort':'');
     let meta=document.createElement('small');
     meta.textContent=m.units.map(id=>{
       let u=game.units.find(v=>v.id===id);
-      return id+' '+(!u||!alive(u)?'Lost':u.mstate||'Assigned')
+      return id+' '+(!u||!alive(u)?'Lost':u.supplyOrder?'Recovering':u.mstate||'Assigned')
     }).join(' · ');
     let actions=document.createElement('div');
     actions.className='orders';
@@ -4489,20 +4601,21 @@ function renderMissions(){
       [m.paused?'Resume':'Pause',()=>{
         m.paused=!m.paused;
         for(let u of game.units.filter(v=>m.units.includes(v.id))){
-          clearRoute(u);
+          if(!u.supplyOrder)clearRoute(u);
+          delete u.missionResponding;u.nextResponse=0;
           u.nextMission=0;
           u.mstate=m.paused?'Paused':'Assigned'
         }
       }],
       ['Locate',()=>{
-        cam.x=m.x;
-        cam.y=m.y;
+        let center=missionCenter(m);cam.x=center.x;
+        cam.y=center.y;
         cam.z=Math.max(cam.z,1.5);
         clampCam();
         $('missionModal').hidden=true
       }],
       ['Cancel',()=>{
-        for(let u of game.units.filter(v=>m.units.includes(v.id)))detachUnit(u);
+        for(let u of game.units.filter(v=>m.units.includes(v.id)))detachUnit(u,!u.supplyOrder);
         missions=missions.filter(v=>v!==m)
       }]
     ]){
@@ -4522,7 +4635,8 @@ function renderMissions(){
   }
 }
 $('missionType').innerHTML=Object.entries(MISSION_TYPES).map(([k,v])=>'<option value="'+k+'">'+v.name+'</option>').join('');
-$('missionType').onchange=missionTypeUI;
+$('missionType').onchange=()=>missionTypeUI();
+$('missionEscortTarget').onchange=()=>missionTypeUI(true);
 $('missionBtn').onclick=()=>{
   if(!game)return;
   if(draft){
@@ -4553,7 +4667,18 @@ $('missionPick').onclick=()=>{
     return
   }
   orderError='';
-  draft={type,ids,side:perspective};
+  const radius=missionRadius({radius:Number($('missionRadius').value)});
+  if(type==='escort'){
+    const lead=game.units.find(u=>u.id===$('missionEscortTarget').value&&u.side===perspective&&alive(u)&&u.type==='naval');
+    const units=game.units.filter(u=>ids.includes(u.id)&&controllable(u)&&u.type==='naval');
+    if(!lead||!units.length||escortWouldCycle(units.map(u=>u.id),lead.id)){
+      $('missionError').textContent='Choose a separate friendly ship and at least one escort. Circular escort assignments are not allowed.';return
+    }
+    addMission(type,perspective,units,lead.x,lead.y,false,{radius,escortTarget:lead.id});
+    $('missionModal').hidden=true;draft=null;
+    log('Escort assigned to '+lead.name,'mission');status('Escort assigned. Resume time to follow.');renderPanel();storeGame();dirty=true;return
+  }
+  draft={type,ids,side:perspective,radius};
   $('missionModal').hidden=true;
   status('Tap the map to set the mission area.');
   dirty=true
@@ -4588,7 +4713,7 @@ function commitMission(x,y){
     dirty=true;
     return
   }
-  let m=addMission(d.type,d.side,units,x,y);
+  let m=addMission(d.type,d.side,units,x,y,false,{radius:d.radius});
   draft=null;
   orderError='';
   log(MISSION_TYPES[m.type].name+' assigned to '+units.length+' formation(s)','mission');
@@ -4750,6 +4875,7 @@ function supplyComplete(u){
   u.supplyWait=clock+30;
   clearRoute(u);
   u.mstate='Assigned';
+  if(activeMission(u)&&enhancedMission(activeMission(u))){delete u.missionResponding;u.nextResponse=0}
   u.nextMission=0;
   supplyLog(u,'resupply complete');
   if(mode==='academy'&&u.id==='B03'&&lesson>=13)lessonFlags.supplyRecovered=true;
@@ -6135,9 +6261,9 @@ function coachStage(){
     case 8:
       if(!f.inspect)return S('B03','A friendly formation shows strength, ammunition, fuel and morale in the readiness panel.');
       return B('Tap Log to review the training record.','#logBtn','The battle log records simulation events and helps you understand what happened.');
-    case 9:return coachMission('recon',['B03'],coachArea(520,300,'Recon area'),'Recon missions use assigned air formations to observe an area. Let Falcon reach its patrol station.');
-    case 10:return coachMission('sea',['B05'],coachArea(610,590,'Water patrol'),'Maritime patrols must be assigned to water. Kestrel will move to a legal patrol station.');
-    case 11:return coachMission('joint',['B01','B03'],coachArea(330,290,'Land support area'),'Joint support uses compatible formations from different domains. Both infantry and Falcon must reach their stations.');
+    case 9:return coachMission('recon',['B03'],coachArea(520,300,'Recon area'),'Recon continuously observes an assigned area with improved detection and no automatic attacks, even when paused. A move order instead ends at its destination.');
+    case 10:return coachMission('sea',['B05'],coachArea(610,590,'Water patrol'),'Maritime patrol cycles through legal water stations and responds to live naval contacts inside the circle; it resumes patrol afterward. Pausing stops patrol movement, not eligible self-defense.');
+    case 11:return coachMission('joint',['B01','B03'],coachArea(330,290,'Land support area'),'Joint support uses compatible formations from different domains. Both infantry and Falcon must reach their stations to earn the existing coordination bonus.');
     case 12:return B('Tap Supply to inspect installation stock.','#supplyBtn','Depots, airfields and ports hold finite supply points. Aircraft and ships need compatible installations.');
     case 13:
       if(a.supplyOrder)return coachRunning('Wait for Falcon to return and recover.', 'Falcon travels to Alder Airfield, lands and consumes stock while recovering.',coachPoint('B03','Falcon return'));
