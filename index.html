@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.12.2</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.12.3</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1682,14 +1682,45 @@ footer button {
   .mapTitle{max-width:73%}
 }
 #app:not([data-mode="academy"]) .unitpanel{grid-template-columns:minmax(0,1fr)}
+
+/* V0.12.3 — map readability, optional presentation-only grouping. */
+#groupToggle[hidden]{display:none}
+.panelTools #groupToggle{flex:0 0 auto;min-height:36px;padding:4px 9px;font-size:12px;white-space:nowrap}
+.panelTools .scrollHint{min-width:0;font-size:10px}
+.mapTop{top:8px;left:8px;right:8px;gap:6px}
+.mapTitle{padding:5px 8px}
+.legend{padding:5px 8px;gap:4px}
+.miniHelp{bottom:8px;left:8px;padding:5px 7px;font-size:11px;line-height:1.25}
+@media(max-width:700px),(max-height:500px) and (orientation:landscape){
+  /* One compact readout, retaining every faction's control score and live
+     contact count. The redundant separate faction key is unnecessary here. */
+  .mapTop{align-items:center;gap:6px;top:5px;left:6px;right:6px;padding:5px 7px;background:#10232ee6;border:1px solid #42606a;border-radius:5px}
+  .mapTop .mapTitle,.mapTop .legend{border:0;box-shadow:none;background:transparent;padding:0;min-width:0;max-width:none;border-radius:0}
+  .mapTop .mapTitle{flex:1 1 auto;display:block}
+  .mapTop .mapTitle strong,.mapTop .mapTitle>small,.mapTop .factionLegend{display:none}
+  .mapTop .objectiveTop{font-size:11px;letter-spacing:0;line-height:1.2;margin:0;white-space:normal;overflow-wrap:anywhere}
+  .mapTop .legend{flex:0 1 39%;justify-content:flex-end;text-align:right;white-space:normal}
+  #contactCount{font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+  .miniHelp{font-size:11px;padding:4px 6px;max-width:calc(100% - 66px)}
+}
+@media(max-width:350px) and (orientation:portrait){
+  .panelTools{gap:4px}
+  .panelTools #settingsBtn,.panelTools #groupToggle{padding:4px 6px;font-size:11px}
+  .panelTools .scrollHint{font-size:9px}
+  .mapTop .objectiveTop{font-size:10px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .miniHelp{max-width:calc(100% - 115px)}
+  .panelTools #groupToggle{min-height:31px}
+}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.12.2</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.12.3</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span id="factionLegend" class="factionLegend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span></span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="rangeToggle" aria-label="Toggle selected unit range overlays" aria-pressed="true" title="Toggle range rings">Rng ✓</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
-<aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div><div class="panelTools"><button id="settingsBtn" type="button" aria-expanded="false" aria-controls="sandboxControls difficultyControls" hidden>Settings ▸</button><small class="scrollHint">Scroll panel ↓</small></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><div id="triadDiplomacySummary" hidden aria-live="polite"><div id="triadRelations"></div><div id="triadAlert"></div></div><details class="relationSettings"><summary id="relationSummary">Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><button id="relationApply" type="button" hidden>Apply diplomatic action</button><small id="relationHelp">Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small><small id="relationNotice" aria-live="polite"></small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
+<aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div><div class="panelTools"><button id="settingsBtn" type="button" aria-expanded="false" aria-controls="sandboxControls difficultyControls" hidden>Settings ▸</button><button id="groupToggle" type="button" aria-label="Group overlapping friendly formations" aria-pressed="true" title="Group only overlapping friendly formations" hidden>Groups: On</button><small class="scrollHint">Scroll panel ↓</small></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><div id="triadDiplomacySummary" hidden aria-live="polite"><div id="triadRelations"></div><div id="triadAlert"></div></div><details class="relationSettings"><summary id="relationSummary">Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><button id="relationApply" type="button" hidden>Apply diplomatic action</button><small id="relationHelp">Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small><small id="relationNotice" aria-live="polite"></small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><section class="rosterPicker"><label for="forceRosterSelect">Force roster</label><select id="forceRosterSelect"><option value="expanded">Expanded · advanced systems</option><option value="classic">Classic · original rules</option></select><small id="rosterNotice"></small><details><summary>Formation reference</summary><div id="forceReference"></div></details></section><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors, electronic warfare, weapons &amp; defensive systems</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons &amp; tracks</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Command Academy tracks</strong><p id="academyProgress" class="lessonProgress"></p><label for="trackSelect" class="sectionLabel">TRAINING TRACK</label><select id="trackSelect"></select><div id="trackProgress" class="trackProgress"></div><button id="trackStart" class="primary" hidden>Start track</button><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice records completed lessons but does not replace your saved Academy session or campaigns. Start a track or choose any individual lesson.</p><div class="orders"><button id="practiceStart">Practice lesson</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.12.2 · INTERFACE &amp; PLAYABILITY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 34 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><section class="rosterPicker"><label for="forceRosterSelect">Force roster</label><select id="forceRosterSelect"><option value="expanded">Expanded · advanced systems</option><option value="classic">Classic · original rules</option></select><small id="rosterNotice"></small><details><summary>Formation reference</summary><div id="forceReference"></div></details></section><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors, electronic warfare, weapons &amp; defensive systems</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons &amp; tracks</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Command Academy tracks</strong><p id="academyProgress" class="lessonProgress"></p><label for="trackSelect" class="sectionLabel">TRAINING TRACK</label><select id="trackSelect"></select><div id="trackProgress" class="trackProgress"></div><button id="trackStart" class="primary" hidden>Start track</button><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice records completed lessons but does not replace your saved Academy session or campaigns. Start a track or choose any individual lesson.</p><div class="orders"><button id="practiceStart">Practice lesson</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.12.3 · MAP &amp; DISPLAY REFINEMENTS</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 34 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><label id="missionRadiusLabel" for="missionRadius">Mission area radius</label><select id="missionRadius"><option value="100">Compact · 100 grid units</option><option value="180" selected>Standard · 180 grid units</option><option value="260">Wide · 260 grid units</option></select><div id="missionEscortOptions" hidden><label for="missionEscortTarget">Ship to protect</label><select id="missionEscortTarget"></select></div><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><section id="sandboxVictorySettings" class="sandboxVictorySettings" hidden><h3>Sandbox victory rules</h3><label for="sandboxLead">Scoring faction</label><select id="sandboxLead"></select><label for="sandboxRule">Victory condition</label><select id="sandboxRule"><option value="conquest">Total conquest</option><option value="domination">Domination (75%)</option><option value="elimination">Elimination</option><option value="standing">Last faction standing</option><option value="unlimited">Unlimited</option></select><p id="sandboxRuleDesc"></p><p class="reportMeta">Your scoring faction and its direct allies form the coalition. Switching views does not change it. Active rules end immediately when met, including on an existing map. Lose if your coalition loses every formation; territorial rules also lose if no capture units survive or a hostile bloc meets the target.</p><button id="sandboxApply" class="primary">Apply victory rules</button><p id="sandboxProgress" class="sandboxProgress" aria-live="polite"></p></section><div id="objectiveResult" class="objectiveResult" hidden></div><button id="objectiveReportBtn" class="primary" hidden>View after-action report</button><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
@@ -2713,7 +2744,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+(forceRoster==='expanded'?' · EXP':'')+' · V0.12.2';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+(forceRoster==='expanded'?' · EXP':'')+' · V0.12.3';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch faction views or disable faction AI in sandbox controls.':'Select a '+FACTIONS[perspective].name+' unit to issue orders.';
   $('battlelog').classList.add('hidden');
@@ -2722,6 +2753,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   $('relationHelp').textContent=isCoalition(m)?'Negotiate a defensive pact, peace or war. Pacts share intelligence and facility stock, not orders or automatic war commitments. Only partners at war with the same third faction share victory credit. Neutral factions cannot attack or capture one another.':'Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.';
   setSettingsOpen(false);
   $('settingsBtn').hidden=m==='academy';
+  syncGroupingToggle();
   syncSandbox();
   if(isCoalition(m)&&triadLayout&&!s.triadDiplomacy)$('relationNotice').textContent='Secure neutral objectives and negotiate during the 10-minute armistice.';
   renderFactionLegend();
@@ -3888,34 +3920,64 @@ function drawBackground(){
 let markerPos=new Map(),lastMarkerTap=null,markerGroups=[],groupedIds=new Set(),spreadPositions=new Map();
 function closeMarkerSpread(){spreadPositions.clear();lastMarkerTap=null;dirty=true}
 function resetMarkerLayout(){markerPos.clear();markerGroups=[];groupedIds.clear();closeMarkerSpread()}
+// Map-display preference is independent of all saved scenarios and orders.
+let groupingEnabled=true;
+try{groupingEnabled=localStorage.getItem(KEY+'-group-overlaps')!=='off'}catch{}
+function syncGroupingToggle(){
+  const b=$('groupToggle');
+  b.hidden=!mode||mode==='academy';
+  b.textContent=groupingEnabled?'Groups: On':'Groups: Off';
+  b.classList.toggle('active',groupingEnabled);
+  b.setAttribute('aria-pressed',String(groupingEnabled));
+}
+$('groupToggle').onclick=()=>{
+  if(!mode||mode==='academy')return;
+  groupingEnabled=!groupingEnabled;
+  resetMarkerLayout();syncGroupingToggle();
+  try{localStorage.setItem(KEY+'-group-overlaps',groupingEnabled?'on':'off')}catch{}
+  status(groupingEnabled?'Overlapping map symbols can group. Zoom in to separate them.':'Grouping off. Tap overlapping units again to cycle or use Units.');
+};
+// Only merge genuinely overlapping marker bodies, not nearby labels or
+// sensor rings. Entry requires substantial overlap; retention ends as soon
+// as the displayed shapes cease touching. Screen coordinates naturally
+// separate on zoom while truly co-located units remain selectable.
+function markerBodiesOverlap(a,b,retaining=false){
+  const p=markerPos.get(a),q=markerPos.get(b);
+  if(!p||!q)return false;
+  const dx=Math.abs(p[0]-q[0]),dy=Math.abs(p[1]-q[1]);
+  const shape=FACTIONS[perspective]?.shape||'rect';
+  if(shape==='circle')return Math.hypot(dx,dy)<(retaining?26:20);
+  if(shape==='diamond')return dx/34+dy/28<(retaining?1:.75);
+  if(shape==='triangle')return dx/32+dy/25<(retaining?.75:.55);
+  return dx<(retaining?30:24)&&dy<(retaining?20:15);
+}
 function layoutMarkers(list){
   markerPos=new Map(list.filter(alive).map(u=>[u.id,displayScreen(u)]));
   const previous=markerGroups;
   markerGroups=[];groupedIds.clear();
-  if(mode==='academy'){spreadPositions.clear();return}
+  if(!game||mode==='academy'||!groupingEnabled){spreadPositions.clear();return}
   const own=list.filter(u=>alive(u)&&friendly(u)).map(u=>u.id).sort();
   for(const id of spreadPositions.keys())if(!own.includes(id))spreadPositions.delete(id);
   if(spreadPositions.size===1)spreadPositions.clear();
   const available=new Set(own.filter(id=>!spreadPositions.has(id)));
-  const near=(a,b,r)=>{const p=markerPos.get(a),q=markerPos.get(b);return Math.hypot(p[0]-q[0],p[1]-q[1])<=r};
   function add(ids){
     if(ids.length<2)return;
     const p=ids.reduce((v,id)=>{const q=markerPos.get(id);return [v[0]+q[0]/ids.length,v[1]+q[1]/ids.length]},[0,0]);
     markerGroups.push({ids,p});
     for(const id of ids){available.delete(id);groupedIds.add(id)}
   }
-  // Wider exit threshold prevents a cluster flickering as units converge.
+  // Hysteresis only within the actual marker bodies, never across empty map.
   for(const g of previous){
     const ids=[];
-    for(const id of g.ids)if(available.has(id)&&ids.every(v=>near(v,id,42)))ids.push(id);
+    for(const id of g.ids)if(available.has(id)&&ids.every(v=>markerBodiesOverlap(v,id,true)))ids.push(id);
     if(ids.length>1){
-      for(const id of available)if(!ids.includes(id)&&ids.every(v=>near(v,id,29)))ids.push(id);
+      for(const id of available)if(!ids.includes(id)&&ids.every(v=>markerBodiesOverlap(v,id)))ids.push(id);
       add(ids)
     }
   }
   for(const id of available){
     const ids=[id];
-    for(const other of available)if(other!==id&&ids.every(v=>near(v,other,29)))ids.push(other);
+    for(const other of available)if(other!==id&&ids.every(v=>markerBodiesOverlap(v,other)))ids.push(other);
     add(ids)
   }
 }
@@ -4025,7 +4087,13 @@ function drawSelectedRanges(u,sc){
   const [x,y]=screen(v.point.x,v.point.y);
   const [mx,my]=displayScreen(u,v.estimated&&trackedContact(u)?v.point:null);
   let drawn=false;
-  ctx.save();ctx.globalAlpha=.9;ctx.lineWidth=1.6;
+  // The playable theater is W × H (including sea), not the outer canvas.
+  // Apply a screen-space clip using the same camera transform as the map.
+  // This masks only rendering, never the actual sensor/weapon ranges.
+  const [left,top]=screen(0,0),[right,bottom]=screen(W,H);
+  ctx.save();
+  ctx.beginPath();ctx.rect(left,top,right-left,bottom-top);ctx.clip();
+  ctx.globalAlpha=.9;ctx.lineWidth=1.6;
   for(const [r,c,dash] of [[v.sensor,'#84c8ed',[7,5]],[v.weapon,'#ffd17b',v.estimated?[2,4]:[]]]){
     if(!(r>0))continue;
     ctx.strokeStyle=c;ctx.setLineDash(dash);ctx.beginPath();ctx.arc(x,y,r*sc,0,Math.PI*2);ctx.stroke();drawn=true;
@@ -4037,6 +4105,16 @@ function drawSelectedRanges(u,sc){
 }
 function mapRangeHint(u){
   const v=rangeView(u);
+  if(mode!=='academy'){
+    if(!u||!v)return 'Drag · pinch · tap a unit';
+    if(!rangesVisible)return 'Ranges off · tap Rng';
+    if(v.unknown)return 'Confirm contact to estimate range';
+    if(v.estimated&&!v.live)return 'Last known · no live range';
+    if(v.estimated)return v.weapon?'Dotted amber: est. weapon '+v.weapon:'No offensive range';
+    const [x,y]=screen(v.point.x,v.point.y),[mx,my]=displayScreen(u);
+    const origin=Math.hypot(mx-x,my-y)>3?' · Dot: center':'';
+    return (v.weapon?'Amber: weapon '+v.weapon+' · ':'Unarmed · ')+'Cyan: sensor '+Math.round(v.sensor)+origin;
+  }
   let baseHint='White brackets: selected · Green: mission';
   if(rangesVisible&&v?.live&&v.point&&(v.weapon>0||v.sensor>0)){
     const [x,y]=screen(v.point.x,v.point.y),[mx,my]=displayScreen(u,v.estimated&&trackedContact(u)?v.point:null);
@@ -4166,7 +4244,7 @@ function draw(){
     ctx.textAlign='center';
     ctx.fillText(draft?'SELECT MISSION AREA':'SELECT DESTINATION',width/2,height-55)
   }
-  setTextIfChanged($('mapHelp'),draft?(orderError||'Tap a mission area · Missions to cancel'):ordering?(orderError||'Tap valid terrain · issue movement'):spreadPositions.size?'Tap an expanded unit · empty map to regroup':markerGroups.length&&!focus?'Tap a numbered circle to expand · drag or pinch':mapRangeHint(focus));
+  setTextIfChanged($('mapHelp'),draft?(orderError||'Tap a mission area · Missions to cancel'):ordering?(orderError||'Tap valid terrain · issue movement'):spreadPositions.size?'Tap unit · empty map to regroup':markerGroups.length&&!focus?'Tap a numbered marker to expand':mapRangeHint(focus));
 }
 
 function drawFormationMarker(u,x,y){
