@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.10</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.10.3</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1588,14 +1588,47 @@ footer button {
 .forceEntry{display:grid;gap:4px;padding:8px;background:#1b3541;border-radius:5px}
 .forceEntry b{font-size:14px}.forceEntry p{font-size:13px;line-height:1.35;color:var(--text)}
 .unitPurpose small{display:block;margin-top:5px;font-size:12px;line-height:1.35}
+
+/* V0.10.1 — compact, touch-friendly capability cards; no canvas changes. */
+.capSummary{font-size:12px;line-height:1.35;color:#d0e9d2;margin-top:6px;overflow-wrap:anywhere}
+.capDetails{margin-top:5px;min-width:0}
+.capDetails > summary{min-height:38px;box-sizing:border-box;cursor:pointer;padding:10px 4px;color:#b5dcd1;font-size:13px;font-weight:700;line-height:1.35}
+.capDetails > summary:focus-visible{outline:2px solid #a9d9b0;outline-offset:2px}
+.capBody{display:grid;gap:8px;padding:8px 0 4px;border-top:1px solid #42606a}
+.capBody h4{font-size:12px;letter-spacing:.035em;color:#c6ddd8;margin:0}
+.capBody p{font-size:12px;line-height:1.45}
+.capTargetTable,.capStats{display:grid;gap:3px;min-width:0}
+.capTargetTable > div,.capStats > div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;background:#0d1d26;padding:6px 7px;border-radius:4px;font-size:12px;line-height:1.35;min-width:0}
+.capTargetTable span,.capStats span{color:#b5cbd0;min-width:0}
+.capTargetTable b,.capStats b{font-size:12px;text-align:right;flex-shrink:0}
+.capAllowed{color:#f5d394}.capBlocked{color:#c5a3a2}
+.capStats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.capStats > div{display:grid;gap:3px}.capStats b{text-align:left;color:#eef3eb}
+.capCapture{color:#d3e6cf}
+.capMissions{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.capMissions li{display:grid;gap:2px;padding:5px 7px;border-left:2px solid #4c8177;font-size:12px;line-height:1.35}
+.capMissions li b{font-size:12px;color:#e0eee3}
+.capMissions li span,.capCaveat{color:#b9cbd0}
+.forceEntry.capDetails{margin-top:0;display:block}
+.forceEntry.capDetails > summary{padding:6px 0;min-height:42px}
+.forceEntry .forceSummary{display:block;margin-top:3px;font-weight:400;font-size:12px;line-height:1.3;color:#b9cbd0}
+.forceEntry .capBody{margin-top:8px}
+
+/* V0.10.3: target categories wrap on narrow phone screens without widening
+   the command panel. Keep the explicit restored offset free of browser
+   scroll anchoring during a full panel rebuild (when supported). */
+.capTargetTable span{flex:0 0 86px;overflow-wrap:anywhere}
+.capTargetTable b{flex:1 1 0;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.capStats > div:last-child:nth-child(odd){grid-column:1/-1}
+#app:not([data-mode="academy"]) .side{overflow-anchor:none}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.10</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.10.3</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span id="factionLegend" class="factionLegend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span></span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="rangeToggle" aria-label="Toggle selected unit range overlays" aria-pressed="true" title="Toggle range rings">Rng ✓</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
 <aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><div id="triadDiplomacySummary" hidden aria-live="polite"><div id="triadRelations"></div><div id="triadAlert"></div></div><details class="relationSettings"><summary id="relationSummary">Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><button id="relationApply" type="button" hidden>Apply diplomatic action</button><small id="relationHelp">Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small><small id="relationNotice" aria-live="polite"></small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><section class="rosterPicker"><label for="forceRosterSelect">Force roster</label><select id="forceRosterSelect"><option value="expanded">Expanded · new specialized units</option><option value="classic">Classic · original forces and saves</option></select><small id="rosterNotice"></small><details><summary>Formation reference</summary><div id="forceReference"></div></details></section><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Academy uses Classic formations to teach the core controls. Open Formation reference in the main menu to learn the Expanded classes.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.10 · FORCE COMPOSITION</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><section class="rosterPicker"><label for="forceRosterSelect">Force roster</label><select id="forceRosterSelect"><option value="expanded">Expanded · new specialized units</option><option value="classic">Classic · original forces and saves</option></select><small id="rosterNotice"></small><details><summary>Formation reference</summary><div id="forceReference"></div></details></section><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors & electronic warfare</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Academy uses Classic formations to teach the core controls. Open Formation reference in the main menu to learn the Expanded classes.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.10.3 · INTERFACE REFINEMENTS</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 28 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><label id="missionRadiusLabel" for="missionRadius">Mission area radius</label><select id="missionRadius"><option value="100">Compact · 100 grid units</option><option value="180" selected>Standard · 180 grid units</option><option value="260">Wide · 260 grid units</option></select><div id="missionEscortOptions" hidden><label for="missionEscortTarget">Ship to protect</label><select id="missionEscortTarget"></select></div><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><section id="sandboxVictorySettings" class="sandboxVictorySettings" hidden><h3>Sandbox victory rules</h3><label for="sandboxLead">Scoring faction</label><select id="sandboxLead"></select><label for="sandboxRule">Victory condition</label><select id="sandboxRule"><option value="conquest">Total conquest</option><option value="domination">Domination (75%)</option><option value="elimination">Elimination</option><option value="standing">Last faction standing</option><option value="unlimited">Unlimited</option></select><p id="sandboxRuleDesc"></p><p class="reportMeta">Your scoring faction and its direct allies form the coalition. Switching views does not change it. Active rules end immediately when met, including on an existing map. Lose if your coalition loses every formation; territorial rules also lose if no capture units survive or a hostile bloc meets the target.</p><button id="sandboxApply" class="primary">Apply victory rules</button><p id="sandboxProgress" class="sandboxProgress" aria-live="polite"></p></section><div id="objectiveResult" class="objectiveResult" hidden></div><button id="objectiveReportBtn" class="primary" hidden>View after-action report</button><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
@@ -2608,7 +2641,7 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+(forceRoster==='expanded'?' · EXP':'')+' · V0.10';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+(forceRoster==='expanded'?' · EXP':'')+' · V0.10.3';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch faction views or disable faction AI in sandbox controls.':'Select a '+FACTIONS[perspective].name+' unit to issue orders.';
   $('battlelog').classList.add('hidden');
@@ -2709,7 +2742,31 @@ function controllable(u){
 function status(s){
   $('status').textContent=s
 }
+// Keep the actual disclosure state and scroll offset during a synchronous
+// redraw of the same selected formation. Selection and new sessions retain
+// their normal reset behavior; Academy uses its own guided scroll controls.
+let lastPanelContext=null;
 function renderPanel(){
+  const p=$('unitpanel'),side=$('commandSide');
+  const current={game,mode,perspective,selected};
+  const same=mode!=='academy'&&!!game&&!!selected&&lastPanelContext&&
+    lastPanelContext.game===game&&lastPanelContext.mode===mode&&
+    lastPanelContext.perspective===perspective&&lastPanelContext.selected===selected;
+  const scroll=same?side.scrollTop:0;
+  // Read the live DOM, rather than a queued toggle event that may be lost
+  // if combat or supply events rebuild the panel immediately after a tap.
+  const wasOpen=same&&p.querySelector('.unitPurpose > details.capDetails')?.open===true;
+  renderPanelContent();
+  if(same){
+    const details=p.querySelector('.unitPurpose > details.capDetails');
+    if(details)details.open=wasOpen;
+    // Set disclosure state first so the full content height is restored
+    // before the browser clamps the saved scroll offset.
+    if(Number.isFinite(scroll))side.scrollTop=scroll;
+  }
+  lastPanelContext=current;
+}
+function renderPanelContent(){
   let u=getUnit(),p=$('unitpanel');
   if(!u||!viewable(u)){
     p.innerHTML='<div class="unithead"><div class="uniticon blue">+</div><div><h3>No unit selected</h3><p>Tap a symbol on the map or open Units.</p></div></div>';
@@ -3706,13 +3763,23 @@ function rangeView(u){
   if(!alive(u))return null;
   return friendly(u)?{weapon:range(u),sensor:sensor(u),live:true,point:u}:{contact:true,estimated:true,live:true,weapon:range(u),point:u};
 }
+function missionRangeNote(u){
+  if(mode==='academy'||!friendly(u))return '';
+  const m=activeMission(u);
+  if(!m)return '';
+  if(noncombatMission(m)&&(enhancedMission(m)||!m.paused))return '<span class="missionTargetNote">Mission filter: no weapon engagements</span>';
+  if(!armed(u))return '';
+  if(enhancedMission(m)&&(m.paused||m.escortTarget&&!escortLead(m)))return '<span class="missionTargetNote">Mission filter: eligible return fire only</span>';
+  const targets=TARGET_KEYS.filter(k=>canHitType(u,{type:k})&&(!enhancedMission(m)&&m.paused||missionTargetType(m,{type:k})));
+  return '<span class="missionTargetNote">Normal mission targets: '+(targets.length?targets.map(k=>TARGET_LABELS[k]).join(' · '):'None')+'</span>';
+}
 function rangeDetailHTML(u){
   const v=rangeView(u);
   if(!v)return 'No active range information.';
   if(v.unknown)return '<b>Weapon range unknown</b><small>Confirm the contact to identify its nominal range.</small>';
   const weapon=v.weapon? v.weapon+' grid units':'None';
   if(v.estimated)return '<b>Est. weapon range: '+weapon+'</b><small>'+(!v.live?'Last identified class · position is stale; no live range ring.':'Nominal class estimate at the reported position · actual ability to fire is unknown.')+'</small>';
-  return '<b>Weapon range: '+weapon+'</b><span>Sensor radius: '+Math.round(v.sensor)+' grid units</span>'+(roleDef(u)&&armed(u)?'<span class="classStats">Base game damage '+profile(u).damage+' · Ammo '+ammoCost(u)+' pts / exchange</span>':'')+'<small>Maximum range; detection, ROE, mission and readiness still apply. Sensor reach depends on the target.</small>';
+  return '<b>Weapon range: '+weapon+'</b><span>Sensor radius: '+Math.round(v.sensor)+' grid units</span>'+missionRangeNote(u)+'<small>Maximum range; detection, ROE, mission and readiness still apply. Sensor reach depends on the target.</small>';
 }
 function drawSelection(x,y){
   ctx.save();ctx.strokeStyle='#f7f4df';ctx.lineWidth=1.8;ctx.setLineDash([]);
@@ -5628,9 +5695,70 @@ function unitRole(u){
   const kind=unitKind(u);
   return UNIT_ROLES[kind==='ew'?'ew-'+u.type:kind]||UNIT_ROLES.ground
 }
+// Read-only formation intelligence. The same class, target and mission rules
+// used by the engine feed this panel; no new combat modifiers are introduced.
+const TARGET_LABELS={air:'Aircraft',naval:'Ships',ground:'Ground combat units',logistics:'Supply convoys'};
+const TARGET_KEYS=Object.keys(TARGET_LABELS);
+function roleFeatures(key,type,ew=false){
+  if(ew)return 'Selectable Jam, Listen, Decoy and Disrupt modes. Electronic support mission activates Jam on station.';
+  if(type==='logistics')return 'Supply delivery orders transfer stock to supported formations or installations. Unarmed.';
+  const feature={
+    infantry:'Captures and holds map objectives.',
+    armor:'Higher base damage and greater fuel consumption than infantry.',
+    artillery:'Longer weapon range than infantry; ground-only support. Higher ammunition use per exchange.',
+    airDefense:'Air-only weapons; improved base sensor radius compared with infantry. No separate shield or interception button.',
+    fighter:'Air-only weapons; shorter interval between attacks than the basic air class.',
+    strike:'Surface-only weapons, heavier base damage and higher fuel and ammunition consumption.',
+    recon:'Improved base sensor radius; air reconnaissance mission adds a 25% sensor bonus. Unarmed.',
+    patrol:'Lower damage, weapon range and fuel consumption than a frigate.',
+    frigate:'General-purpose surface combat and escort.',
+    destroyer:'Heavier base damage, longer weapon range and greater fuel/ammunition use than a frigate. Can engage aircraft when mission rules allow; no separate fleet-protection aura.'
+  }[key]||'Uses the original domain-based combat profile.';
+  return feature;
+}
+function capabilityData(u){
+  const r=unitRole(u),armedUnit=armed(u),ew=ewCapable(u);
+  return {
+    label:r.label,type:u.type,targets:TARGET_KEYS.filter(k=>armedUnit&&canHitType(u,{type:k})),
+    range:armedUnit?range(u):0,stats:profile(u),capture:canCaptureTerritory(u),
+    missions:Object.keys(MISSION_TYPES).filter(k=>missionCompatible(u,k)),
+    feature:roleFeatures(roleKey(u),u.type,ew),ew
+  };
+}
+function referenceCapabilityData(key,r){
+  const stats=ROLE_PROFILES[key],armedUnit=stats.damage>0&&stats.range>0;
+  return {label:r.label,type:r.type,targets:TARGET_KEYS.filter(k=>armedUnit&&(!r.targets||r.targets.includes(k))),range:armedUnit?stats.range:0,stats,capture:r.capture===true,missions:r.missions,feature:roleFeatures(key,r.type),ew:false};
+}
+function targetTableHTML(d,showRange=false){
+  const list=allowed=>TARGET_KEYS.filter(k=>d.targets.includes(k)===allowed).map(k=>TARGET_LABELS[k]).join(', ')||'None';
+  const row=(label,value,cls)=>'<div><span>'+label+'</span><b class="'+cls+'">'+value+'</b></div>';
+  // The selected unit already has a weapon-range header. The standalone
+  // reference (or an inactive unit without a range header) needs its own value.
+  return '<div class="capTargetTable" aria-label="Weapon target categories">'+
+    (showRange?row('Range',d.targets.length?d.range+' grid units':'None','capAllowed'):'')+
+    row('Can engage',list(true),'capAllowed')+row('Cannot engage',list(false),'capBlocked')+'</div>';
+}
+function missionRulesHTML(d){
+  if(!d.missions.length)return '<p>No compatible combat missions. Use supply orders.</p>';
+  const rules={cap:'Aircraft only',cas:'Ground combat units only',sea:'Ships only',escort:'Ships only; follows the assigned ship',secure:'Eligible contacts in the area; holds station',joint:'Eligible contacts in the area; coordinated support bonus',recon:'Unarmed mission; +25% detection',ew:'Jam on station; no weapon engagements'};
+  return '<ul class="capMissions">'+d.missions.map(k=>'<li><b>'+MISSION_TYPES[k].name+'</b><span>'+rules[k]+'</span></li>').join('')+'</ul>';
+}
+function capabilityDetailsHTML(d,estimated=false,reference=false,showRange=reference){
+  const controls=(d.type==='air'||d.type==='naval')?' Active/passive radar and selectable countermeasures are available; countermeasures reduce incoming game damage while reducing sensor reach.':'';
+  return '<div class="capBody"><h4>'+(estimated?'Estimated class capabilities':'Capabilities &amp; limitations')+'</h4>'+targetTableHTML(d,showRange)+
+    '<div class="capStats">'+(reference||estimated?'<div><span>Base sensor (class)</span><b>'+d.stats.sensor+' grid units</b></div>':'')+'<div><span>Base damage</span><b>'+(d.targets.length?d.stats.damage:'None')+'</b></div><div><span>Ammo per exchange</span><b>'+(d.targets.length?(d.stats.ammoCost||4)+' pts':'None')+'</b></div><div><span>Attack interval</span><b>'+(d.targets.length?d.stats.interval+' sim sec':'None')+'</b></div></div>'+
+    '<h4>Special features</h4><p>'+d.feature+controls+'</p><p class="capCapture">'+(d.capture?'Can capture objectives (readiness permitting).':'Cannot capture objectives.')+'</p>'+
+    '<h4>Compatible missions</h4>'+missionRulesHTML(d)+
+    '<p class="capCaveat">'+(estimated?'Nominal class information only. Current readiness, orders and firing ability are unknown.':'Ranges are fictional maximums, not guarantees of fire. Detection, ammunition, readiness, rules of engagement and mission restrictions still apply. Normal mission target restrictions may allow return fire only against eligible recent attackers.')+'</p></div>';
+}
 function unitPurposeHTML(u){
   const r=unitRole(u);
-  return '<div class="unitPurpose'+(ewCapable(u)?' ewPurpose':'')+'"><strong>'+r.label+'</strong><p>'+r.description+'</p>'+(roleDef(u)?'<small>Compatible missions: '+r.missions.map(k=>MISSION_TYPES[k].name).join(' · ')+'</small>':'')+'</div>'
+  const shell='<div class="unitPurpose'+(ewCapable(u)?' ewPurpose':'')+'"><strong>'+r.label+'</strong><p>'+r.description+'</p>';
+  // Keep core Academy lessons and their guided controls unchanged.
+  if(mode==='academy')return shell+(roleDef(u)?'<small>Compatible missions: '+r.missions.map(k=>MISSION_TYPES[k].name).join(' · ')+'</small>':'')+'</div>';
+  const d=capabilityData(u),estimated=!friendly(u);
+  const summary=d.targets.length?'Engages: '+d.targets.map(k=>TARGET_LABELS[k]).join(' · '):'Unarmed support';
+  return shell+'<div class="capSummary">'+summary+'</div><details class="capDetails"><summary>'+(estimated?'Estimated class capabilities':'Capabilities, ranges &amp; missions')+'</summary>'+capabilityDetailsHTML(d,estimated,false,!rangeView(u))+'</details></div>';
 }
 const glyphPaths={
   ground:'<path d="M5 5L25 19M25 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/>',
@@ -7079,7 +7207,10 @@ function triadDiplomacyStep(){
 
 // ==== 17-launch.js ====
 // Optional class reference complements the unchanged 28 Academy exercises.
-$('forceReference').innerHTML=Object.values(ROLE_DEFS).map(r=>'<div class="forceEntry"><b>'+r.label+' · '+r.tag+'</b><p>'+r.description+'</p><small>Mission compatibility: '+r.missions.map(k=>MISSION_TYPES[k].name).join(' · ')+'</small></div>').join('')+'<small>EW and supply formations retain their existing support roles. All values are fictional game abstractions.</small>';
+$('forceReference').innerHTML=Object.entries(ROLE_DEFS).map(([key,r])=>{
+  const d=referenceCapabilityData(key,r);
+  return '<details class="forceEntry capDetails"><summary><b>'+r.label+' · '+r.tag+'</b><span class="forceSummary">'+(d.targets.length?'Engages '+d.targets.map(k=>TARGET_LABELS[k]).join(' · '):'Unarmed')+'</span></summary><p>'+r.description+'</p>'+capabilityDetailsHTML(d,false,true)+'</details>';
+}).join('')+'<small>EW and supply formations retain their support roles; inspect them on the map for their capabilities. All values are fictional game abstractions.</small>';
 window.addEventListener('pagehide',storeGame);
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){
