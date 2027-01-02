@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.11.2</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b161e"><title>Theater Command | V0.12.2</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1636,14 +1636,60 @@ footer button {
 /* V0.11.2: compact warning and native resupply selector. */
 .rangeDetail .weaponStockWarning{color:#f4c68e;background:#392c23;padding:5px 7px;border-radius:4px;overflow-wrap:anywhere;font-weight:650}
 #resupplyPolicy{width:100%;min-height:44px;font-size:16px}
+
+/* V0.12: reuse the compact inventory cards; no additional canvas layers. */
+.weaponInventory>p{font-size:13px;line-height:1.4;color:var(--text);overflow-wrap:anywhere}
+#exchangeReport .capStats>div{min-width:0}
+#exchangeReport .capStats b{font-variant-numeric:tabular-nums}
+#defenseToggle[aria-pressed="true"]{border-color:#8bb9a0;background:#263f38;color:#e2ffe6}
+
+/* V0.12.2 — compact mobile layout and Academy tracks. */
+.menuCard,.rosterPicker,.lessonLibrary,.forceEntry{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.rosterPicker,.lessonLibrary{grid-template-columns:minmax(0,1fr)}
+.rosterPicker select,.lessonLibrary select{width:100%;min-width:0;max-width:100%;font-size:16px}
+.menuMeta{flex-wrap:wrap}
+.trackProgress{padding:8px;background:#0d2029;border-radius:5px}
+.trackProgress[hidden],#trackStart[hidden],#settingsBtn[hidden]{display:none}
+.trackProgress .meter{font-size:13px}
+.panelTools{display:flex;align-items:center;gap:8px;width:100%;justify-content:space-between}
+.panelTools #settingsBtn{min-height:36px;padding:4px 10px;font-size:12px;flex:0 0 auto}
+.scrollHint{font-size:11px;color:#a9c1c6;margin-left:auto;white-space:nowrap}
+.side{scrollbar-width:thin;scrollbar-color:#587780 #142630}
+.sideTop{position:sticky;top:0;z-index:2;background:#12232d;flex:none}
+.side:not(.settingsOpen) #sandboxControls:not(.campaignDiplomacy),.side:not(.settingsOpen) #difficultyControls{display:none}
+.side:not(.settingsOpen) #sandboxControls.campaignDiplomacy > :not(#triadDiplomacySummary){display:none!important}
+.side:not(.settingsOpen) #sandboxControls.campaignDiplomacy{padding:5px 8px}
+#app:not([data-mode="academy"]) .unitpanel > .orders{grid-row:2}
+@media(max-width:700px) and (orientation:portrait){
+  #app:not([data-mode="academy"]) .side{flex:0 0 35%;max-height:35%;min-height:0}
+  .sideTop .panelActions button{min-height:38px}
+  .panelTools #settingsBtn{min-height:36px}
+  .mapTitle{max-width:55%}
+  .legend{max-width:43%}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .mapTitle{display:flex;align-items:center;gap:5px;padding:5px 7px;max-width:64%;min-width:0}
+  .mapTitle strong,.mapTitle>small{display:none}
+  .mapTitle .objectiveTop{margin:0;font-size:10px;white-space:normal}
+  .mapTop{top:6px}
+  .legend{padding:5px;font-size:11px;max-width:36%}
+  .sideTop h2{display:none}
+  .sideTop .panelActions{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .panelTools #settingsBtn{min-height:31px}
+}
+@media(min-width:760px) and (max-height:500px) and (orientation:landscape){
+  .mapTitle strong{display:inline;font-size:10px;letter-spacing:.4px;white-space:nowrap}
+  .mapTitle{max-width:73%}
+}
+#app:not([data-mode="academy"]) .unitpanel{grid-template-columns:minmax(0,1fr)}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.11.2</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
+<header><div class="brand"><div class="mark"><span>✦</span></div><div><strong>THEATER COMMAND</strong><small id="modeLabel">GUIDED ACADEMY · V0.12.2</small></div></div><div class="clock"><strong id="clock">06:00:00</strong><small id="day">DAY 01 · SIM TIME</small></div><button id="menuBtn" class="small" aria-label="Open main menu">☰</button></header>
 <div class="workspace"><div class="map" id="map"><canvas id="canvas" aria-label="Interactive fictional theater map"></canvas><div id="guideMarker" class="guideMarker" hidden aria-hidden="true"><span></span></div><div class="mapTop"><div class="mapTitle"><strong>THE VESPER STRAIT</strong><small>FICTIONAL THEATER</small><div id="objectiveTop" class="objectiveTop">CONTROL · BLUE 5 / RED 4</div></div><div class="legend"><span id="factionLegend" class="factionLegend"><span class="blue">■ BLUE</span><span class="red">◆ RED</span></span><span id="contactCount">0 contacts</span></div></div><div class="miniHelp" id="mapHelp">Drag · pinch to zoom · tap a unit</div><div class="zoom"><button id="rangeToggle" aria-label="Toggle selected unit range overlays" aria-pressed="true" title="Toggle range rings">Rng ✓</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⌖</button></div></div>
-<aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><div id="triadDiplomacySummary" hidden aria-live="polite"><div id="triadRelations"></div><div id="triadAlert"></div></div><details class="relationSettings"><summary id="relationSummary">Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><button id="relationApply" type="button" hidden>Apply diplomatic action</button><small id="relationHelp">Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small><small id="relationNotice" aria-live="polite"></small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
+<aside class="side" id="commandSide"><div class="sideTop"><h2>COMMAND PANEL</h2><div class="panelActions"><button id="rosterBtn" class="small">Units</button><button id="logBtn" class="small">Log</button><button id="missionBtn" class="small">Missions</button><button id="supplyBtn" class="small">Supply</button><button id="objectiveBtn" class="small">Objectives</button><button id="ewBtn" class="small" aria-pressed="false">EW: Off</button></div><div class="panelTools"><button id="settingsBtn" type="button" aria-expanded="false" aria-controls="sandboxControls difficultyControls" hidden>Settings ▸</button><small class="scrollHint">Scroll panel ↓</small></div></div><div id="sandboxControls" class="sandboxControls hidden"><button id="aiToggle">Red AI: On</button><button id="viewToggle">View: Blue</button><button id="fogToggle">Fog: On</button><div id="triadDiplomacySummary" hidden aria-live="polite"><div id="triadRelations"></div><div id="triadAlert"></div></div><details class="relationSettings"><summary id="relationSummary">Faction relationships</summary><label id="relationLabel" for="relationFaction">Blue relationship with</label><select id="relationFaction"></select><label for="relationValue">Relationship</label><select id="relationValue"><option value="hostile">Hostile</option><option value="neutral">Neutral</option><option value="allied">Allied</option></select><button id="relationApply" type="button" hidden>Apply diplomatic action</button><small id="relationHelp">Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.</small><small id="relationNotice" aria-live="polite"></small></details><button id="sandboxVictoryBtn" class="sandboxVictoryBtn">Victory: Unlimited</button></div><div id="difficultyControls" class="difficultyControls" hidden><label for="airDifficulty">Enemy air AI</label><select id="airDifficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="veteran">Veteran</option></select><p id="difficultyDetail" aria-live="polite"></p></div><div id="unitpanel" class="unitpanel"></div><div id="unitlist" class="unitlist hidden"></div><div id="battlelog" class="battlelog hidden"></div><div id="status" class="status" aria-live="polite">Select a Blue unit to issue orders.</div></aside></div>
 <div id="academy" class="academy"><strong id="lessonTitle"></strong><p id="lessonText" aria-live="polite"></p><div id="lessonHint" hidden></div><div id="lessonStatus" class="lessonStatus" aria-live="polite"></div><div class="academyActions"><button id="lessonNext" class="primary">Next</button><button id="guideLocate">Show me</button><button id="guideHint" aria-expanded="false">Hint</button><button id="lessonRetry">Restart lesson</button><button id="lessonBrowse">Lessons</button></div></div>
 <footer><span class="timeLabel">TIME</span><button data-speed="0" class="active">Ⅱ Pause</button><button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button><span class="saved" id="saved">Ready</span></footer>
 </div>
-<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><section class="rosterPicker"><label for="forceRosterSelect">Force roster</label><select id="forceRosterSelect"><option value="expanded">Expanded · specialized units &amp; weapon inventories</option><option value="classic">Classic · original combat and saves</option></select><small id="rosterNotice"></small><details><summary>Formation reference</summary><div id="forceReference"></div></details></section><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors, electronic warfare &amp; weapon inventories</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Practice any lesson</strong><p id="academyProgress" class="lessonProgress"></p><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice is separate from campaign and Academy progress. Academy uses Classic formations for core controls, with separate weapon inventory lessons at the end. Open Formation reference in the main menu to learn the Expanded classes.</p><div class="orders"><button id="practiceStart" class="primary">Start practice</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.11.2 · WEAPONS &amp; SUSTAINMENT</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 30 Academy lessons.</p></div></div>
+<div id="menu"><div class="menuCard"><div class="eyebrow">OPERATIONAL STRATEGY</div><h1>THEATER<br>COMMAND</h1><p>Command a joint force in the fictional Vesper Strait. Command formations, discover hostile contacts and manage engagements in real time.</p><section class="rosterPicker"><label for="forceRosterSelect">Force roster</label><select id="forceRosterSelect"><option value="expanded">Expanded · advanced systems</option><option value="classic">Classic · original rules</option></select><small id="rosterNotice"></small><details><summary>Formation reference</summary><div id="forceReference"></div></details></section><div class="modes"><button class="mode" data-mode="campaign"><span class="modeicon">▰</span><span><strong>Campaign</strong><small>Operation Northern Passage · original two-faction campaign</small></span></button><details class="triadLaunch"><summary><span>Operation Triad</span><small>New campaign · three playable factions</small></summary><p>Three powers compete for the Vesper Strait. Choose your command and hold 12 of 15 objectives alone or with a wartime ally for 30 simulation minutes, including 3 personally controlled and at least 1 acquired outside your starting territory. Both rival factions command their own forces. Each faction has an independent save.</p><div class="triadChoices"><button id="triad-blue" type="button">Blue</button><button id="triad-red" type="button">Red</button><button id="triad-green" type="button">Green</button></div><small>New campaigns start neutral with four objectives each and three unclaimed districts. A 10-simulation-minute armistice gives you time to negotiate defensive pacts. Pacts share support; allied territory only counts toward victory when both partners fight the third faction. A warning precedes AI declarations of war. The southern crossing connects Green and Red directly. Existing campaigns retain their original map; reset a command to start on the new layout.</small></details><button class="mode" data-mode="sandbox"><span class="modeicon">▦</span><span><strong>Sandbox</strong><small>Three factions · alliances &amp; victory rules</small></span></button><button class="mode" data-mode="academy"><span class="modeicon">✦</span><span><strong>Command Academy</strong><small>Navigation, combat, logistics, aircraft fuel, sensors, electronic warfare, weapons &amp; defensive systems</small></span></button></div><button id="browseLessons" style="width:100%">Browse lessons &amp; tracks</button><section id="lessonLibrary" class="lessonLibrary" hidden><strong>Command Academy tracks</strong><p id="academyProgress" class="lessonProgress"></p><label for="trackSelect" class="sectionLabel">TRAINING TRACK</label><select id="trackSelect"></select><div id="trackProgress" class="trackProgress"></div><button id="trackStart" class="primary" hidden>Start track</button><label for="lessonSelect" class="sectionLabel">SELECT LESSON</label><select id="lessonSelect"></select><p id="lessonDescription"></p><p>Practice records completed lessons but does not replace your saved Academy session or campaigns. Start a track or choose any individual lesson.</p><div class="orders"><button id="practiceStart">Practice lesson</button><button id="libraryClose">Close</button></div><button id="resetAcademyAll" class="danger" type="button">Reset all Academy progress</button></section><div class="menuActions"><button id="resume" class="primary hidden">Resume session</button><button id="restart" class="danger hidden">Reset current mode</button></div><div class="menuMeta"><span>V0.12.2 · INTERFACE &amp; PLAYABILITY</span><span>Local autosave</span></div><p class="notice">Learn with highlighted controls, map targets and interactive guidance in all 34 Academy lessons.</p></div></div>
 <div id="missionModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Mission planner"><div class="missionHead"><h2>Mission planner</h2><button id="missionClose">Close</button></div><div class="modalGuide" id="missionGuide" hidden><div class="modalGuideHead"><strong id="missionGuideTitle"></strong><div class="modalGuideActions"><button id="missionGuideLocate" type="button">Show me</button><button id="missionGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="missionGuideText" aria-live="polite"></p><p id="missionGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="missionBody"><div id="missionList"></div><label for="missionType">New mission</label><select id="missionType"></select><p id="missionDesc"></p><label id="missionRadiusLabel" for="missionRadius">Mission area radius</label><select id="missionRadius"><option value="100">Compact · 100 grid units</option><option value="180" selected>Standard · 180 grid units</option><option value="260">Wide · 260 grid units</option></select><div id="missionEscortOptions" hidden><label for="missionEscortTarget">Ship to protect</label><select id="missionEscortTarget"></select></div><div id="missionUnits" class="missionChoices"></div><p id="missionError" aria-live="polite"></p><button id="missionPick" class="primary">Choose area on map</button></div></section></div>
 <div id="supplyModal" class="missionShield" hidden><section class="missionCard supplyCard" role="dialog" aria-modal="true" aria-label="Logistics and sustainment"><div class="missionHead"><h2>Logistics & sustainment</h2><button id="supplyClose">Close</button></div><div class="modalGuide" id="supplyGuide" hidden><div class="modalGuideHead"><strong id="supplyGuideTitle"></strong><div class="modalGuideActions"><button id="supplyGuideLocate" type="button">Show me</button><button id="supplyGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="supplyGuideText" aria-live="polite"></p><p id="supplyGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="supplyBody"><div id="supplySelected" class="supplyGrid"></div><div id="supplyFacilities" class="supplyGrid"></div><div id="supplyConvoys" class="supplyGrid"></div><p id="supplyError" aria-live="polite"></p></div></section></div>
 <div id="objectiveModal" class="missionShield" hidden><section class="missionCard" role="dialog" aria-modal="true" aria-label="Territory and strategic objectives"><div class="missionHead"><h2>Strategic objectives</h2><button id="objectiveClose">Close</button></div><div class="modalGuide" id="objectiveGuide" hidden><div class="modalGuideHead"><strong id="objectiveGuideTitle"></strong><div class="modalGuideActions"><button id="objectiveGuideLocate" type="button">Show me</button><button id="objectiveGuideHint" type="button" aria-expanded="false">Why / hint</button></div></div><p id="objectiveGuideText" aria-live="polite"></p><p id="objectiveGuideWhy" class="modalGuideWhy" hidden></p></div><div class="modalBody" id="objectiveBody"><div id="objectiveScore" class="objectiveScore"></div><p id="objectiveRule"></p><section id="sandboxVictorySettings" class="sandboxVictorySettings" hidden><h3>Sandbox victory rules</h3><label for="sandboxLead">Scoring faction</label><select id="sandboxLead"></select><label for="sandboxRule">Victory condition</label><select id="sandboxRule"><option value="conquest">Total conquest</option><option value="domination">Domination (75%)</option><option value="elimination">Elimination</option><option value="standing">Last faction standing</option><option value="unlimited">Unlimited</option></select><p id="sandboxRuleDesc"></p><p class="reportMeta">Your scoring faction and its direct allies form the coalition. Switching views does not change it. Active rules end immediately when met, including on an existing map. Lose if your coalition loses every formation; territorial rules also lose if no capture units survive or a hostile bloc meets the target.</p><button id="sandboxApply" class="primary">Apply victory rules</button><p id="sandboxProgress" class="sandboxProgress" aria-live="polite"></p></section><div id="objectiveResult" class="objectiveResult" hidden></div><button id="objectiveReportBtn" class="primary" hidden>View after-action report</button><div id="objectiveList" class="objectiveGrid"></div><p id="objectiveNotice" aria-live="polite"></p></div></section></div>
@@ -2081,6 +2127,7 @@ function clearRoute(u){
 function orderRoute(u,x,y){
   let d=domain(u),p=routeFor(d,[u.x,u.y],[x,y]);
   if(!p)return false;
+  cancelLoadout(u);
   u.gx=x;
   u.gy=y;
   [u.tx,u.ty]=p.shift();
@@ -2480,7 +2527,7 @@ function meter(name,value){
   return '<div class="meter"><span>'+name+'<b>'+v+'%</b></span><i><em class="'+(v<35?'low':'')+'" style="width:'+v+'%"></em></i></div>'
 }
 function stateLabel(u){
-  return !alive(u)?'Lost':u.recoveryOrder?'Recovery tow':u.supplyOrder?'Resupply':u.convoyOrder?'Convoy':u.fuel<=0?'No fuel':u.engaging?'Engaging':u.tx!==null?'Moving':activeMission(u)?'On mission':'Holding'
+  return !alive(u)?'Lost':u.loadoutOrder?'Refitting':u.recoveryOrder?'Recovery tow':u.supplyOrder?'Resupply':u.convoyOrder?'Convoy':u.fuel<=0?'No fuel':u.engaging?'Engaging':u.tx!==null?'Moving':activeMission(u)?'On mission':'Holding'
 }
 
 // ==== 05-save-session.js ====
@@ -2567,6 +2614,7 @@ function valid(v){
 function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coalitionSide,chosenRoster=forceRoster){
   if(game&&mode&&!reset)storeGame();
   practice=m==='academy'&&practiceRun;
+  if(!practice)practiceTrack=null;
   forceRoster=m!=='academy'&&chosenRoster==='expanded'?'expanded':'classic';
   if(isCoalition(m))coalitionSide=['blue','red','green'].includes(chosenSide)?chosenSide:'blue';
   const slot=saveSlot(m);
@@ -2649,7 +2697,11 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
     }
   }
   lessonFlags={...flags0,...s.lessonFlags};
-  for(const u of game.units)restoreWeaponInventory(u);
+  for(const u of game.units){restoreSystems(u);restoreWeaponInventory(u);}
+  if(m==='academy'&&!reset&&s.schema===9&&s.lesson===30&&!s.lessonFlags?.systemsDrill){
+    for(const l of lessons.slice(0,30))completedLessons.add(l[0]);
+    try{localStorage.setItem(ACADEMY_KEY,JSON.stringify([...completedLessons]))}catch{}
+  }
   if(m==='academy'&&!reset&&s.schema!==9&&s.lesson===28){
     for(const l of lessons.slice(0,28))completedLessons.add(l[0]);
     try{localStorage.setItem(ACADEMY_KEY,JSON.stringify([...completedLessons]))}catch{}
@@ -2661,13 +2713,15 @@ function start(m,reset=false,lessonIndex=null,practiceRun=false,chosenSide=coali
   orderError='';
   setSpeed(0);
   $('menu').hidden=true;
-  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+(forceRoster==='expanded'?' · EXP':'')+' · V0.11.2';
+  $('modeLabel').textContent=({campaign:'CAMPAIGN',coalition:'TRIAD · '+FACTIONS[coalitionSide].name.toUpperCase(),sandbox:'SANDBOX',academy:'ACADEMY'})[m]+(forceRoster==='expanded'?' · EXP':'')+' · V0.12.2';
   $('unitlist').classList.add('hidden');
   $('status').textContent=m==='sandbox'?'Select a force. Switch faction views or disable faction AI in sandbox controls.':'Select a '+FACTIONS[perspective].name+' unit to issue orders.';
   $('battlelog').classList.add('hidden');
   $('sandboxControls').classList.toggle('hidden',!scoredMode(m));
   $('sandboxControls').classList.toggle('campaignDiplomacy',isCoalition(m));
   $('relationHelp').textContent=isCoalition(m)?'Negotiate a defensive pact, peace or war. Pacts share intelligence and facility stock, not orders or automatic war commitments. Only partners at war with the same third faction share victory credit. Neutral factions cannot attack or capture one another.':'Sandbox only. Neutral factions do not fight each other. Allies also share live sensor sightings and installation stock, but keep their own command authority and territory.';
+  setSettingsOpen(false);
+  $('settingsBtn').hidden=m==='academy';
   syncSandbox();
   if(isCoalition(m)&&triadLayout&&!s.triadDiplomacy)$('relationNotice').textContent='Secure neutral objectives and negotiate during the 10-minute armistice.';
   renderFactionLegend();
@@ -2800,6 +2854,7 @@ function renderPanelContent(){
   let moving=u.tx!==null,own=friendly(u),f=faction(u),can=controllable(u),state=own?stateLabel(u):knownUnit(u)?'Allied':'Detected';
   p.innerHTML='<div class="unithead"><div class="uniticon" style="color:'+f.color+'">'+unitGlyph(u)+'</div><div><h3>'+u.name+'</h3><p>'+f.name+' force · '+u.type+' formation</p></div></div><div class="rangeDetail" id="rangeDetail">'+rangeDetailHTML(u)+'</div>'+unitPurposeHTML(u)+'<div class="stats"><div><small>UNIT ID</small><b>'+u.id+'</b></div><div><small>STATUS</small><b id="unitState">'+state+'</b></div><div><small>GRID</small><b id="gridPos">'+Math.round(u.x/10)+' / '+Math.round(u.y/10)+'</b></div></div>'+ (own?'<div id="readiness" class="readiness">'+meter('Strength',u.hp)+meter('Ammo',u.ammo)+meter('Fuel',u.fuel)+meter('Morale',u.morale)+'</div><div class="rangeNote">Terrain: <span id="terrainName">'+terrainName(u)+'</span></div><div class="roe"><label for="roe">Rules of engagement</label><select id="roe" '+(!can?'disabled':'')+'><option value="hold">Hold fire</option><option value="defensive">Defensive only</option><option value="free">Weapons free</option></select></div>':(knownUnit(u)?'<p class="rangeNote">Allied formation · shared position and intelligence. No command authority.</p>':'<p class="rangeNote">Detected contact · readiness and orders unknown.</p>'))+'<div class="orders"><button id="move" class="primary" '+(!can?'disabled':'')+'>'+ (ordering?'Cancel order':'Move order')+'</button><button id="hold" '+(!can||(!moving&&!activeMission(u)&&!u.supplyOrder&&!u.convoyOrder&&!u.recoveryOrder)?'disabled':'')+'>Hold</button><button id="focus">Locate</button></div>';
   if(own){
+    appendSystemsControls(u,p);
     appendWeaponInventory(u,p);
     if(mode!=='academy'&&u.type==='air'&&armed(u))appendAirCombatReport(u,p);
     appendSensorControls(u,p);
@@ -2831,7 +2886,9 @@ function renderPanelContent(){
     }
   }
   $('move').onclick=()=>{
+    if(u.loadoutOrder){status('Finish or cancel the aircraft loadout change in Supply.');return}
     ordering=!ordering;
+    if(ordering)closeMarkerSpread();
     orderError='';
     status(ordering?'Tap a destination on the map.':'Movement order cancelled.');
     renderPanel();
@@ -2849,6 +2906,7 @@ function renderPanelContent(){
     storeGame()
   };
   $('focus').onclick=()=>{
+    closeMarkerSpread();
     cam.x=u.x;
     cam.y=u.y;
     cam.z=Math.max(cam.z,1.8);
@@ -2886,6 +2944,15 @@ function renderRoster(){
     dirty=true
   })
 }
+let settingsOpen=false;
+function setSettingsOpen(open){
+  settingsOpen=!!open;
+  $('commandSide').classList.toggle('settingsOpen',settingsOpen);
+  const b=$('settingsBtn');
+  b.setAttribute('aria-expanded',String(settingsOpen));
+  b.textContent=settingsOpen?'Settings ▾':'Settings ▸';
+}
+$('settingsBtn').onclick=()=>setSettingsOpen(!settingsOpen);
 function syncSandbox(){
   $('aiToggle').textContent=aiLabel()+': '+(redAI?'On':'Off');
   $('viewToggle').textContent='View: '+FACTIONS[perspective].name;
@@ -2913,6 +2980,7 @@ $('viewToggle').onclick=()=>{
   draft=null;
   const ids=factionIds();
   perspective=ids[(ids.indexOf(perspective)+1)%ids.length];
+  resetMarkerLayout();
   contacts=new Set();
   selected=null;
   ordering=false;
@@ -2987,6 +3055,7 @@ $('logBtn').onclick=()=>{
 function issue(x,y){
   let u=getUnit();
   if(!controllable(u))return;
+  if(u.loadoutOrder){status('Finish or cancel the aircraft loadout change first.');showOrderError();return}
   if(u.fuel<=0){
     status(u.name+' is out of fuel.');
     ordering=false;
@@ -3119,9 +3188,13 @@ const lessons=[
   ],
   ['Weapon inventories and reserve','The selected infantry group has exhausted its Ground system. Inspect its separate inventory, set Weapons free and advance time. The reserve system will register an exchange against the fictional training contact.',()=>!!lessonFlags.reserveFired],
   ['Rearm individual systems','Select 1st Infantry Group and open Supply. Use Resupply now, then advance time until its individual weapon inventories are replenished from the depot.',()=>!!lessonFlags.weaponRearmed],
+  ['Aircraft loadout selection','Select Falcon Flight at Alder Airfield. Open Supply, choose Air superiority, apply and advance time until the paid change finishes.',()=>!!lessonFlags.loadoutChanged],
+  ['Aircraft rearming','Falcon has partially depleted aircraft inventories. Use Supply → Resupply now and wait until the banks are replenished.',()=>!!lessonFlags.airRearmed],
+  ['Defensive interception','Enable the selected Kestrel Task Group’s training defense system and advance time until it protects itself against a simulated exchange.',()=>!!lessonFlags.defenseIntercepted],
+  ['Defensive inventory management','Kestrel has depleted defensive stock. Open Supply, order resupply and advance time until its separate defensive inventory is full.',()=>!!lessonFlags.defenseRearmed],
   [
     'Command Academy complete',
-    'Navigation, combat, joint missions, logistics, objectives, aircraft fuel, sensors, electronic warfare and weapon inventory training complete. Return to the menu or continue practicing.',
+    'Navigation, combat, joint missions, logistics, objectives, aircraft fuel, sensors, electronic warfare and weapon inventory, aircraft loadout and defensive system training complete. Return to the menu or continue practicing.',
     ()=>true
   ]
 ];
@@ -3138,19 +3211,68 @@ function rememberLesson(){
   }catch{
   }
 }
-function refreshLessonLibrary(){
-  let el=$('lessonSelect'),wanted=el.value;
+// Track IDs are UI-only; all 34 original lesson names, indices and saved
+// completion keys stay unchanged. The continuous Academy still works as before.
+const ACADEMY_TRACKS=[
+  {id:'basic',name:'Basic Command',first:0,last:4},
+  {id:'combat',name:'Combat & Reconnaissance',first:5,last:8},
+  {id:'missions',name:'Mission Planning',first:9,last:11},
+  {id:'logistics',name:'Logistics & Sustainment',first:12,last:14},
+  {id:'territory',name:'Territorial Control',first:15,last:17},
+  {id:'sensors',name:'Aircraft & Sensors',first:18,last:21},
+  {id:'ew',name:'Electronic Warfare',first:22,last:27},
+  {id:'weapons',name:'Weapon Systems',first:28,last:29},
+  {id:'advanced',name:'Advanced Aircraft & Defensive Systems',first:30,last:33}
+];
+let practiceTrack=null;
+const academyTrack=id=>ACADEMY_TRACKS.find(t=>t.id===id);
+const trackForLesson=i=>ACADEMY_TRACKS.find(t=>i>=t.first&&i<=t.last);
+const trackIndices=t=>Array.from({length:t.last-t.first+1},(_,i)=>t.first+i);
+const trackCompleted=t=>trackIndices(t).filter(i=>completedLessons.has(lessons[i][0])).length;
+const nextTrackLesson=t=>trackIndices(t).find(i=>!completedLessons.has(lessons[i][0]))??t.first;
+function academyNextLabel(){
+  if(!practice)return lesson===lessons.length-1?'Main menu':'Next lesson';
+  const t=academyTrack(practiceTrack);
+  return !t?'Finish practice':lesson<t.last?'Next lesson':'Finish track';
+}
+function refreshLessonLibrary(preferred=null,chosenTrack=null){
+  let el=$('lessonSelect'),track=$('trackSelect'),wanted=preferred??(el.value===''?lesson:Number(el.value));
+  const key=chosenTrack??track.value;
+  track.replaceChildren();
+  for(const t of [{id:'all',name:'All lessons'},...ACADEMY_TRACKS]){
+    let op=document.createElement('option');op.value=t.id;
+    op.textContent=t.id==='all'?t.name:t.name+' · '+trackCompleted(t)+'/'+(t.last-t.first+1);
+    track.append(op);
+  }
+  track.value=key==='all'||academyTrack(key)?key:'all';
+  const t=academyTrack(track.value),indices=t?trackIndices(t):Array.from({length:lessons.length-1},(_,i)=>i);
   el.replaceChildren();
-  for(let i=0;i<lessons.length-1;i++){
+  for(const i of indices){
     let op=document.createElement('option');
     op.value=String(i);
     op.textContent=(completedLessons.has(lessons[i][0])?'✓ ':'')+(i+1)+'. '+lessons[i][0];
     el.append(op)
   }
-  el.value=String(Math.min(lessons.length-2,Math.max(0,wanted===''?lesson:+wanted||0)));
+  el.value=String(indices.includes(wanted)?wanted:t?nextTrackLesson(t):0);
   $('academyProgress').textContent=lessons.slice(0,-1).filter(l=>completedLessons.has(l[0])).length+' / '+(lessons.length-1)+' lessons completed';
+  const info=$('trackProgress'),btn=$('trackStart');
+  info.hidden=btn.hidden=!t;
+  if(t){
+    const n=trackCompleted(t),total=indices.length;
+    info.innerHTML='<div class="meter"><span>Lessons '+(t.first+1)+'–'+(t.last+1)+'<b>'+n+' / '+total+' complete</b></span><i><em style="width:'+100*n/total+'%"></em></i></div>';
+    btn.textContent=n===total?'Replay track':n?'Continue track':'Start track';
+  }
   $('lessonDescription').textContent=lessons[+el.value][1]
 }
+$('trackSelect').onchange=()=>refreshLessonLibrary(null,$('trackSelect').value);
+$('trackStart').onclick=()=>{
+  const t=academyTrack($('trackSelect').value);
+  if(!t)return;
+  if(game&&!practice)storeGame();
+  practiceTrack=t.id;
+  $('lessonLibrary').hidden=true;
+  start('academy',true,nextTrackLesson(t),true)
+};
 function browseLessons(){
   setSpeed(0);
   $('lessonLibrary').hidden=false;
@@ -3169,6 +3291,7 @@ $('practiceStart').onclick=()=>{
   let i=+$('lessonSelect').value;
   if(i>=0&&i<lessons.length-1){
     if(game&&!practice)storeGame();
+    practiceTrack=null;
     $('lessonLibrary').hidden=true;
     start('academy',true,i,true)
   }
@@ -3176,13 +3299,14 @@ $('practiceStart').onclick=()=>{
 $('lessonBrowse').onclick=()=>{
   openMenu();
   browseLessons();
-  $('lessonSelect').value=String(Math.min(lesson,lessons.length-2));
-  $('lessonDescription').textContent=lessons[+$('lessonSelect').value][1]
+  const i=Math.min(lesson,lessons.length-2);
+  refreshLessonLibrary(i,trackForLesson(i)?.id||'all')
 };
 $('lessonRetry').onclick=()=>{
   if(mode==='academy')requestReset('Restart this lesson?', 'The current exercise will restart. Previously completed lessons, Campaign and Sandbox are unchanged.', 'Restart lesson', ()=>start('academy',true,lesson,practice))
 };
 function prepareLesson(){
+  if(systemsTraining()){prepareSystemsLesson();return;}
   if(weaponTraining()){prepareWeaponLesson();return;}
   if(ewTraining()){
     prepareEWLesson();
@@ -3318,9 +3442,9 @@ function updateLesson(){
   if(mode!=='academy')return;
   let l=lessons[lesson],done=!!l[2]();
   if(done&&speed)setSpeed(0);
-  $('lessonTitle').textContent=(practice?'PRACTICE':'COMMAND ACADEMY')+' · '+(lesson===lessons.length-1?'COMPLETE':(lesson+1)+' / '+(lessons.length-1))+' — '+l[0];
+  $('lessonTitle').textContent=(practice?(academyTrack(practiceTrack)?.name.toUpperCase()||'PRACTICE'):'COMMAND ACADEMY')+' · '+(lesson===lessons.length-1?'COMPLETE':(lesson+1)+' / '+(lessons.length-1))+' — '+l[0];
   refreshCoach();
-  $('lessonNext').textContent=practice?'Finish practice':lesson===lessons.length-1?'Main menu':'Next lesson';
+  $('lessonNext').textContent=academyNextLabel();
   $('lessonNext').disabled=!done;
   $('lessonRetry').hidden=lesson===lessons.length-1;
   if(done)rememberLesson();
@@ -3343,7 +3467,11 @@ function updateLesson(){
 $('lessonNext').onclick=()=>{
   if(mode!=='academy')return;
   if(practice||lesson===lessons.length-1){
-    if(lessons[lesson][2]())openMenu();
+    if(!lessons[lesson][2]())return;
+    const t=practice&&academyTrack(practiceTrack);
+    if(t&&lesson<t.last){rememberLesson();start('academy',true,lesson+1,true);return}
+    openMenu();
+    if(t){browseLessons();refreshLessonLibrary(t.last,t.id)}
     return
   }
   if(lessons[lesson][2]()){
@@ -3421,6 +3549,7 @@ function resetAcademy(){
   try{localStorage.setItem(ACADEMY_KEY,'[]')}catch{}
   $('lessonLibrary').hidden=true;
   $('lessonSelect').value='0';
+  $('trackSelect').value='all';
   start('academy',true);
   refreshLessonLibrary();
 }
@@ -3457,7 +3586,7 @@ function refreshCampaignChoices(){
   for(const id of ['blue','red','green']){
     $('triad-'+id).textContent=FACTIONS[id].name+' · '+(valid(saves[saveSlot('coalition',id,menuRoster)])?'Resume saved campaign':'Start campaign');
   }
-  $('rosterNotice').textContent=menuRoster==='expanded'?'Expanded: specialized formations, weapon inventories, resupply policies and separate saves.':'Classic: original formations, rules and existing saves.';
+  $('rosterNotice').textContent=menuRoster==='expanded'?'Expanded: specialized formations, weapon inventories, aircraft loadouts, defensive systems, resupply policies and separate saves.':'Classic: original formations, rules and existing saves.';
 }
 for(const id of ['blue','red','green'])$('triad-'+id).onclick=()=>start('coalition',false,null,false,id,menuRoster);
 refreshCampaignChoices();
@@ -3488,7 +3617,7 @@ function world(x,y){
   return [(x-width/2)/tr()+cam.x,(y-height/2)/tr()+cam.y]
 }
 function zoomAt(f,x=width/2,y=height/2){
-  lastMarkerTap=null;
+  closeMarkerSpread();
   let p=world(x,y);
   cam.z*=f;
   clampCam();
@@ -3504,7 +3633,7 @@ $('zin').onclick=()=>zoomAt(1.35);
 $('zout').onclick=()=>zoomAt(1/1.35);
 $('fit').onclick=()=>{
   cam={x:W/2,y:H/2,z:1};
-  lastMarkerTap=null;dirty=true
+  closeMarkerSpread();dirty=true
 };
 function resize(){
   // Observe the parent viewport, not the canvas whose backing size we mutate.
@@ -3556,7 +3685,7 @@ canvas.addEventListener('pointermove',e=>{
     if(l){
       if(Math.hypot(p.x-(gesture.start?.x??p.x),p.y-(gesture.start?.y??p.y))>5)gesture.moved=true;
       if(gesture.moved){
-        lastMarkerTap=null;
+        closeMarkerSpread();
         cam.x-=(p.x-l.x)/tr();
         cam.y-=(p.y-l.y)/tr();
         clampCam();
@@ -3574,15 +3703,22 @@ function endPointer(e,cancel){
   points.delete(e.pointerId);
   if(tap){
     if(draft){
+      closeMarkerSpread();
       let w=world(p.x,p.y);
       commitMission(...w)
     }else if(ordering){
+      closeMarkerSpread();
       let w=world(p.x,p.y);
       issue(...w)
     }else if(game){
+      const spread=[...spreadPositions].find(([id,[x,y]])=>Math.abs(x-p.x)<=35&&Math.abs(y-p.y)<=26);
+      const group=markerGroups.filter(g=>Math.hypot(g.p[0]-p.x,g.p[1]-p.y)<=20).sort((a,b)=>Math.hypot(a.p[0]-p.x,a.p[1]-p.y)-Math.hypot(b.p[0]-p.x,b.p[1]-p.y))[0];
+      if(spread){select(spread[0]);dirty=true}
+      else if(group){openMarkerSpread(group)}
+      else {
       // Only a repeated tap on essentially the same screen location cycles
       // through truly overlapping visible formations. A new tap selects nearest.
-      const hits=game.units.filter(u=>viewable(u)&&(alive(u)||usingTracks()&&trackFor(u))).map(u=>{
+      const hits=game.units.filter(u=>!groupedIds.has(u.id)&&!spreadPositions.has(u.id)&&viewable(u)&&(alive(u)||usingTracks()&&trackFor(u))).map(u=>{
         const s=displayScreen(u,usingTracks()?trackFor(u):null);
         return {u,s,d:Math.hypot(s[0]-p.x,s[1]-p.y)}
       }).filter(h=>h.d<26).sort((a,b)=>a.d-b.d||a.u.id.localeCompare(b.u.id));
@@ -3596,7 +3732,8 @@ function endPointer(e,cancel){
         lastMarkerTap=p;select(hit.u.id);
         if(stack.length>1)status(stack.length+' nearby formations · tap again to cycle or open Units.');
       }else{
-        lastMarkerTap=null;select(null);status('Tap a unit or open the roster.')
+        closeMarkerSpread();select(null);status('Tap a unit or open the roster.')
+      }
       }
     }
   }
@@ -3747,13 +3884,77 @@ function drawBackground(){
   ctx.drawImage(terrainCache,0,0);
   ctx.setTransform(dpr,0,0,dpr,0,0)
 }
-// V0.9.8.3: interpolate consecutive world positions, never overlap offsets.
-// The displayed point stays on the actual movement segment.
-// The roster and repeated-tap cycling handle overlapping formations instead.
-let markerPos=new Map(),lastMarkerTap=null;
-function resetMarkerLayout(){markerPos.clear();lastMarkerTap=null}
+// Presentation-only clustering: markerPos remains the exact interpolated anchor.
+let markerPos=new Map(),lastMarkerTap=null,markerGroups=[],groupedIds=new Set(),spreadPositions=new Map();
+function closeMarkerSpread(){spreadPositions.clear();lastMarkerTap=null;dirty=true}
+function resetMarkerLayout(){markerPos.clear();markerGroups=[];groupedIds.clear();closeMarkerSpread()}
 function layoutMarkers(list){
   markerPos=new Map(list.filter(alive).map(u=>[u.id,displayScreen(u)]));
+  const previous=markerGroups;
+  markerGroups=[];groupedIds.clear();
+  if(mode==='academy'){spreadPositions.clear();return}
+  const own=list.filter(u=>alive(u)&&friendly(u)).map(u=>u.id).sort();
+  for(const id of spreadPositions.keys())if(!own.includes(id))spreadPositions.delete(id);
+  if(spreadPositions.size===1)spreadPositions.clear();
+  const available=new Set(own.filter(id=>!spreadPositions.has(id)));
+  const near=(a,b,r)=>{const p=markerPos.get(a),q=markerPos.get(b);return Math.hypot(p[0]-q[0],p[1]-q[1])<=r};
+  function add(ids){
+    if(ids.length<2)return;
+    const p=ids.reduce((v,id)=>{const q=markerPos.get(id);return [v[0]+q[0]/ids.length,v[1]+q[1]/ids.length]},[0,0]);
+    markerGroups.push({ids,p});
+    for(const id of ids){available.delete(id);groupedIds.add(id)}
+  }
+  // Wider exit threshold prevents a cluster flickering as units converge.
+  for(const g of previous){
+    const ids=[];
+    for(const id of g.ids)if(available.has(id)&&ids.every(v=>near(v,id,42)))ids.push(id);
+    if(ids.length>1){
+      for(const id of available)if(!ids.includes(id)&&ids.every(v=>near(v,id,29)))ids.push(id);
+      add(ids)
+    }
+  }
+  for(const id of available){
+    const ids=[id];
+    for(const other of available)if(other!==id&&ids.every(v=>near(v,other,29)))ids.push(other);
+    add(ids)
+  }
+}
+function openMarkerSpread(g){
+  closeMarkerSpread();
+  // Fixed, non-overlapping touch cells. Underlying anchors never move.
+  const stepX=76,stepY=58,cols=Math.min(g.ids.length,Math.max(1,Math.floor((width-84)/stepX)));
+  const rows=Math.ceil(g.ids.length/cols),top=76,bottom=height-64;
+  if(rows*stepY>bottom-top||width<160){
+    $('unitlist').classList.remove('hidden');renderRoster();$('unitlist').scrollIntoView({block:'start'});status('Not enough map space to spread this group. Choose a formation in Units.');return;
+  }
+  const cx=clamp(g.p[0],12+cols*stepX/2,width-72-cols*stepX/2);
+  const cy=clamp(g.p[1],top+rows*stepY/2,bottom-rows*stepY/2);
+  g.ids.forEach((id,i)=>spreadPositions.set(id,[cx+(i%cols-(cols-1)/2)*stepX,cy+(Math.floor(i/cols)-(rows-1)/2)*stepY]));
+  status(g.ids.length+' formations · tap an expanded symbol to select.');
+  dirty=true;
+}
+function drawFriendlyGroups(){
+  ctx.save();
+  for(const g of markerGroups){
+    const [x,y]=g.p,c=FACTIONS[perspective].color;
+    ctx.fillStyle='#0d212c';ctx.strokeStyle=c;ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(x,y,16,0,Math.PI*2);ctx.fill();ctx.stroke();
+    if(g.ids.includes(selected))drawSelection(x,y);
+    ctx.fillStyle=c;ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText(String(g.ids.length),x,y+5);
+  }
+  for(const [id,p] of spreadPositions){
+    const a=markerPos.get(id);if(!a)continue;
+    ctx.strokeStyle=FACTIONS[perspective].color;ctx.globalAlpha=.65;ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...p);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  for(const [id,[x,y]] of spreadPositions){
+    const u=game.units.find(v=>v.id===id);if(!u||!alive(u))continue;
+    ctx.fillStyle='#0c202bef';ctx.fillRect(x-35,y-25,70,52);
+    ctx.strokeStyle='#67848f';ctx.strokeRect(x-35,y-25,70,52);
+    drawFormationMarker(u,x,y);
+  }
+  ctx.restore();
 }
 function renderFactionLegend(){
   const el=$('factionLegend');el.replaceChildren();
@@ -3951,6 +4152,25 @@ function draw(){
       ctx.strokeRect(tx-4,ty-4,8,8);
       ctx.globalAlpha=1
     }
+    if(!groupedIds.has(u.id)&&!spreadPositions.has(u.id))drawFormationMarker(u,x,y);
+  }
+  if(game&&usingTracks())for(let u of game.units.filter(v=>trackedContact(v)).sort((a,b)=>Number(a.id===selected)-Number(b.id===selected)))drawTrack(u,trackFor(u));
+  if(game)drawFriendlyGroups();
+  ctx.fillStyle='#b7c8c9';
+  ctx.font='10px system-ui';
+  ctx.textAlign='right';
+  ctx.fillText('N ↑',width-13,64);
+  if(draft||ordering){
+    ctx.font='bold 12px system-ui';
+    ctx.fillStyle='#d5edb2';
+    ctx.textAlign='center';
+    ctx.fillText(draft?'SELECT MISSION AREA':'SELECT DESTINATION',width/2,height-55)
+  }
+  setTextIfChanged($('mapHelp'),draft?(orderError||'Tap a mission area · Missions to cancel'):ordering?(orderError||'Tap valid terrain · issue movement'):spreadPositions.size?'Tap an expanded unit · empty map to regroup':markerGroups.length&&!focus?'Tap a numbered circle to expand · drag or pinch':mapRangeHint(focus));
+}
+
+function drawFormationMarker(u,x,y){
+  const color=faction(u).color,active=u.id===selected;
     if(active)drawSelection(x,y);
     ctx.strokeStyle=color;
     ctx.fillStyle=faction(u).fill;
@@ -3982,19 +4202,6 @@ function draw(){
       ctx.fillStyle=u.hp<35?'#f4a096':'#a9d9b0';
       ctx.fillRect(x-14,y-19,28*u.hp/100,3)
     }
-  }
-  if(game&&usingTracks())for(let u of game.units.filter(v=>trackedContact(v)).sort((a,b)=>Number(a.id===selected)-Number(b.id===selected)))drawTrack(u,trackFor(u));
-  ctx.fillStyle='#b7c8c9';
-  ctx.font='10px system-ui';
-  ctx.textAlign='right';
-  ctx.fillText('N ↑',width-13,64);
-  if(draft||ordering){
-    ctx.font='bold 12px system-ui';
-    ctx.fillStyle='#d5edb2';
-    ctx.textAlign='center';
-    ctx.fillText(draft?'SELECT MISSION AREA':'SELECT DESTINATION',width/2,height-55)
-  }
-  setTextIfChanged($('mapHelp'),draft?(orderError||'Tap a mission area · Missions to cancel'):ordering?(orderError||'Tap valid terrain · issue movement'):mapRangeHint(focus));
 }
 
 // ==== 10-combat-ai.js ====
@@ -4111,6 +4318,7 @@ function combatStep(sim){
     if(weapon)debitWeapon(u,weapon);else u.ammo=clamp(u.ammo-ammoCost(u));
     u.cooldown=weapon?.interval??profile(u).interval;
     let factors=damageFactors(u,target,weapon),damage=factors.damage;
+    recordExchange(u,{exchanges:1,offenseSpent:weapon?.cost??ammoCost(u)});
     if(weapon)u.weaponLastFire={id:weapon.id,time:clock,damage};
     if(weaponTraining()&&lesson===WEAPON_LESSON_FIRST&&u.id==='B01'&&weapon?.id==='reserve')lessonFlags.reserveFired=true;
     if(mode!=='academy'&&u.type==='air')u.airLastFire={...factors,time:clock,...(weapon?{weapon:weapon.label}:{})};
@@ -4121,7 +4329,9 @@ function combatStep(sim){
   let incoming=new Map();
   for(let {u,target,damage,weapon} of hits){
     let before=target.hp;
+    if(before>0)damage=interceptExchange(target,damage);
     target.hp=clamp(target.hp-damage);
+    recordExchange(target,{damageReceived:before-target.hp});
     if(mode!=='academy'&&target.type==='air'){
       let entry=incoming.get(target.id)||{time:clock,damage:0,count:0};
       entry.damage+=before-target.hp;entry.count++;incoming.set(target.id,entry);target.airLastHit=entry
@@ -4136,6 +4346,7 @@ function combatStep(sim){
       log(attacker+' engaged '+defender+(weapon&&friendly(u)?' · '+weapon.label:'')+' · '+Math.round(damage)+' damage','combat')
     }
     if(before>0&&!alive(target)){
+      cancelLoadout(target);
       clearRoute(target);
       if(friendly(target)||visible(target)||friendly(u))log(reportName(target)+' destroyed','loss');
       if(target.id===selected){
@@ -4209,7 +4420,7 @@ function tick(dt,ageShots=true){
         missionStep(u);
         aiStep(u);
       }
-      if(mode!=='academy'||lesson===7||lesson===8||lesson===WEAPON_LESSON_FIRST)combatStep(combatClock);
+      if(mode!=='academy'||lesson===7||lesson===8||lesson===WEAPON_LESSON_FIRST||lesson===32)combatStep(combatClock);
       // The last capture-capable unit may have fallen in this combat exchange.
       if(checkCaptureForceDefeat()||checkSandboxOutcome()){combatClock=0;simCarry=0;dirty=true;return}
       combatClock=0
@@ -4343,6 +4554,9 @@ function frame(now){
           setTextIfChanged(el,supplyStatus(u));
           el.classList.toggle('airfieldWarning',u.type==='air'&&alive(u)&&!hasFriendlyAirfield(u));
         }
+        if($('loadoutStatus'))setTextIfChanged($('loadoutStatus'),loadoutStatus(u));
+        if($('defenseStatus'))setTextIfChanged($('defenseStatus'),defenseText(u));
+        if($('exchangeReport'))setHTMLIfChanged($('exchangeReport'),exchangeReportHTML(u));
         if(advancedWeapons(u)&&$('weaponBanks'))setHTMLIfChanged($('weaponBanks'),weaponInventoryHTML(u));
         if($('airCombatStatus'))setTextIfChanged($('airCombatStatus'),airCombatSummary(u));
         if($('airCombatHistory'))setTextIfChanged($('airCombatHistory'),airCombatHistory(u));
@@ -5001,6 +5215,7 @@ function compatible(u,f){
   return canUseFacilities(u.side,f.side)&&(u.type==='air'?f.kind==='airfield':u.type==='naval'?f.kind==='port':true)
 }
 function cancelSupply(u,clear=true){
+  cancelLoadout(u);
   u.supplyOrder=null;
   u.convoyOrder=null;
   u.recoveryOrder=null;
@@ -5011,6 +5226,7 @@ function cancelSupply(u,clear=true){
 function revalidateSupplyAccess(){
   if(!game)return;
   for(const u of game.units){
+    if(u.loadoutOrder&&!facilities.some(f=>f.id===u.loadoutOrder.site&&compatible(u,f))){cancelLoadout(u);supplyLog(u,'loadout change cancelled · airfield access lost')}
     const o=u.supplyOrder,c=u.convoyOrder,r=u.recoveryOrder;
     const depot=id=>facilities.some(f=>f.id===id&&f.kind==='depot'&&canUseFacilities(u.side,f.side));
     if(o&&!facilities.some(f=>f.id===o.site&&compatible(u,f))){
@@ -5023,6 +5239,7 @@ function revalidateSupplyAccess(){
   }
 }
 function supplyStatus(u){
+  if(u.loadoutOrder)return loadoutStatus(u);
   if(u.type==='air'&&alive(u)&&!hasFriendlyAirfield(u))return '⚠ No friendly airfield · return unavailable';
   if(u.type==='logistics'){
     let f=deliveryPoint(u.convoyOrder?.destination,u.side);
@@ -5053,7 +5270,7 @@ function manualSupplyDeferred(u){
   return !!u.holdSupply&&u.autoSupply&&u.tx!==null&&!u.supplyOrder&&mode!=='academy'&&(u.type==='air'||u.fuel>=45)
 }
 function supplyNeeds(u){
-  return u.fuel<45||weaponNeedsSupply(u)||u.ammo<(mode!=='academy'&&u.type==='air'?32:24)||u.hp<(mode!=='academy'&&u.type==='air'?60:55)||u.morale<45
+  return u.fuel<45||(policyEligible(u)&&resupplyPolicy(u)==='conservative'&&defenseCapacity(u)>0&&u.defenseStock<1)||weaponNeedsSupply(u)||u.ammo<(mode!=='academy'&&u.type==='air'?32:24)||u.hp<(mode!=='academy'&&u.type==='air'?60:55)||u.morale<45
 }
 function routeCost(u,path){
   let prev=[u.x,u.y],n=0;
@@ -5064,7 +5281,7 @@ function routeCost(u,path){
   return n
 }
 function orderSupply(u,siteId,manual=false){
-  if(!alive(u)||u.type==='logistics')return false;
+  if(!alive(u)||u.type==='logistics'||u.loadoutOrder)return false;
   if(u.type==='air'&&!hasFriendlyAirfield(u)){
     if(manual&&friendly(u))status('No friendly airfield available.');
     return false
@@ -5118,6 +5335,7 @@ function serviceUnit(u,f,dt){
     if(k==='ammo'&&advancedWeapons(u))used+=replenishAmmo(u,qty)*price;
     else{u[k]=clamp(u[k]+qty);used+=qty*price}
   }
+  used+=replenishDefense(u,Math.min(Math.max(0,f.stock-used),.5*dt));
   f.stock=Math.max(0,f.stock-used);
   return before-f.stock
 }
@@ -5130,6 +5348,8 @@ function supplyComplete(u){
   if(activeMission(u)&&enhancedMission(activeMission(u))){delete u.missionResponding;u.nextResponse=0}
   u.nextMission=0;
   supplyLog(u,'resupply complete');
+  if(systemsTraining()&&lesson===31&&u.id==='B03'&&u.ammo>=99.5)lessonFlags.airRearmed=true;
+  if(systemsTraining()&&lesson===33&&u.id==='B05'&&defenseFull(u))lessonFlags.defenseRearmed=true;
   if(weaponTraining()&&lesson===WEAPON_LESSON_LAST&&u.id==='B01'&&u.ammo>=99.5)lessonFlags.weaponRearmed=true;
   if(mode==='academy'&&u.id==='B03'&&lesson>=13)lessonFlags.supplyRecovered=true;
   if(trainingFlight(u)&&lessonFlags.fuelBingo&&parked(u))lessonFlags.fuelRecovered=true;
@@ -5371,7 +5591,8 @@ function convoyTick(u,dt){
         if(k==='ammo'&&advancedWeapons(target))u.cargo-=replenishAmmo(target,n);
         else{target[k]+=n;u.cargo-=n}
       }
-      if(u.cargo<.1||[target.fuel,target.ammo].every(v=>v>=99.5)){
+      u.cargo-=replenishDefense(target,Math.min(u.cargo,.5*dt));
+      if(u.cargo<.1||[target.fuel,target.ammo].every(v=>v>=99.5)&&defenseFull(target)){
         u.convoyOrder=null;
         supplyLog(u,'field delivery complete · '+dest.name);
         if(u.id===selected)renderPanel()
@@ -5401,6 +5622,7 @@ function supplyStep(dt){
       convoyTick(u,dt);
       continue
     }
+    if(u.loadoutOrder){loadoutStep(u,dt);continue}
     let o=u.supplyOrder;
     // At low fuel the deferral is no longer effective, but retain the flag
     // until orderSupply captures the original manual destination for resumption.
@@ -5430,7 +5652,7 @@ function supplyStep(dt){
     clearRoute(u);
     if(u.threat>0)continue;
     serviceUnit(u,f,dt);
-    if(u.fuel>=99.5&&u.ammo>=99.5&&u.hp>=99.5&&u.morale>=99.5)supplyComplete(u)
+    if(u.fuel>=99.5&&u.ammo>=99.5&&u.hp>=99.5&&u.morale>=99.5&&defenseFull(u))supplyComplete(u)
   }
   // Academy keeps its scripted exercise; player requests dispatch directly.
   if(mode!=='academy')for(let side of factionIds()){
@@ -5496,7 +5718,7 @@ function refreshSupply(){
         renderPanel();
         storeGame();
         status('Resupply ordered. Resume time.')
-      }else $('supplyError').textContent='No reachable compatible installation.'
+      }else $('supplyError').textContent=u.loadoutOrder?'Finish or cancel the loadout change first.':'No reachable compatible installation.'
     }));
     if(!policyEligible(u))ops.append(supplyButton('Auto: '+(u.autoSupply?'ON':'OFF'),()=>{
       u.autoSupply=!u.autoSupply;
@@ -5529,6 +5751,8 @@ function refreshSupply(){
       };
       tile.append(label,choice,help);
     }
+    if(defenseCapacity(u)){const d=document.createElement('small');d.textContent='Defensive inventory: '+defenseText(u)+' · replenished from installation stock.';tile.append(d)}
+    appendLoadoutSupply(u,tile);
     tile.append(ops);
     panel.append(tile)
   }
@@ -5758,13 +5982,13 @@ function roleFeatures(key,type,ew=false){
     infantry:'Captures and holds map objectives.',
     armor:'Higher base damage and greater fuel consumption than infantry.',
     artillery:'Longer weapon range than infantry; ground-only support. Higher ammunition use per exchange.',
-    airDefense:'Air-only weapons; improved base sensor radius compared with infantry. No separate shield or interception button.',
-    fighter:'Air-only weapons; shorter interval between attacks than the basic air class.',
-    strike:'Surface-only weapons, heavier base damage and higher fuel and ammunition consumption.',
+    airDefense:'Air-only weapons; improved base sensor radius compared with infantry. Separate finite self-protection inventory in Expanded.',
+    fighter:'Air-only weapons; shorter interval between attacks than the basic air class. Standard or air-superiority stock allocation at airfields.',
+    strike:'Surface-only weapons, heavier base damage and higher fuel and ammunition consumption. Multirole surface, ground-support or maritime-strike stock allocation.',
     recon:'Improved base sensor radius; air reconnaissance mission adds a 25% sensor bonus. Unarmed.',
     patrol:'Lower damage, weapon range and fuel consumption than a frigate.',
     frigate:'General-purpose surface combat and escort.',
-    destroyer:'Heavier base damage, longer weapon range and higher fuel use than a frigate. Primary exchanges cost 4 points; reserve exchanges cost 6. Can engage aircraft when mission rules allow; no separate fleet-protection aura.'
+    destroyer:'Heavier base damage, longer weapon range and higher fuel use than a frigate. Primary exchanges cost 4 points; reserve exchanges cost 6. Can engage aircraft when mission rules allow. Separate finite self-protection inventory in Expanded; no separate fleet-protection aura.'
   }[key]||'Uses the original domain-based combat profile.';
   return feature;
 }
@@ -5773,7 +5997,7 @@ function capabilityData(u){
   return {
     label:r.label,type:u.type,targets:TARGET_KEYS.filter(k=>armedUnit&&canHitType(u,{type:k})),
     range:armedUnit?range(u):0,stats:profile(u),capture:canCaptureTerritory(u),
-    missions:Object.keys(MISSION_TYPES).filter(k=>missionCompatible(u,k)),systems:weaponSystems(u),
+    missions:Object.keys(MISSION_TYPES).filter(k=>missionCompatible(u,k)),systems:weaponSystems(u,!friendly(u)),
     feature:roleFeatures(roleKey(u),u.type,ew),ew
   };
 }
@@ -6566,9 +6790,9 @@ function coachStage(){
   // Even if a lesson completes when opening a modal, make closing it the next visible instruction.
   if(lessons[lesson][2]()){
     if(isModal)return B(lesson===12?'Review each installation’s stock and capacity, then tap Close.':lesson===15?'Review Blue, Red and neutral ownership, then tap Close.':'Objective complete. Tap Close to return to the lesson.','#'+isModal+'Close','The exercise has registered successfully. Next lesson becomes available on the main screen.');
-    return B(lesson===lessons.length-1?'All '+(lessons.length-1)+' lessons complete. Return to the main menu.':'Objective complete. Tap '+(practice?'Finish practice':'Next lesson')+'.','#lessonNext',(ewTraining()?ewLessonConcept()+' ':'')+'Your completed objective is recorded. You can replay any lesson from Lessons.');
+    return B(lesson===lessons.length-1?'All '+(lessons.length-1)+' lessons complete. Return to the main menu.':'Objective complete. Tap '+academyNextLabel()+'.','#lessonNext',(ewTraining()?ewLessonConcept()+' ':'')+'Your completed objective is recorded. You can replay any lesson from Lessons.');
   }
-  if(isModal&&!(isModal==='mission'&&[9,10,11,27].includes(lesson))&&!(isModal==='supply'&&[12,13,14,29].includes(lesson))&&!(isModal==='objective'&&[15,16].includes(lesson)))return B('Tap Close to return to the lesson.','#'+isModal+'Close','This panel is not required for the current objective.');
+  if(isModal&&!(isModal==='mission'&&[9,10,11,27].includes(lesson))&&!(isModal==='supply'&&[12,13,14,29,30,31,33].includes(lesson))&&!(isModal==='objective'&&[15,16].includes(lesson)))return B('Tap Close to return to the lesson.','#'+isModal+'Close','This panel is not required for the current objective.');
   switch(lesson){
     case 0:
       if(!f.pan)return B('Drag the map with one finger.','#canvas','Move your finger across the map, then lift it. This pans the camera without moving units.');
@@ -6664,6 +6888,31 @@ function coachStage(){
       if(g.supplyOrder)return coachRunning('Wait for all weapon banks to recover.','One finite installation stock pays for each replenished ammo point.',coachPoint('B01','Depot recovery'));
       if($('supplyModal').hidden)return B('Tap Supply.','#supplyBtn','Request a return from the selected formation.');
       return B('Tap Resupply now for 1st Infantry Group.','#supplySelected '+coachTag('Resupply now'),'Depot service replenishes all depleted banks and consumes supply points.');
+    case 30:
+      if(selected!=='B03')return S('B03','Loadouts are changed at an accessible airfield.');
+      if(a.loadoutOrder)return coachRunning('Wait for the paid loadout change.','Existing ammunition is redistributed; refit does not create stock.',coachPoint('B03','Falcon'));
+      if($('supplyModal').hidden)return B('Tap Supply.','#supplyBtn','Falcon is safely parked at Alder Airfield.');
+      if($('loadoutChoice').value!=='air')return B('Choose Air superiority in Aircraft loadout.','#loadoutChoice','This changes the allocation between primary and reserve inventories.');
+      return B('Tap Apply loadout.','#supplySelected '+coachTag('Apply loadout'),'Resume time to complete the change.');
+    case 31:
+      if(selected!=='B03')return S('B03','Check the depleted aircraft inventory.');
+      if(a.supplyOrder)return coachRunning('Wait for Falcon’s inventories to recover.','Every replenished point draws from installation stock.');
+      if($('supplyModal').hidden)return B('Tap Supply.','#supplyBtn','Rearm requires finite stock.');
+      return B('Tap Resupply now.','#supplySelected '+coachTag('Resupply now'),'Resume time after the panel closes.');
+    case 32:{
+      const ship=coachUnit('B05');
+      if(selected!=='B05')return S('B05','This training ship has a separate defensive inventory.');
+      if(ship.roe==='hold')return B('Set Defensive only in Rules of engagement.','#roe','Hold fire disables defensive interceptions.');
+      if(!ship.defenseEnabled)return B('Tap Defense: Off to enable protection.','#defenseToggle','Each interception consumes a separate defense point.');
+      return coachRunning('Wait for an interception.','Watch the defense stock and combat totals.',coachPoint('B05','Kestrel'));
+    }
+    case 33:{
+      const ship=coachUnit('B05');
+      if(selected!=='B05')return S('B05','Check the separate defensive inventory.');
+      if(ship.supplyOrder)return coachRunning('Wait for defensive stock to recover.','Defensive points are purchased from installation stock.');
+      if($('supplyModal').hidden)return B('Tap Supply.','#supplyBtn','The ship is already near Port Kestrel.');
+      return B('Tap Resupply now.','#supplySelected '+coachTag('Resupply now'),'Resume time to replenish defensive stock.');
+    }
     default:return B('Select Next lesson.','#lessonNext','Continue when ready.');
   }
 }
@@ -7273,7 +7522,7 @@ function triadDiplomacyStep(){
 // plus a shorter-range reserve, and retains the original shared attack cadence.
 const WEAPON_LESSON_FIRST=28,WEAPON_LESSON_LAST=29;
 const weaponTraining=()=>mode==='academy'&&lesson>=WEAPON_LESSON_FIRST&&lesson<=WEAPON_LESSON_LAST;
-const advancedWeapons=u=>armed(u)&&(forceRoster==='expanded'||weaponTraining());
+const advancedWeapons=u=>armed(u)&&(forceRoster==='expanded'||weaponTraining()||systemsTraining());
 const WEAPON_GROUPS=[
   {id:'air',label:'Air system',targets:['air']},
   {id:'surface',label:'Maritime system',targets:['naval']},
@@ -7287,8 +7536,10 @@ function classWeapons(stats,targets){
   return [...groups.map((g,i)=>({id:g.id,label:g.label,targets:g.targets.filter(t=>targets.includes(t)),capacity:i===n-1?75-bank*(n-1):bank,range:stats.range,damage:stats.damage,cost:stats.bankCost||cost,interval:stats.interval})),
     {id:'reserve',label:'Reserve system',targets:[...targets],capacity:25,range:Math.round(stats.range*.65),damage:stats.damage*.6,cost,interval:stats.interval}];
 }
-function weaponSystems(u){
+function weaponSystems(u,nominal=false){
   if(!advancedWeapons(u))return [];
+  const configured=assignedLoadoutSystems(u,nominal);
+  if(configured)return configured;
   const key=roleKey(u)||u.type;
   if(!weaponCatalog.has(key))weaponCatalog.set(key,classWeapons(profile(u),TARGET_KEYS.filter(k=>canHitType(u,{type:k}))));
   return weaponCatalog.get(key);
@@ -7348,7 +7599,7 @@ function replenishAmmo(u,qty){
 // V0.11.2: per-formation automatic return preference for the Expanded roster.
 // Older saves retain their Auto ON/OFF choice; missing policy defaults to Balanced.
 const RESUPPLY_POLICIES={
-  conservative:{label:'Conservative',description:'Return when any primary system cannot fire another exchange, or readiness is low.'},
+  conservative:{label:'Conservative',description:'Return when any primary system cannot fire another exchange, defensive inventory is depleted, or readiness is low.'},
   balanced:{label:'Balanced',description:'Return on low readiness or when no stocked system can serve an active combat mission’s normal target types. Inactive missions use overall stock. The reserve counts as usable stock.'},
   manual:{label:'Manual',description:'No automatic readiness-based returns. Order resupply yourself. Aircraft still return automatically at bingo fuel.'}
 };
@@ -7435,6 +7686,197 @@ function prepareWeaponLesson(){
   }
   selected=u.id;cam={x:u.x,y:u.y,z:1.7};clampCam();
   lessonFlags.weaponDrill=lesson;lessonFlags.reserveFired=false;lessonFlags.weaponRearmed=false;
+  setSpeed(0);dirty=true;
+}
+
+// ==== 23-loadouts-defense.js ====
+// V0.12: deliberately fictional inventory and defensive game mechanics.
+// No real-world equipment, units of measurement, or performance models.
+const systemsTraining=()=>mode==='academy'&&lesson>=30&&lesson<=33;
+const loadoutClass=u=>u?.type==='air'?(forceRoster==='expanded'?roleKey(u):systemsTraining()&&u.id==='B03'?'fighter':null):null;
+const LOADOUTS={
+  standard:{label:'Standard',description:'Original balanced aircraft inventory.'},
+  air:{label:'Air superiority',description:'More primary air-system stock, smaller reserve.'},
+  multirole:{label:'Multirole surface',description:'Balanced ground and maritime systems; original strike inventory.'},
+  ground:{label:'Ground support',description:'More ground-system stock, less maritime-system stock.'},
+  maritime:{label:'Maritime strike',description:'More maritime-system stock, less ground-system stock.'},
+  recon:{label:'Reconnaissance',description:'Dedicated unarmed reconnaissance; fixed configuration.'}
+};
+function loadoutOptions(u){
+  return ({fighter:['standard','air'],strike:['multirole','ground','maritime'],recon:['recon']})[loadoutClass(u)]||[];
+}
+const loadoutKey=u=>{const options=loadoutOptions(u);return options.includes(u.loadout)?u.loadout:options[0]};
+const LOADOUT_TIME=20,LOADOUT_COST=12;
+const loadoutCatalog=new Map();
+function assignedLoadoutSystems(u,nominal=false){
+  const cls=loadoutClass(u),key=nominal?loadoutOptions(u)[0]:loadoutKey(u);
+  if(!cls||cls==='recon')return null;
+  const cacheKey=(forceRoster==='expanded'?'expanded:':'training:')+cls+':'+key;
+  if(loadoutCatalog.has(cacheKey))return loadoutCatalog.get(cacheKey);
+  const systems=classWeapons(profile(u),ROLE_DEFS[cls].targets);
+  const caps=key==='air'?{air:85,reserve:15}:key==='ground'?{land:55,surface:20,reserve:25}:key==='maritime'?{land:20,surface:55,reserve:25}:null;
+  const result=caps?systems.map(w=>({...w,capacity:caps[w.id]})):systems;
+  loadoutCatalog.set(cacheKey,result);return result;
+}
+function refitSite(u){
+  if(!alive(u)||u.tx!==null||u.supplyOrder||activeMission(u)||u.threat>0)return null;
+  return facilities.find(f=>f.kind==='airfield'&&compatible(u,f)&&dist(u,f)<=15)||null;
+}
+function cancelLoadout(u){
+  if(!u.loadoutOrder)return false;
+  delete u.loadoutOrder;return true;
+}
+function requestLoadout(u,key){
+  const f=refitSite(u);
+  if(!controllable(u)||!f||u.loadoutOrder||!loadoutOptions(u).includes(key)||key===loadoutKey(u))return false;
+  u.loadoutOrder={key,site:f.id,remaining:LOADOUT_TIME};
+  supplyLog(u,'loadout change queued · '+LOADOUTS[key].label);
+  return true;
+}
+function loadoutStatus(u){
+  const o=u.loadoutOrder;
+  if(!o)return LOADOUTS[loadoutKey(u)]?.label||'';
+  const f=facilities.find(f=>f.id===o.site);
+  return 'Changing to '+LOADOUTS[o.key].label+' · '+(f?.stock<LOADOUT_COST?'waiting for '+LOADOUT_COST+' installation points':Math.ceil(o.remaining)+' sim sec remaining');
+}
+function loadoutStep(u,dt){
+  const o=u.loadoutOrder;if(!o)return;
+  const f=refitSite(u);
+  if(!f||f.id!==o.site||!loadoutOptions(u).includes(o.key)){
+    cancelLoadout(u);supplyLog(u,'loadout change cancelled · no longer safely parked');
+    if(u.id===selected)renderPanel();return;
+  }
+  if(f.stock<LOADOUT_COST)return;
+  u.loadoutOrder={...o,remaining:Math.max(0,o.remaining-dt)};
+  if(u.loadoutOrder.remaining>0)return;
+  // The paid change reallocates existing abstract stock; it never adds ammo.
+  f.stock-=LOADOUT_COST;u.loadout=o.key;delete u.loadoutOrder;
+  delete u.weaponStock;delete u.weaponLastFire;inventory(u);
+  supplyLog(u,'loadout changed · '+LOADOUTS[o.key].label+' · '+LOADOUT_COST+' installation points');
+  if(systemsTraining()&&lesson===30&&u.id==='B03'&&o.key==='air')lessonFlags.loadoutChanged=true;
+  if(u.id===selected)renderPanel();
+}
+const defenseCapacity=u=>forceRoster==='expanded'?({destroyer:8,airDefense:6})[roleKey(u)]||0:systemsTraining()&&u.id==='B05'?8:0;
+const defenseReady=u=>defenseCapacity(u)>0&&u.defenseEnabled&&alive(u)&&u.fuel>0&&u.roe!=='hold'&&!u.supplyOrder&&u.defenseStock>=1&&clock>=(u.defenseNext||0);
+const reportEligible=u=>forceRoster==='expanded'||systemsTraining();
+const REPORT_FIELDS=['exchanges','offenseSpent','damageReceived','interceptions','defenseSpent','damagePrevented'];
+function restoreSystems(u){
+  const options=loadoutOptions(u);
+  if(options.length){
+    u.loadout=loadoutKey(u);
+    const o=u.loadoutOrder;
+    if(o&&options.includes(o.key)&&o.key!==u.loadout&&typeof o.site==='string'&&Number.isFinite(o.remaining)&&o.remaining>=0&&o.remaining<=LOADOUT_TIME)u.loadoutOrder={...o};
+    else delete u.loadoutOrder;
+  }else{delete u.loadout;delete u.loadoutOrder}
+  const cap=defenseCapacity(u);
+  if(cap){
+    u.defenseStock=Number.isFinite(u.defenseStock)?clamp(u.defenseStock,0,cap):cap;
+    u.defenseEnabled=u.defenseEnabled!==false;
+    u.defenseNext=Number.isFinite(u.defenseNext)?clamp(u.defenseNext,0,clock+2):0;
+  }else{delete u.defenseStock;delete u.defenseEnabled;delete u.defenseNext}
+  if(reportEligible(u)){
+    u.exchangeReport=Object.fromEntries(REPORT_FIELDS.map(k=>[k,Number.isFinite(u.exchangeReport?.[k])?Math.max(0,u.exchangeReport[k]):0]));
+  }else delete u.exchangeReport;
+}
+function recordExchange(u,changes){
+  if(!reportEligible(u))return;
+  const r={...u.exchangeReport};
+  for(const [k,n] of Object.entries(changes))r[k]=(r[k]||0)+n;
+  u.exchangeReport=r;
+}
+function interceptExchange(u,damage){
+  // Self-protection only; no projectile simulation or remote protection aura.
+  if(!defenseReady(u)||damage<=0)return damage;
+  const prevented=damage*.5;
+  u.defenseStock-=1;u.defenseNext=clock+2;
+  recordExchange(u,{interceptions:1,defenseSpent:1,damagePrevented:prevented});
+  if(friendly(u))log(u.id+' defensive interception · 1 defense point used','combat');
+  if(systemsTraining()&&lesson===32&&u.id==='B05')lessonFlags.defenseIntercepted=true;
+  return damage-prevented;
+}
+const defenseFull=u=>!defenseCapacity(u)||u.defenseStock>=defenseCapacity(u)-1e-7;
+function replenishDefense(u,qty){
+  const cap=defenseCapacity(u);
+  if(!cap)return 0;
+  const n=Math.min(cap-u.defenseStock,Math.max(0,qty));
+  u.defenseStock+=n;return n;
+}
+function defenseText(u){
+  const cap=defenseCapacity(u);
+  return u.defenseStock.toFixed(1)+' / '+cap+' pts · '+(!alive(u)?'Lost':!u.defenseEnabled?'Off':u.roe==='hold'?'Hold fire':u.defenseStock<1?'Depleted':u.supplyOrder?'Recovering':u.fuel<=0?'No fuel':clock<(u.defenseNext||0)?'Cooling down':'Ready');
+}
+function appendSystemsControls(u,p){
+  const options=loadoutOptions(u);
+  if(options.length){
+    const box=document.createElement('div'),title=document.createElement('strong'),detail=document.createElement('p');
+    box.className='weaponInventory';title.textContent='Aircraft loadout';
+    detail.id='loadoutStatus';detail.textContent=loadoutStatus(u);box.append(title,detail);
+    if(options.length>1&&controllable(u)){
+      const b=document.createElement('button');b.textContent='Manage loadout';b.onclick=openSupply;box.append(b);
+    }else if(options.length===1){const note=document.createElement('small');note.textContent=LOADOUTS[options[0]].description;box.append(note)}
+    p.append(box);
+  }
+  if(defenseCapacity(u)){
+    const box=document.createElement('div'),title=document.createElement('strong'),detail=document.createElement('p'),note=document.createElement('small');
+    box.className='weaponInventory';title.textContent='Defensive inventory';detail.id='defenseStatus';detail.textContent=defenseText(u);
+    note.textContent='Self-protection: uses 1 separate point to reduce one incoming game exchange by half; at most once per 2 simulation seconds. Hold fire stops it. Replenish in Supply.';
+    box.append(title,detail,note);
+    if(controllable(u)){
+      const b=document.createElement('button');b.id='defenseToggle';b.textContent='Defense: '+(u.defenseEnabled?'On':'Off');b.setAttribute('aria-pressed',String(u.defenseEnabled));
+      b.onclick=()=>{u.defenseEnabled=!u.defenseEnabled;renderPanel();updateLesson();storeGame()};box.append(b);
+    }
+    p.append(box);
+  }
+  if(reportEligible(u)){
+    const box=document.createElement('div'),title=document.createElement('strong'),body=document.createElement('div');
+    box.className='airCombatReport';title.textContent='Combat totals · since tracking began';
+    body.id='exchangeReport';body.innerHTML=exchangeReportHTML(u);box.append(title,body);p.append(box);
+  }
+}
+function exchangeReportHTML(u){
+  const r=u.exchangeReport||{};
+  return '<div class="capStats">'+[['Exchanges',r.exchanges],['Offensive stock used',r.offenseSpent],['Damage received',r.damageReceived],['Interceptions',r.interceptions],['Defense stock used',r.defenseSpent],['Damage prevented',r.damagePrevented]].map(([label,n])=>'<div><span>'+label+'</span><b>'+Number((n||0).toFixed(1))+'</b></div>').join('')+'</div>';
+}
+function appendLoadoutSupply(u,tile){
+  const options=loadoutOptions(u);if(options.length<2)return;
+  const label=document.createElement('label'),choice=document.createElement('select'),note=document.createElement('small'),ops=document.createElement('div');
+  label.textContent='Aircraft loadout';label.htmlFor='loadoutChoice';choice.id='loadoutChoice';ops.className='orders';
+  for(const key of options){const op=document.createElement('option');op.value=key;op.textContent=LOADOUTS[key].label;choice.append(op)}
+  choice.value=u.loadoutOrder?.key||loadoutKey(u);
+  const b=supplyButton('Apply loadout',()=>{
+    if(!requestLoadout(u,choice.value)){$('supplyError').textContent='Choose a different loadout while safely parked with no active mission or resupply.';return}
+    $('supplyModal').hidden=true;renderPanel();updateLesson();storeGame();status('Loadout change queued. Resume time.');
+  });
+  const sync=()=>{note.textContent=LOADOUTS[choice.value].description+' · '+LOADOUT_TIME+' sim sec, '+LOADOUT_COST+' installation points; existing ammo is redistributed, not refilled. '+(!refitSite(u)?'Park at an accessible airfield, hold and leave any mission first.':'');b.disabled=!!u.loadoutOrder||!refitSite(u)||choice.value===loadoutKey(u);};
+  choice.onchange=()=>{sync();updateLesson()};sync();ops.append(b);
+  if(u.loadoutOrder)ops.append(supplyButton('Cancel loadout change',()=>{cancelLoadout(u);refreshSupply();renderPanel();updateLesson();storeGame()}));
+  tile.append(label,choice,note,ops);
+}
+function prepareSystemsLesson(){
+  if(lessonFlags.systemsDrill===lesson)return;
+  missions=[];facilities=restoreFacilities();objectives=restoreObjectives();syncObjectiveFacilities();
+  trackBooks=factionMap(()=>({}));trackSerial=factionMap(()=>0);contacts=new Set();
+  for(const u of game.units){
+    const h=templateById.get(u.id);
+    cancelSupply(u);clearRoute(u);
+    Object.assign(u,{x:h[4],y:h[5],hp:100,ammo:100,fuel:100,morale:100,cooldown:0,threat:0,roe:'hold',autoSupply:false,radar:'passive',ewMode:'off',ewShield:false});
+    for(const k of ['weaponStock','weaponLastFire','loadout','loadoutOrder','defenseStock','defenseNext','defenseEnabled','exchangeReport'])delete u[k];
+    normalizeTerrain(u);restoreSystems(u);restoreWeaponInventory(u);
+  }
+  const a=game.units.find(u=>u.id==='B03'),b=game.units.find(u=>u.id==='B05'),t=game.units.find(u=>u.id==='R01');
+  if(lesson<32){
+    Object.assign(a,{x:425,y:232});
+    if(lesson===31){a.loadout='air';a.ammo=40;delete a.weaponStock;inventory(a)}
+    selected=a.id;
+  }else{
+    const p=sitePoint(facilities.find(f=>f.id==='BP'),'sea');
+    [b.x,b.y]=p;
+    if(lesson===32){b.roe='defensive';b.defenseEnabled=false;Object.assign(t,{x:345,y:490,roe:'free'});normalizeTerrain(t)}
+    else b.defenseStock=2;
+    selected=b.id;
+  }
+  const u=getUnit();cam={x:u.x,y:u.y,z:1.7};clampCam();
+  Object.assign(lessonFlags,{systemsDrill:lesson,loadoutChanged:false,airRearmed:false,defenseIntercepted:false,defenseRearmed:false});
   setSpeed(0);dirty=true;
 }
 
